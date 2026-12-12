@@ -1,0 +1,212 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Global Hardened Primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isArchiveOwner(archiveId) {
+      return isVerifiedUser()
+        && exists(/databases/$(database)/documents/archives/$(archiveId))
+        && get(/databases/$(database)/documents/archives/$(archiveId)).data.ownerId == request.auth.uid;
+    }
+
+    // 3. Entity Validation Blueprints
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 200
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidLegacyArchive(data) {
+      return data.keys().hasAll(['ownerId', 'motherName', 'birthYear', 'bookTitle', 'dedication', 'lastRecordingId', 'lastPositionSec', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'motherName', 'birthYear', 'bookTitle', 'dedication', 'lastRecordingId', 'lastPositionSec', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.motherName is string && data.motherName.size() >= 1 && data.motherName.size() <= 120
+        && data.birthYear is int && data.birthYear >= 1900 && data.birthYear <= 2026
+        && data.bookTitle is string && data.bookTitle.size() >= 1 && data.bookTitle.size() <= 160
+        && data.dedication is string && data.dedication.size() <= 1000
+        && data.lastRecordingId is string && data.lastRecordingId.size() <= 128
+        && (data.lastPositionSec is int || data.lastPositionSec is float) && data.lastPositionSec >= 0 && data.lastPositionSec <= 86400
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCategoryId(cat) {
+      return cat in ['childhood', 'teen_years', 'adulthood_love_career', 'love_marriage', 'family_life', 'career_achievements', 'wisdom_legacy'];
+    }
+
+    function isValidTranscriptStatus(st) {
+      return st in ['none', 'transcribing', 'ready', 'error'];
+    }
+
+    function isValidVoiceRecording(data) {
+      return data.keys().hasAll(['ownerId', 'questionId', 'categoryId', 'title', 'durationSec', 'mimeType', 'transcript', 'transcriptStatus', 'isFavorite', 'notes', 'localBlobKey', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'questionId', 'categoryId', 'title', 'durationSec', 'mimeType', 'transcript', 'transcriptStatus', 'isFavorite', 'notes', 'localBlobKey', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.questionId is int && data.questionId >= 1 && data.questionId <= 100
+        && data.categoryId is string && isValidCategoryId(data.categoryId)
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 160
+        && (data.durationSec is int || data.durationSec is float) && data.durationSec >= 0 && data.durationSec <= 14400
+        && data.mimeType is string && data.mimeType.size() >= 1 && data.mimeType.size() <= 64
+        && data.transcript is string && data.transcript.size() <= 20000
+        && data.transcriptStatus is string && isValidTranscriptStatus(data.transcriptStatus)
+        && data.isFavorite is bool
+        && data.notes is string && data.notes.size() <= 2000
+        && isValidId(data.localBlobKey)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMemoryPhoto(data) {
+      return data.keys().hasAll(['ownerId', 'questionId', 'caption', 'year', 'localBlobKey', 'createdAt'])
+        && data.keys().hasOnly(['ownerId', 'questionId', 'caption', 'year', 'localBlobKey', 'createdAt'])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.questionId is int && data.questionId >= 1 && data.questionId <= 100
+        && data.caption is string && data.caption.size() <= 300
+        && data.year is int && data.year >= 1900 && data.year <= 2026
+        && isValidId(data.localBlobKey)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidTimelineMilestone(data) {
+      return data.keys().hasAll(['ownerId', 'year', 'title', 'description', 'questionId', 'recordingId', 'localPhotoKey', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'year', 'title', 'description', 'questionId', 'recordingId', 'localPhotoKey', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.year is int && data.year >= 1900 && data.year <= 2026
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 120
+        && data.description is string && data.description.size() <= 1000
+        && data.questionId is int && data.questionId >= 0 && data.questionId <= 100
+        && data.recordingId is string && data.recordingId.size() <= 128
+        && data.localPhotoKey is string && data.localPhotoKey.size() <= 128
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // 4. Collection Rules
+    match /users/{userId} {
+      allow get: if isVerifiedUser() && isValidId(userId) && request.auth.uid == userId;
+      allow list: if false;
+      allow create: if isVerifiedUser() && isValidId(userId) && request.auth.uid == userId
+        && isValidUserProfile(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() && isValidId(userId) && request.auth.uid == userId
+        && isValidUserProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'updatedAt']);
+      allow delete: if isVerifiedUser() && isValidId(userId) && request.auth.uid == userId;
+    }
+
+    match /archives/{archiveId} {
+      allow get: if isVerifiedUser() && isValidId(archiveId) && existing().ownerId == request.auth.uid;
+      allow list: if isVerifiedUser() && existing().ownerId == request.auth.uid;
+      allow create: if isVerifiedUser() && isValidId(archiveId)
+        && isValidLegacyArchive(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() && isValidId(archiveId)
+        && existing().ownerId == request.auth.uid
+        && isValidLegacyArchive(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly(['motherName', 'birthYear', 'bookTitle', 'dedication', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['lastRecordingId', 'lastPositionSec', 'updatedAt'])
+        );
+      allow delete: if isVerifiedUser() && isValidId(archiveId) && existing().ownerId == request.auth.uid;
+
+      match /recordings/{recordingId} {
+        allow get: if isArchiveOwner(archiveId) && isValidId(recordingId) && existing().ownerId == request.auth.uid;
+        allow list: if isArchiveOwner(archiveId) && existing().ownerId == request.auth.uid;
+        allow create: if isArchiveOwner(archiveId) && isValidId(recordingId)
+          && isValidVoiceRecording(incoming())
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isArchiveOwner(archiveId) && isValidId(recordingId)
+          && existing().ownerId == request.auth.uid
+          && isValidVoiceRecording(incoming())
+          && incoming().ownerId == existing().ownerId
+          && incoming().questionId == existing().questionId
+          && incoming().categoryId == existing().categoryId
+          && incoming().localBlobKey == existing().localBlobKey
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            incoming().diff(existing()).affectedKeys().hasOnly(['title', 'notes', 'updatedAt']) ||
+            incoming().diff(existing()).affectedKeys().hasOnly(['transcript', 'transcriptStatus', 'updatedAt']) ||
+            incoming().diff(existing()).affectedKeys().hasOnly(['isFavorite', 'updatedAt'])
+          );
+        allow delete: if isArchiveOwner(archiveId) && isValidId(recordingId) && existing().ownerId == request.auth.uid;
+      }
+
+      match /photos/{photoId} {
+        allow get: if isArchiveOwner(archiveId) && isValidId(photoId) && existing().ownerId == request.auth.uid;
+        allow list: if isArchiveOwner(archiveId) && existing().ownerId == request.auth.uid;
+        allow create: if isArchiveOwner(archiveId) && isValidId(photoId)
+          && isValidMemoryPhoto(incoming())
+          && incoming().createdAt == request.time;
+        allow update: if isArchiveOwner(archiveId) && isValidId(photoId)
+          && existing().ownerId == request.auth.uid
+          && isValidMemoryPhoto(incoming())
+          && incoming().ownerId == existing().ownerId
+          && incoming().questionId == existing().questionId
+          && incoming().localBlobKey == existing().localBlobKey
+          && incoming().createdAt == existing().createdAt
+          && incoming().diff(existing()).affectedKeys().hasOnly(['caption', 'year']);
+        allow delete: if isArchiveOwner(archiveId) && isValidId(photoId) && existing().ownerId == request.auth.uid;
+      }
+
+      match /timeline/{eventId} {
+        allow get: if isArchiveOwner(archiveId) && isValidId(eventId) && existing().ownerId == request.auth.uid;
+        allow list: if isArchiveOwner(archiveId) && existing().ownerId == request.auth.uid;
+        allow create: if isArchiveOwner(archiveId) && isValidId(eventId)
+          && isValidTimelineMilestone(incoming())
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isArchiveOwner(archiveId) && isValidId(eventId)
+          && existing().ownerId == request.auth.uid
+          && isValidTimelineMilestone(incoming())
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['year', 'title', 'description', 'questionId', 'recordingId', 'localPhotoKey', 'updatedAt']);
+        allow delete: if isArchiveOwner(archiveId) && isValidId(eventId) && existing().ownerId == request.auth.uid;
+      }
+    }
+  }
+}

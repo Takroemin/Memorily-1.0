@@ -1,0 +1,13 @@
+{
+  "appId": "com.woen.memoirly",
+  "appName": "Woen Memoirly",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

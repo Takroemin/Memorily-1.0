@@ -1,0 +1,239 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile isolated to the authenticated owner.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "LegacyArchive": {
+      "title": "LegacyArchive",
+      "description": "Top-level family legacy book configuration and playback resume state for a mother's voice archive.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "motherName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "birthYear": {
+          "type": "integer"
+        },
+        "bookTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "dedication": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "lastRecordingId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "lastPositionSec": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "motherName", "birthYear", "bookTitle", "dedication", "lastRecordingId", "lastPositionSec", "createdAt", "updatedAt"]
+    },
+    "VoiceRecording": {
+      "title": "VoiceRecording",
+      "description": "Metadata and editable AI transcript for an audio story attached to one of the 50 life questions.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "questionId": {
+          "type": "integer"
+        },
+        "categoryId": {
+          "type": "string",
+          "enum": ["childhood", "teen_years", "adulthood_love_career", "love_marriage", "family_life", "career_achievements", "wisdom_legacy"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "durationSec": {
+          "type": "number"
+        },
+        "mimeType": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "transcript": {
+          "type": "string",
+          "maxLength": 20000
+        },
+        "transcriptStatus": {
+          "type": "string",
+          "enum": ["none", "transcribing", "ready", "error"]
+        },
+        "isFavorite": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "localBlobKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "questionId", "categoryId", "title", "durationSec", "mimeType", "transcript", "transcriptStatus", "isFavorite", "notes", "localBlobKey", "createdAt", "updatedAt"]
+    },
+    "MemoryPhoto": {
+      "title": "MemoryPhoto",
+      "description": "Metadata for a family photograph attached to a life-story question (binary blob stored locally in IndexedDB).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "questionId": {
+          "type": "integer"
+        },
+        "caption": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "year": {
+          "type": "integer"
+        },
+        "localBlobKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "questionId", "caption", "year", "localBlobKey", "createdAt"]
+    },
+    "TimelineMilestone": {
+      "title": "TimelineMilestone",
+      "description": "A chronological life milestone on the mother's visual timeline.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "year": {
+          "type": "integer"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "questionId": {
+          "type": "integer"
+        },
+        "recordingId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "localPhotoKey": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "year", "title", "description", "questionId", "recordingId", "localPhotoKey", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account metadata accessible only to the owning user."
+    },
+    "/archives/{archiveId}": {
+      "schema": { "$ref": "#/entities/LegacyArchive" },
+      "description": "Mother's legacy book profile and playback resume cursor."
+    },
+    "/archives/{archiveId}/recordings/{recordingId}": {
+      "schema": { "$ref": "#/entities/VoiceRecording" },
+      "description": "Voice recordings attached to questions 1 through 50."
+    },
+    "/archives/{archiveId}/photos/{photoId}": {
+      "schema": { "$ref": "#/entities/MemoryPhoto" },
+      "description": "Photo gallery entries attached to questions."
+    },
+    "/archives/{archiveId}/timeline/{eventId}": {
+      "schema": { "$ref": "#/entities/TimelineMilestone" },
+      "description": "Chronological life milestones."
+    }
+  }
+}

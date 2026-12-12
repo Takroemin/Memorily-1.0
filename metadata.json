@@ -1,0 +1,6 @@
+{
+  "name": "Mom's Voice",
+  "description": "Preserve your mother's life stories, voice recordings, photos, and wisdom in a private family podcast and digital memory book.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
