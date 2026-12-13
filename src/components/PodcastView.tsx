@@ -113,7 +113,7 @@ export const PodcastHome: React.FC<PodcastHomeProps> = ({
 
       {/* Automatische afleveringen */}
       <div className="space-y-4">
-        <div className="flex items-baseline justify-between gap-2">
+        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-2">
           <h3 className="font-display text-2xl font-semibold text-[#1F1D1A]">Podcastafleveringen</h3>
           <span className="text-xs text-[#686259]">Automatisch samengesteld uit haar antwoorden</span>
         </div>
@@ -390,8 +390,8 @@ export const PodcastPlayerView: React.FC<PodcastPlayerViewProps> = ({ onBack }) 
                   idx === currentIndex ? 'bg-[#8C3B4A]/10' : 'hover:bg-[#FAF8F5]'
                 }`}
               >
-                <div className="min-w-0">
-                  <p className={`text-sm font-medium truncate ${idx === currentIndex ? 'text-[#8C3B4A]' : 'text-[#1F1D1A]'}`}>
+                <div className="min-w-0 flex-1">
+                  <p className={`text-sm font-medium line-clamp-2 break-words ${idx === currentIndex ? 'text-[#8C3B4A]' : 'text-[#1F1D1A]'}`}>
                     {item.title}
                   </p>
                   <p className="text-xs text-[#686259] truncate">

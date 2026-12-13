@@ -50306,7 +50306,7 @@ function createDefaultTimeline(ownerId = "local_device", birthYear = 1960) {
 			ownerId,
 			year: (/* @__PURE__ */ new Date()).getFullYear(),
 			title: "Haar verhaal opgenomen",
-			description: "Haar stem en herinneringen vastgelegd in Mama's Stem.",
+			description: "Haar stem en herinneringen vastgelegd in Woentify.",
 			questionId: 100,
 			recordingId: "",
 			localPhotoKey: "",
@@ -52120,79 +52120,15 @@ var ErrorBoundary = class extends import_react.Component {
 	}
 };
 // src/components/IntroVideoSection.tsx
-var INTRO_CHAPTERS = [
-	{
-		index: "01",
-		startSec: 0,
-		endSec: 5,
-		timestamp: "00:00",
-		title: "Welkom bij Mama's Stem",
-		description: "Bewaar levensverhalen in haar eigen warme stem als blijvend familie-erfgoed."
-	},
-	{
-		index: "02",
-		startSec: 5,
-		endSec: 10,
-		timestamp: "00:05",
-		title: "98 vragen in 5 hoofdstukken",
-		description: "Van jeugd en tienerjaren tot gezin, werk en levenswijsheid.",
-		targetScreen: "questions",
-		targetLabel: "Open vragen"
-	},
-	{
-		index: "03",
-		startSec: 10,
-		endSec: 15,
-		timestamp: "00:10",
-		title: "Opnemen, pauzeren & hervatten",
-		description: "Neem rustig op, pauzeer tussendoor en ga later verder waar je stopte.",
-		targetScreen: "library",
-		targetLabel: "Opnames"
-	},
-	{
-		index: "04",
-		startSec: 15,
-		endSec: 20,
-		timestamp: "00:15",
-		title: "Foto's, levenslijn & transcripties",
-		description: "Voeg foto's per jaar toe en zet elk antwoord automatisch om in tekst.",
-		targetScreen: "timeline",
-		targetLabel: "Levenslijn"
-	},
-	{
-		index: "05",
-		startSec: 20,
-		endSec: 25,
-		timestamp: "00:20",
-		title: "Privépodcast voor de familie",
-		description: "Luister alle hoofdstukken achter elkaar terug op telefoon en desktop.",
-		targetScreen: "podcast",
-		targetLabel: "Luisteren"
-	},
-	{
-		index: "06",
-		startSec: 25,
-		endSec: 30,
-		timestamp: "00:25",
-		title: "PDF-boek, MP3, MP4 & offline app",
-		description: "Exporteer het hele archief als boek, audio of video — werkt ook offline.",
-		targetScreen: "export",
-		targetLabel: "Exporteren"
-	}
-];
-var IntroVideoSection = ({ onNavigateScreen }) => {
+var IntroVideoSection = () => {
 	const { isPlaying: isPodcastPlaying, togglePlayPause } = usePlayer();
 	const videoRef = (0, import_react.useRef)(null);
-	const [collapsed, setCollapsed] = (0, import_react.useState)(() => {
-		return localStorage.getItem("moms_voice_intro_collapsed") === "1";
-	});
+	const [collapsed, setCollapsed] = (0, import_react.useState)(true);
 	const [hasStarted, setHasStarted] = (0, import_react.useState)(false);
-	const [currentSec, setCurrentSec] = (0, import_react.useState)(0);
 	const [videoError, setVideoError] = (0, import_react.useState)(false);
 	const toggleCollapsed = () => {
 		const next = !collapsed;
 		setCollapsed(next);
-		localStorage.setItem("moms_voice_intro_collapsed", next ? "1" : "0");
 		if (next && videoRef.current && !videoRef.current.paused) videoRef.current.pause();
 	};
 	const handleVideoPlay = () => {
@@ -52205,45 +52141,21 @@ var IntroVideoSection = ({ onNavigateScreen }) => {
 		setHasStarted(true);
 		el.play();
 	};
-	const handleJumpToChapter = (startSec) => {
-		const el = videoRef.current;
-		if (!el) return;
-		setHasStarted(true);
-		el.currentTime = startSec;
-		setCurrentSec(startSec);
-		el.play();
-	};
 	const handleReplay = () => {
 		const el = videoRef.current;
 		if (!el) return;
 		setHasStarted(true);
 		el.currentTime = 0;
-		setCurrentSec(0);
 		el.play();
 	};
-	const activeChapterIdx = INTRO_CHAPTERS.findIndex((ch) => currentSec >= ch.startSec && currentSec < ch.endSec);
-	const effectiveChapterIdx = activeChapterIdx >= 0 ? activeChapterIdx : hasStarted && currentSec >= 29.5 ? 5 : 0;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-		"aria-label": "Introductievideo van alle functies",
+		"aria-label": "Introductievideo",
 		className: "bg-white/92 backdrop-blur-md border border-[#E6E1D8] rounded-3xl p-5 sm:p-6 shadow-sm space-y-4",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			className: "flex flex-wrap items-center justify-between gap-3",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "min-w-0 space-y-0.5",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-					className: "text-xs font-medium text-[#8C3B4A]",
-					children: [
-						"Introductievideo · ",
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "font-mono-num",
-							children: "00:30"
-						}),
-						" · Nederlands"
-					]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-					className: "font-display text-xl sm:text-2xl font-semibold text-[#1F1D1A]",
-					children: "Ontdek alle functies & mogelijkheden"
-				})]
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+				className: "font-display text-xl sm:text-2xl font-semibold text-[#1F1D1A]",
+				children: "Introductievideo"
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "flex items-center gap-2 shrink-0",
 				children: [!collapsed && hasStarted && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
@@ -52259,103 +52171,35 @@ var IntroVideoSection = ({ onNavigateScreen }) => {
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: collapsed ? "Video tonen" : "Verbergen" }), collapsed ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronDown, { className: "w-4 h-4" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronUp, { className: "w-4 h-4" })]
 				})]
 			})]
-		}), !collapsed && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "lg:col-span-7 flex flex-col justify-between space-y-2.5",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "relative aspect-video w-full rounded-2xl overflow-hidden bg-[#1F1D1A] border border-[#E6E1D8]",
-					children: videoError ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-[#FAF8F5] space-y-2",
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, { className: "w-8 h-8 text-[#E3B8BF]" }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "text-sm font-medium",
-								children: "De introductievideo kon niet worden geladen."
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "text-xs text-white/75 max-w-md",
-								children: "Gebruik het overzicht hiernaast om direct alle onderdelen van de app te bekijken."
-							})
-						]
-					}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("video", {
-						ref: videoRef,
-						src: "/intro-nl.mp4",
-						poster: "/src/assets/images/cartoon_family_backdrop_1797022559499.jpg",
-						controls: true,
-						playsInline: true,
-						preload: "metadata",
-						onPlay: handleVideoPlay,
-						onTimeUpdate: (e) => setCurrentSec(e.currentTarget.currentTime),
-						onError: () => setVideoError(true),
-						className: "w-full h-full object-cover",
-						children: "Je browser ondersteunt geen HTML5-video."
-					}), !hasStarted && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-						type: "button",
-						onClick: handleStartFromOverlay,
-						"aria-label": "Speel de 30 seconden Nederlandse introductievideo af",
-						className: "group absolute inset-0 bg-gradient-to-t from-[#1F1D1A]/85 via-[#1F1D1A]/35 to-[#1F1D1A]/20 flex flex-col items-center justify-center p-5 text-white transition-opacity hover:from-[#1F1D1A]/90",
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "w-16 h-16 rounded-full bg-[#8C3B4A] group-hover:bg-[#9E4455] group-active:scale-95 transition-all flex items-center justify-center shadow-lg shadow-black/30",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "w-7 h-7 fill-white text-white ml-0.5" })
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-								className: "mt-3 font-display text-lg sm:text-xl font-semibold",
-								children: [
-									"Bekijk de rondleiding van ",
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "font-mono-num",
-										children: "30"
-									}),
-									" seconden"
-								]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "mt-1 text-xs sm:text-sm text-white/85",
-								children: "Nederlands gesproken · Alle functies in één overzicht"
-							})
-						]
-					})] })
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-center justify-between gap-2 text-xs text-[#686259] px-1",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Klik op een onderdeel om direct naar dat moment in de video te springen." }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-						className: "font-mono-num shrink-0",
-						children: [Math.min(30, Math.floor(currentSec)), "s / 30s"]
-					})]
+		}), !collapsed && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			className: "relative aspect-video w-full rounded-2xl overflow-hidden bg-[#1F1D1A] border border-[#E6E1D8]",
+			children: videoError ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-[#FAF8F5] space-y-2",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, { className: "w-8 h-8 text-[#E3B8BF]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "text-sm font-medium",
+					children: "De introductievideo kon niet worden geladen."
 				})]
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "lg:col-span-5 flex flex-col justify-between divide-y divide-[#F2EFE9] border border-[#F2EFE9] rounded-2xl bg-[#FAF8F5]/75 px-3.5 py-1",
-				children: INTRO_CHAPTERS.map((ch, idx) => {
-					const isActive = hasStarted && effectiveChapterIdx === idx;
-					return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: `py-2.5 flex items-start justify-between gap-2.5 transition-colors ${isActive ? "bg-white/90 -mx-2 px-2 rounded-xl" : ""}`,
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-							type: "button",
-							onClick: () => handleJumpToChapter(ch.startSec),
-							className: "flex-1 min-w-0 min-h-[44px] text-left flex items-start gap-2.5 group",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: `font-mono-num text-xs font-semibold pt-0.5 shrink-0 ${isActive ? "text-[#8C3B4A]" : "text-[#686259] group-hover:text-[#8C3B4A]"}`,
-								children: ch.timestamp
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "min-w-0",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: `text-xs sm:text-sm font-semibold leading-snug ${isActive ? "text-[#8C3B4A]" : "text-[#1F1D1A] group-hover:text-[#8C3B4A]"}`,
-									children: ch.title
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "text-xs text-[#686259] leading-relaxed mt-0.5",
-									children: ch.description
-								})]
-							})]
-						}), ch.targetScreen && onNavigateScreen && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "button",
-							onClick: () => onNavigateScreen(ch.targetScreen),
-							className: "min-h-[40px] px-2.5 rounded-lg text-xs font-medium text-[#8C3B4A] hover:bg-[#8C3B4A]/10 transition-colors whitespace-nowrap shrink-0 self-center",
-							children: ch.targetLabel
-						})]
-					}, ch.index);
+			}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("video", {
+				ref: videoRef,
+				src: "/intro-nl.mp4",
+				poster: "/src/assets/images/cartoon_family_backdrop_1797022559499.jpg",
+				controls: true,
+				playsInline: true,
+				preload: "metadata",
+				onPlay: handleVideoPlay,
+				onError: () => setVideoError(true),
+				className: "w-full h-full object-contain",
+				children: "Je browser ondersteunt geen HTML5-video."
+			}), !hasStarted && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+				type: "button",
+				onClick: handleStartFromOverlay,
+				"aria-label": "Speel de introductievideo af",
+				className: "group absolute inset-0 bg-[#1F1D1A]/35 flex items-center justify-center p-5 text-white transition-colors hover:bg-[#1F1D1A]/45",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					className: "w-16 h-16 rounded-full bg-[#8C3B4A] group-hover:bg-[#9E4455] group-active:scale-95 transition-all flex items-center justify-center shadow-lg shadow-black/30",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "w-7 h-7 fill-white text-white ml-0.5" })
 				})
-			})]
+			})] })
 		})]
 	});
 };
@@ -52370,154 +52214,33 @@ var IntroVideoModal = ({ open, onClose }) => {
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			onClick: (e) => e.stopPropagation(),
 			className: "w-full max-w-3xl max-h-[90dvh] overflow-y-auto bg-white border border-[#E6E1D8] rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4",
-			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-start justify-between gap-3",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-						className: "text-xs font-medium text-[#8C3B4A]",
-						children: [
-							"Introductievideo · ",
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "font-mono-num",
-								children: "00:30"
-							}),
-							" · Nederlands"
-						]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-						id: "intro-modal-title",
-						className: "font-display text-xl sm:text-2xl font-semibold text-[#1F1D1A]",
-						children: "Zo werkt Mama's Stem"
-					})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-						type: "button",
-						onClick: onClose,
-						"aria-label": "Sluit introductievideo",
-						className: "min-h-[44px] min-w-[44px] rounded-xl border border-[#E6E1D8] bg-[#FAF8F5] text-[#686259] hover:text-[#1F1D1A] flex items-center justify-center shrink-0",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$2, { className: "w-5 h-5" })
-					})]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "aspect-video w-full rounded-2xl overflow-hidden bg-[#1F1D1A] border border-[#E6E1D8]",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("video", {
-						src: "/intro-nl.mp4",
-						poster: "/src/assets/images/cartoon_family_backdrop_1797022559499.jpg",
-						controls: true,
-						autoPlay: true,
-						playsInline: true,
-						className: "w-full h-full object-cover",
-						children: "Je browser ondersteunt geen HTML5-video."
-					})
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-					className: "text-xs sm:text-sm text-[#686259] leading-relaxed",
-					children: "In 30 seconden zie je hoe je 98 levensvragen opneemt, pauzeert en hervat, foto's en transcripties toevoegt, alles als familiepodcast beluistert en exporteert naar PDF-boek, MP3 of MP4 — ook offline."
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex items-center justify-between gap-3",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+					id: "intro-modal-title",
+					className: "font-display text-xl sm:text-2xl font-semibold text-[#1F1D1A]",
+					children: "Zo werkt Woentify"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					type: "button",
+					onClick: onClose,
+					"aria-label": "Sluit introductievideo",
+					className: "min-h-[44px] min-w-[44px] rounded-xl border border-[#E6E1D8] bg-[#FAF8F5] text-[#686259] hover:text-[#1F1D1A] flex items-center justify-center shrink-0",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$2, { className: "w-5 h-5" })
+				})]
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "aspect-video w-full rounded-2xl overflow-hidden bg-[#1F1D1A] border border-[#E6E1D8]",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("video", {
+					src: "/intro-nl.mp4",
+					poster: "/src/assets/images/cartoon_family_backdrop_1797022559499.jpg",
+					controls: true,
+					autoPlay: true,
+					playsInline: true,
+					className: "w-full h-full object-contain",
+					children: "Je browser ondersteunt geen HTML5-video."
 				})
-			]
+			})]
 		})
 	});
-};
-// src/components/PWAInstallButton.tsx
-var PWAInstallButton = ({ variant = "compact" }) => {
-	const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
-	const [showGuide, setShowGuide] = (0, import_react.useState)(false);
-	if (isInstalled) return null;
-	if (isInstallable) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-		onClick: () => void install(),
-		className: variant === "full" ? "w-full min-h-[44px] flex items-center justify-center gap-2 rounded-xl bg-[#8C3B4A] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#76303D] transition-colors whitespace-nowrap shrink-0" : "min-h-[40px] flex items-center gap-1.5 rounded-lg border border-[#E6E1D8] bg-white px-3 py-1.5 text-xs font-medium text-[#1F1D1A] hover:bg-[#F2EFE9] transition-colors whitespace-nowrap shrink-0",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Installeer Android-app" })]
-	});
-	if (isIOS) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-		onClick: () => setShowGuide(true),
-		className: variant === "full" ? "w-full min-h-[44px] flex items-center justify-center gap-2 rounded-xl border border-[#E6E1D8] bg-white px-4 py-2.5 text-sm font-medium text-[#1F1D1A] hover:bg-[#F2EFE9] transition-colors whitespace-nowrap shrink-0" : "min-h-[40px] flex items-center gap-1.5 rounded-lg border border-[#E6E1D8] bg-white px-3 py-1.5 text-xs font-medium text-[#1F1D1A] hover:bg-[#F2EFE9] transition-colors whitespace-nowrap shrink-0",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Smartphone, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "App installeren" })]
-	}), showGuide && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: "fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "w-full max-w-sm rounded-3xl bg-white p-6 border border-[#E6E1D8] space-y-4",
-			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-					className: "font-display text-xl font-semibold text-[#1F1D1A]",
-					children: "Zet op beginscherm"
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-					className: "text-sm text-[#686259] leading-relaxed",
-					children: [
-						"1. Tik op het pictogram ",
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Deel" }),
-						" in de browserbalk.",
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("br", {}),
-						"2. Scrol omlaag en kies ",
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Zet op beginscherm" }),
-						" om Mama's Stem als app te gebruiken."
-					]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-					onClick: () => setShowGuide(false),
-					className: "w-full min-h-[44px] rounded-xl bg-[#8C3B4A] text-white text-sm font-medium hover:bg-[#76303D] transition-colors",
-					children: "Gereed"
-				})
-			]
-		})
-	})] });
-	if (variant === "full") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-		onClick: () => setShowGuide(true),
-		className: "w-full min-h-[44px] flex items-center justify-center gap-2 rounded-xl border border-[#E6E1D8] bg-white px-4 py-2.5 text-sm font-medium text-[#1F1D1A] hover:bg-[#F2EFE9] transition-colors whitespace-nowrap shrink-0",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Smartphone, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Installeren op Android" })]
-	}), showGuide && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: "fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "w-full max-w-sm rounded-3xl bg-white p-6 border border-[#E6E1D8] space-y-4",
-			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-					className: "font-display text-xl font-semibold text-[#1F1D1A]",
-					children: "Installeren op Android"
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-					className: "text-sm text-[#686259] leading-relaxed",
-					children: [
-						"Open het Chrome-menu op Android en tik op ",
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "App installeren" }),
-						" of",
-						" ",
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Toevoegen aan startscherm" }),
-						" om Mama's Stem schermvullend en offline te gebruiken."
-					]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-					onClick: () => setShowGuide(false),
-					className: "w-full min-h-[44px] rounded-xl bg-[#8C3B4A] text-white text-sm font-medium hover:bg-[#76303D] transition-colors",
-					children: "Begrepen"
-				})
-			]
-		})
-	})] });
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, { children: showGuide && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: "fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "w-full max-w-sm rounded-3xl bg-white p-6 border border-[#E6E1D8] space-y-4",
-			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-					className: "font-display text-xl font-semibold text-[#1F1D1A]",
-					children: "Installeren op Android"
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-					className: "text-sm text-[#686259] leading-relaxed",
-					children: [
-						"Open het Chrome-menu op Android en tik op ",
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "App installeren" }),
-						" of",
-						" ",
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Toevoegen aan startscherm" }),
-						" om Mama's Stem schermvullend en offline te gebruiken."
-					]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-					onClick: () => setShowGuide(false),
-					className: "w-full min-h-[44px] rounded-xl bg-[#8C3B4A] text-white text-sm font-medium hover:bg-[#76303D] transition-colors",
-					children: "Begrepen"
-				})
-			]
-		})
-	}) });
 };
 // src/components/HomeAndWelcome.tsx
 var WelcomeView = ({ onComplete, onCancelToHome }) => {
@@ -52591,7 +52314,7 @@ var WelcomeView = ({ onComplete, onCancelToHome }) => {
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
 								className: "font-display text-3xl sm:text-4xl font-semibold mt-1",
-								children: "Mama's Stem"
+								children: "Woentify"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 								className: "text-sm text-white/90 mt-2 max-w-md leading-relaxed",
@@ -52606,10 +52329,17 @@ var WelcomeView = ({ onComplete, onCancelToHome }) => {
 						noValidate: true,
 						className: "space-y-5",
 						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-								className: "font-display text-2xl font-semibold text-[#1F1D1A]",
-								children: "Woen Memoirly"
-							}) }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center gap-3",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+									src: "/assets/aistudio/image_e795d53c_cd0f21d4.jpg",
+									alt: "Woentify",
+									className: "w-11 h-11 rounded-xl object-cover border border-[#E6E1D8] shadow-xs shrink-0"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+									className: "font-display text-2xl font-semibold text-[#1F1D1A]",
+									children: "Woentify"
+								})]
+							}),
 							validationError && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 								className: "rounded-xl bg-[#8C3B4A]/10 border border-[#8C3B4A]/25 px-3.5 py-2.5 text-sm text-[#8C3B4A]",
 								children: validationError
@@ -52671,21 +52401,14 @@ var WelcomeView = ({ onComplete, onCancelToHome }) => {
 								})]
 							})
 						]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 						className: "pt-4 border-t border-[#F2EFE9] space-y-3",
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-								type: "button",
-								onClick: () => setShowIntroModal(true),
-								className: "w-full min-h-[44px] px-4 rounded-xl border border-[#E6E1D8] bg-[#FAF8F5] hover:bg-[#F2EFE9] text-sm font-medium text-[#1F1D1A] inline-flex items-center justify-center gap-2 transition-colors",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "w-4 h-4 text-[#8C3B4A] fill-[#8C3B4A]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Bekijk introductievideo (0:30 · Nederlands)" })]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PWAInstallButton, { variant: "full" }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "text-xs text-[#686259] text-center",
-								children: "Werkt offline op Android en desktop · Altijd te exporteren naar PDF & ZIP"
-							})
-						]
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => setShowIntroModal(true),
+							className: "w-full min-h-[44px] px-4 rounded-xl border border-[#E6E1D8] bg-[#FAF8F5] hover:bg-[#F2EFE9] text-sm font-medium text-[#1F1D1A] inline-flex items-center justify-center gap-2 transition-colors",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "w-4 h-4 text-[#8C3B4A] fill-[#8C3B4A]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Bekijk introductievideo" })]
+						})
 					})]
 				})]
 			}),
@@ -52696,7 +52419,7 @@ var WelcomeView = ({ onComplete, onCancelToHome }) => {
 		]
 	});
 };
-var HomeDashboardView = ({ onSelectCategory, onRecordQuestion, onNavigateScreen }) => {
+var HomeDashboardView = ({ onSelectCategory, onRecordQuestion }) => {
 	const { profile, recordings, photos, drafts, answeredQuestionIds } = useArchive();
 	const totalQuestions = LIFE_QUESTIONS.length;
 	const completedCount = answeredQuestionIds.size;
@@ -52717,14 +52440,14 @@ var HomeDashboardView = ({ onSelectCategory, onRecordQuestion, onNavigateScreen 
 				className: "bg-white/92 backdrop-blur-md border border-[#E6E1D8] rounded-3xl p-5 sm:p-6 shadow-sm space-y-3.5",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-start justify-between gap-4",
+						className: "flex items-start justify-between gap-3",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "min-w-0",
+							className: "min-w-0 flex-1",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-								className: "text-xs font-medium text-[#8C3B4A] truncate",
+								className: "text-xs font-medium text-[#8C3B4A] break-words",
 								children: ["Voortgang herinneringsboek · Voor ", profile.motherName]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-								className: "font-display text-2xl sm:text-3xl font-semibold text-[#1F1D1A] truncate mt-0.5",
+								className: "font-display text-2xl sm:text-3xl font-semibold text-[#1F1D1A] break-words mt-0.5",
 								children: profile.bookTitle
 							})]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -52799,7 +52522,7 @@ var HomeDashboardView = ({ onSelectCategory, onRecordQuestion, onNavigateScreen 
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mic, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Verder opnemen" })]
 				})]
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(IntroVideoSection, { onNavigateScreen }),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(IntroVideoSection, {}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
 				"aria-label": "Hoofdstukken",
 				className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5",
@@ -52831,7 +52554,7 @@ var HomeDashboardView = ({ onSelectCategory, onRecordQuestion, onNavigateScreen 
 								className: "absolute inset-0 w-full h-full object-cover object-[50%_22%] group-hover:scale-[1.03] transition-transform duration-500"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "absolute inset-0 bg-gradient-to-t from-[#1F1D1A]/95 via-[#1F1D1A]/65 to-[#1F1D1A]/25",
+								className: "absolute inset-0 bg-gradient-to-t from-[#1F1D1A]/95 via-[#1F1D1A]/65 to-[#1F1D1A]/60",
 								"aria-hidden": "true"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -52901,7 +52624,7 @@ var HomeDashboardView = ({ onSelectCategory, onRecordQuestion, onNavigateScreen 
 												e.stopPropagation();
 												onRecordQuestion(nextInCat);
 											},
-											className: "flex-1 min-h-[44px] px-4 rounded-xl bg-[#8C3B4A] hover:bg-[#9E4455] active:scale-[0.99] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-all shadow-sm whitespace-nowrap",
+											className: "flex-1 min-w-0 min-h-[44px] px-3 sm:px-4 rounded-xl bg-[#8C3B4A] hover:bg-[#9E4455] active:scale-[0.99] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 sm:gap-2 transition-all shadow-sm",
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mic, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: allDone ? `Opnieuw opnemen (V${nextInCat.id})` : `Vraag ${nextInCat.id} opnemen` })]
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 											className: "min-h-[44px] px-3 rounded-xl bg-white/15 backdrop-blur-xs text-white text-xs font-medium inline-flex items-center justify-center gap-1 whitespace-nowrap shrink-0",
@@ -53142,7 +52865,7 @@ var QuestionListView = ({ selectedCategory, onChangeCategory, onSelectQuestion, 
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("select", {
 					value: selectedCategory,
 					onChange: (e) => onChangeCategory(e.target.value),
-					className: "min-h-[44px] px-3.5 rounded-xl bg-white/95 border border-[#E6E1D8] text-sm text-[#1F1D1A] focus:outline-none focus:border-[#8C3B4A]",
+					className: "w-full md:w-auto min-w-0 max-w-full min-h-[44px] px-3.5 rounded-xl bg-white/95 border border-[#E6E1D8] text-sm text-[#1F1D1A] focus:outline-none focus:border-[#8C3B4A]",
 					"aria-label": "Filter op hoofdstuk",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("option", {
 						value: "all",
@@ -53414,7 +53137,7 @@ var QuestionDetailView = ({ question, onBack, onStartRecord, onOpenPlayer }) => 
 									className: "inline-flex items-center gap-1.5 text-xs font-medium text-[#686259]",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileText, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: rec.transcriptStatus === "transcribing" ? "Audio wordt getranscribeerd..." : rec.transcript ? "Transcriptie beschikbaar" : "Nog geen transcriptie" })]
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "flex items-center gap-2",
+									className: "flex flex-wrap items-center gap-2",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 										onClick: () => {
 											setTranscribeError(null);
@@ -53525,11 +53248,11 @@ var QuestionDetailView = ({ question, onBack, onStartRecord, onOpenPlayer }) => 
 									className: "w-full h-full object-cover"
 								})
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "p-3 flex items-center justify-between gap-2",
+								className: "p-3 flex items-start justify-between gap-2",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "min-w-0",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "text-xs font-medium text-[#1F1D1A] truncate",
+										className: "text-xs font-medium text-[#1F1D1A] line-clamp-2 break-words",
 										children: photo.caption || "Familiefoto"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 										className: "text-[11px] font-mono-num text-[#686259]",
@@ -64150,7 +63873,7 @@ async function renderCoverCanvas(profile, scope, trackCount, durationSec) {
 	ctx.fillStyle = gradient;
 	ctx.fillRect(0, 0, width, height);
 	const mins = Math.max(1, Math.round(durationSec / 60));
-	const eyebrow = category ? `LUISTERBOEK · HOOFDSTUK ${category.episodeNumber}` : "MAMA'S STEM · VOLLEDIG LUISTERBOEK";
+	const eyebrow = category ? `LUISTERBOEK · HOOFDSTUK ${category.episodeNumber}` : "WOENTIFY · VOLLEDIG LUISTERBOEK";
 	const mainTitle = category ? category.title : profile.bookTitle || "Het Verhaal van Mijn Moeder";
 	const subtitle = `Verteld door ${profile.motherName} · ${trackCount} ${trackCount === 1 ? "verhaal" : "verhalen"} · ±${mins} min`;
 	ctx.fillStyle = "#E3B8BF";
@@ -64711,13 +64434,13 @@ var RecordingStudio = ({ question, existingCount, nextQuestion, onCancel, onSave
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "max-w-2xl mx-auto space-y-6 pb-8",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "flex items-center justify-between gap-4",
+			className: "flex flex-wrap items-center justify-between gap-2",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 				onClick: () => void handleBack(),
-				className: "min-h-[44px] inline-flex items-center gap-2 text-sm font-medium text-[#686259] hover:text-[#1F1D1A] transition-colors",
+				className: "min-h-[44px] inline-flex items-center gap-2 text-sm font-medium text-[#686259] hover:text-[#1F1D1A] transition-colors shrink-0",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLeft, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Terug" })]
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-				className: "text-xs text-[#686259]",
+				className: "text-xs text-[#686259] text-right min-w-0 break-words",
 				children: [
 					"Vraag ",
 					question.id,
@@ -64803,7 +64526,7 @@ var RecordingStudio = ({ question, existingCount, nextQuestion, onCancel, onSave
 								className: "min-h-[42px] px-4 rounded-xl border border-[#E6E1D8] bg-white text-xs font-medium text-[#686259] inline-flex items-center gap-2 hover:text-[#1F1D1A] transition-colors",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Opnieuw beginnen (concept wissen)" })]
 							}) : phase === "review" && previewUrl ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "w-full grid grid-cols-2 sm:flex items-center justify-center gap-3",
+								className: "w-full grid grid-cols-1 sm:flex items-center justify-center gap-2.5 sm:gap-3",
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("audio", {
 										ref: previewAudioRef,
@@ -64879,12 +64602,12 @@ var RecordingStudio = ({ question, existingCount, nextQuestion, onCancel, onSave
 							placeholder: "Voeg genoemde personen, plaatsen of context toe..."
 						})] }),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-							className: "flex items-center gap-3 min-h-[44px] cursor-pointer",
+							className: "flex items-start sm:items-center gap-3 min-h-[44px] cursor-pointer",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 								type: "checkbox",
 								checked: autoTranscribe,
 								onChange: (e) => setAutoTranscribe(e.target.checked),
-								className: "w-4 h-4 accent-[#8C3B4A]"
+								className: "mt-0.5 sm:mt-0 w-4 h-4 accent-[#8C3B4A] shrink-0"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 								className: "text-sm text-[#1F1D1A]",
 								children: "Maak na het opslaan automatisch een bewerkbare AI-transcriptie"
@@ -64989,9 +64712,9 @@ var RecordingLibraryView = ({ onOpenPlayer, onOpenQuestion }) => {
 					const cat = getCategoryById(rec.categoryId);
 					const q = getQuestionById(rec.questionId);
 					return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "p-4 sm:p-5 flex items-center justify-between gap-3",
+						className: "p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center gap-3 min-w-0 flex-1",
+							className: "flex items-start sm:items-center gap-3 min-w-0 flex-1",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								onClick: () => void playQueue(filtered, idx, 0, false).then(onOpenPlayer),
 								className: "min-h-[44px] min-w-[44px] rounded-full bg-[#8C3B4A] text-white flex items-center justify-center hover:bg-[#76303D] transition-colors shrink-0",
@@ -65002,7 +64725,7 @@ var RecordingLibraryView = ({ onOpenPlayer, onOpenQuestion }) => {
 								className: "min-w-0 flex-1 text-left space-y-0.5",
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-										className: "text-xs text-[#686259] truncate",
+										className: "text-xs text-[#686259] break-words",
 										children: [
 											"V",
 											rec.questionId,
@@ -65016,17 +64739,17 @@ var RecordingLibraryView = ({ onOpenPlayer, onOpenQuestion }) => {
 										]
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "text-sm sm:text-base font-medium text-[#1F1D1A] truncate",
+										className: "text-sm sm:text-base font-medium text-[#1F1D1A] line-clamp-2 break-words",
 										children: rec.title
 									}),
 									q && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "text-xs text-[#686259] truncate",
+										className: "text-xs text-[#686259] line-clamp-2",
 										children: q.prompt
 									})
 								]
 							})]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center gap-1.5 shrink-0",
+							className: "flex items-center justify-end gap-1.5 shrink-0",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								onClick: () => void toggleFavoriteRecording(rec.id),
 								className: "min-h-[44px] min-w-[44px] rounded-xl border border-[#E6E1D8] flex items-center justify-center hover:bg-[#FAF8F5] transition-colors",
@@ -65112,7 +64835,7 @@ var TranscriptViewerView = () => {
 									children: q?.prompt || rec.title
 								})]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center gap-2",
+								className: "flex flex-wrap items-center gap-2",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 									onClick: () => {
 										setError(null);
@@ -65245,7 +64968,7 @@ var PodcastHome = ({ onOpenPlayer, onStartRecordingPrompt, onOpenExport }) => {
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			className: "space-y-4",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "flex items-baseline justify-between gap-2",
+				className: "flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-2",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
 					className: "font-display text-2xl font-semibold text-[#1F1D1A]",
 					children: "Podcastafleveringen"
@@ -65490,9 +65213,9 @@ var PodcastPlayerView = ({ onBack }) => {
 						onClick: () => void playQueue(queue, idx, 0, false),
 						className: `w-full min-h-[48px] py-2.5 px-2 text-left flex items-center justify-between gap-3 rounded-xl transition-colors ${idx === currentIndex ? "bg-[#8C3B4A]/10" : "hover:bg-[#FAF8F5]"}`,
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "min-w-0",
+							className: "min-w-0 flex-1",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: `text-sm font-medium truncate ${idx === currentIndex ? "text-[#8C3B4A]" : "text-[#1F1D1A]"}`,
+								className: `text-sm font-medium line-clamp-2 break-words ${idx === currentIndex ? "text-[#8C3B4A]" : "text-[#1F1D1A]"}`,
 								children: item.title
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 								className: "text-xs text-[#686259] truncate",
@@ -87955,7 +87678,7 @@ function le() {
 	}, t.allowFsRead = void 0, t.loadImageFile = t.loadFile;
 }(E.API), function(e) {
 	function r() {
-		return (i.html2canvas ? Promise.resolve(i.html2canvas) : __vitePreload(() => import("./html2canvas-BqqoDF66.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [])).catch(function(t) {
+		return (i.html2canvas ? Promise.resolve(i.html2canvas) : __vitePreload(() => import("./html2canvas-qGtcI6Gr.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [])).catch(function(t) {
 			return Promise.reject(/* @__PURE__ */ new Error("Could not load html2canvas: " + t));
 		}).then(function(t) {
 			return t.default ? t.default : t;
@@ -89122,7 +88845,7 @@ function le() {
 		ignoreAnimation: !0,
 		ignoreDimensions: !0
 	}, d = this;
-	return (i.canvg ? Promise.resolve(i.canvg) : __vitePreload(() => import("./index.es-BOPbfhXM.js"), [])).catch(function(t) {
+	return (i.canvg ? Promise.resolve(i.canvg) : __vitePreload(() => import("./index.es-DHR1YdzV.js"), [])).catch(function(t) {
 		return Promise.reject(/* @__PURE__ */ new Error("Could not load canvg: " + t));
 	}).then(function(t) {
 		return t.default ? t.default : t;
@@ -92519,6 +92242,110 @@ async function generateFamilyArchiveZip(profile, recordings, photos, timeline, o
 	onProgress?.("Archief comprimeren...");
 	return zip.generateAsync({ type: "blob" });
 }
+// src/components/PWAInstallButton.tsx
+var PWAInstallButton = ({ variant = "compact" }) => {
+	const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
+	const [showGuide, setShowGuide] = (0, import_react.useState)(false);
+	if (isInstalled) return null;
+	if (isInstallable) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+		onClick: () => void install(),
+		className: variant === "full" ? "w-full min-h-[44px] flex items-center justify-center gap-2 rounded-xl bg-[#8C3B4A] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#76303D] transition-colors whitespace-nowrap shrink-0" : "min-h-[40px] flex items-center gap-1.5 rounded-lg border border-[#E6E1D8] bg-white px-3 py-1.5 text-xs font-medium text-[#1F1D1A] hover:bg-[#F2EFE9] transition-colors whitespace-nowrap shrink-0",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Installeer Android-app" })]
+	});
+	if (isIOS) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+		onClick: () => setShowGuide(true),
+		className: variant === "full" ? "w-full min-h-[44px] flex items-center justify-center gap-2 rounded-xl border border-[#E6E1D8] bg-white px-4 py-2.5 text-sm font-medium text-[#1F1D1A] hover:bg-[#F2EFE9] transition-colors whitespace-nowrap shrink-0" : "min-h-[40px] flex items-center gap-1.5 rounded-lg border border-[#E6E1D8] bg-white px-3 py-1.5 text-xs font-medium text-[#1F1D1A] hover:bg-[#F2EFE9] transition-colors whitespace-nowrap shrink-0",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Smartphone, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "App installeren" })]
+	}), showGuide && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		className: "fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "w-full max-w-sm rounded-3xl bg-white p-6 border border-[#E6E1D8] space-y-4",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+					className: "font-display text-xl font-semibold text-[#1F1D1A]",
+					children: "Zet op beginscherm"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+					className: "text-sm text-[#686259] leading-relaxed",
+					children: [
+						"1. Tik op het pictogram ",
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Deel" }),
+						" in de browserbalk.",
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("br", {}),
+						"2. Scrol omlaag en kies ",
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Zet op beginscherm" }),
+						" om Woentify als app te gebruiken."
+					]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					onClick: () => setShowGuide(false),
+					className: "w-full min-h-[44px] rounded-xl bg-[#8C3B4A] text-white text-sm font-medium hover:bg-[#76303D] transition-colors",
+					children: "Gereed"
+				})
+			]
+		})
+	})] });
+	if (variant === "full") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+		onClick: () => setShowGuide(true),
+		className: "w-full min-h-[44px] flex items-center justify-center gap-2 rounded-xl border border-[#E6E1D8] bg-white px-4 py-2.5 text-sm font-medium text-[#1F1D1A] hover:bg-[#F2EFE9] transition-colors whitespace-nowrap shrink-0",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Smartphone, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Installeren op Android" })]
+	}), showGuide && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		className: "fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "w-full max-w-sm rounded-3xl bg-white p-6 border border-[#E6E1D8] space-y-4",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+					className: "font-display text-xl font-semibold text-[#1F1D1A]",
+					children: "Installeren op Android"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+					className: "text-sm text-[#686259] leading-relaxed",
+					children: [
+						"Open het Chrome-menu op Android en tik op ",
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "App installeren" }),
+						" of",
+						" ",
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Toevoegen aan startscherm" }),
+						" om Woentify schermvullend en offline te gebruiken."
+					]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					onClick: () => setShowGuide(false),
+					className: "w-full min-h-[44px] rounded-xl bg-[#8C3B4A] text-white text-sm font-medium hover:bg-[#76303D] transition-colors",
+					children: "Begrepen"
+				})
+			]
+		})
+	})] });
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, { children: showGuide && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		className: "fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "w-full max-w-sm rounded-3xl bg-white p-6 border border-[#E6E1D8] space-y-4",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+					className: "font-display text-xl font-semibold text-[#1F1D1A]",
+					children: "Installeren op Android"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+					className: "text-sm text-[#686259] leading-relaxed",
+					children: [
+						"Open het Chrome-menu op Android en tik op ",
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "App installeren" }),
+						" of",
+						" ",
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Toevoegen aan startscherm" }),
+						" om Woentify schermvullend en offline te gebruiken."
+					]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					onClick: () => setShowGuide(false),
+					className: "w-full min-h-[44px] rounded-xl bg-[#8C3B4A] text-white text-sm font-medium hover:bg-[#76303D] transition-colors",
+					children: "Begrepen"
+				})
+			]
+		})
+	}) });
+};
 // src/components/LegacyViews.tsx
 var TimelineView = ({ onOpenPlayer }) => {
 	const { timeline, recordings, photos, addMilestone, removeMilestone } = useArchive();
@@ -92672,7 +92499,7 @@ var TimelineView = ({ onOpenPlayer }) => {
 					return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "bg-white border border-[#E6E1D8] rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row gap-5 justify-between",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-start gap-5",
+							className: "flex items-start gap-4 sm:gap-5 min-w-0 flex-1",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 								className: "shrink-0 pt-0.5",
 								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
@@ -92680,20 +92507,23 @@ var TimelineView = ({ onOpenPlayer }) => {
 									children: item.year
 								})
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "space-y-2",
+								className: "min-w-0 flex-1 space-y-2",
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-										className: "font-display text-xl font-semibold text-[#1F1D1A]",
+										className: "font-display text-xl font-semibold text-[#1F1D1A] break-words",
 										children: item.title
 									}),
 									item.description && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "text-sm text-[#686259] leading-relaxed",
+										className: "text-sm text-[#686259] leading-relaxed break-words",
 										children: item.description
 									}),
 									linkedRec && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 										onClick: () => void playQueue([linkedRec], 0, 0, false).then(onOpenPlayer),
-										className: "min-h-[40px] px-4 rounded-xl bg-[#FAF8F5] border border-[#E6E1D8] text-xs font-medium text-[#1F1D1A] inline-flex items-center gap-2 hover:bg-[#F2EFE9] transition-colors",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "w-3.5 h-3.5 text-[#8C3B4A]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: ["Luister: ", linkedRec.title] })]
+										className: "max-w-full min-h-[40px] px-3.5 py-2 rounded-xl bg-[#FAF8F5] border border-[#E6E1D8] text-xs font-medium text-[#1F1D1A] inline-flex items-center gap-2 text-left hover:bg-[#F2EFE9] transition-colors",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "w-3.5 h-3.5 text-[#8C3B4A] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+											className: "break-words",
+											children: ["Luister: ", linkedRec.title]
+										})]
 									})
 								]
 							})]
@@ -92761,7 +92591,7 @@ var PhotoGalleryView = ({ onOpenQuestion }) => {
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
 						value: questionId,
 						onChange: (e) => setQuestionId(Number(e.target.value)),
-						className: "min-h-[44px] px-3 rounded-xl bg-[#FAF8F5] border border-[#E6E1D8] text-sm",
+						className: "w-full min-w-0 min-h-[44px] px-3 rounded-xl bg-[#FAF8F5] border border-[#E6E1D8] text-sm",
 						"aria-label": "Vraag bij foto",
 						children: LIFE_QUESTIONS.map((q) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("option", {
 							value: q.id,
@@ -92836,18 +92666,18 @@ var PhotoGalleryView = ({ onOpenQuestion }) => {
 											photo.questionId
 										]
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "text-sm font-medium text-[#1F1D1A] truncate",
+										className: "text-sm font-medium text-[#1F1D1A] line-clamp-2 break-words",
 										children: photo.caption || "Familieherinnering"
 									})]
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 									onClick: () => void removePhoto(photo.id),
-									className: "min-h-[36px] min-w-[36px] rounded-lg text-[#686259] flex items-center justify-center hover:text-[#8C3B4A] transition-colors",
+									className: "min-h-[36px] min-w-[36px] rounded-lg text-[#686259] flex items-center justify-center hover:text-[#8C3B4A] transition-colors shrink-0",
 									"aria-label": "Foto verwijderen",
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "w-4 h-4" })
 								})]
 							}), q && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								onClick: () => onOpenQuestion(q.id),
-								className: "text-xs font-medium text-[#8C3B4A] hover:underline text-left truncate block max-w-full",
+								className: "text-xs font-medium text-[#8C3B4A] hover:underline text-left line-clamp-2 block max-w-full",
 								children: [
 									getCategoryById(q.categoryId).title,
 									": ",
@@ -92993,8 +92823,8 @@ var ExportCenterView = () => {
 		setErrorText(null);
 		try {
 			const zip = await generateFamilyArchiveZip(profile, recordings, photos, timeline, setStatusText);
-			triggerDownload(zip, "MamasStemArchief.zip");
-			setStatusText("MamasStemArchief.zip gedownload — klaar voor Google Drive, OneDrive of een externe schijf.");
+			triggerDownload(zip, "WoentifyArchief.zip");
+			setStatusText("WoentifyArchief.zip gedownload — klaar voor Google Drive, OneDrive of een externe schijf.");
 		} finally {
 			setBusy(null);
 		}
@@ -93294,7 +93124,7 @@ var ExportCenterView = () => {
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
 								className: "font-display text-2xl font-semibold text-[#1F1D1A]",
-								children: "MamasStemArchief.zip"
+								children: "WoentifyArchief.zip"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 								className: "text-sm text-[#686259] leading-relaxed",
@@ -93449,7 +93279,7 @@ var SettingsView = ({ onRequestRestart }) => {
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 						className: "text-sm text-[#686259]",
-						children: "Installeer Mama's Stem op je Android-telefoon voor schermvullend gebruik, offline toegang en bediening vanaf het vergrendelscherm."
+						children: "Installeer Woentify op je Android-telefoon voor schermvullend gebruik, offline toegang en bediening vanaf het vergrendelscherm."
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PWAInstallButton, { variant: "full" })
 				]
@@ -93566,7 +93396,7 @@ var RestartConfirmModal = ({ open, recordingCount, photoCount, onClose, onConfir
 					]
 				})]
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "grid grid-cols-2 gap-3 pt-1",
+				className: "grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 pt-1",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 					type: "button",
 					onClick: onClose,
@@ -93613,7 +93443,7 @@ var RestartConfirmModal = ({ open, recordingCount, photoCount, onClose, onConfir
 					children: error
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "grid grid-cols-2 gap-3 pt-1",
+					className: "grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 pt-1",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 						type: "button",
 						disabled: busy,
@@ -93637,9 +93467,9 @@ var RestartConfirmModal = ({ open, recordingCount, photoCount, onClose, onConfir
 };
 // src/App.tsx
 var SCREEN_TITLES = {
-	splash: "Mama's Stem",
-	welcome: "Welkom bij Mama's Stem",
-	home: "Mama's Stem",
+	splash: "Woentify",
+	welcome: "Welkom bij Woentify",
+	home: "Woentify",
 	categories: "Levenshoofdstukken",
 	questions: `${LIFE_QUESTIONS.length} Vragen`,
 	question_detail: "Vraag & herinnering",
@@ -93706,13 +93536,13 @@ var MainShell = () => {
 			className: "relative z-10 flex flex-col items-center",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-					src: "/icon.svg",
-					alt: "Mama's Stem",
-					className: "w-20 h-20 rounded-2xl shadow-lg mb-5"
+					src: "/assets/aistudio/image_e795d53c_cd0f21d4.jpg",
+					alt: "Woentify",
+					className: "w-24 h-24 rounded-3xl shadow-lg object-cover mb-5"
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
 					className: "font-display text-3xl font-semibold tracking-tight",
-					children: "Mama's Stem"
+					children: "Woentify"
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 					className: "text-sm text-white/85 mt-1.5",
@@ -93812,10 +93642,14 @@ var MainShell = () => {
 					className: "space-y-6",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 						className: "flex items-center justify-between px-2",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							onClick: () => setScreen("home"),
-							className: "font-display text-xl font-semibold text-[#1F1D1A] whitespace-nowrap shrink-0",
-							children: "Mama's Stem"
+							className: "flex items-center gap-2.5 font-display text-xl font-semibold text-[#1F1D1A] whitespace-nowrap shrink-0",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+								src: "/assets/aistudio/image_e795d53c_cd0f21d4.jpg",
+								alt: "",
+								className: "w-9 h-9 rounded-xl object-cover border border-[#E6E1D8] shadow-xs shrink-0"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Woentify" })]
 						})
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("nav", {
 						className: "space-y-1",
@@ -93836,9 +93670,9 @@ var MainShell = () => {
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Restart" })]
 						})]
 					})]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 					className: "space-y-3 pt-4 border-t border-[#F2EFE9]",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "px-2 space-y-1",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 							className: "text-xs font-medium text-[#1F1D1A] truncate",
@@ -93852,7 +93686,7 @@ var MainShell = () => {
 								" beantwoord"
 							]
 						})]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PWAInstallButton, { variant: "full" })]
+					})
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
@@ -93902,11 +93736,7 @@ var MainShell = () => {
 								setSelectedCategory(catId);
 								setScreen("questions");
 							},
-							onRecordQuestion: (q) => startDirectRecording(q, "home"),
-							onNavigateScreen: (target) => {
-								if (target === "questions") setSelectedCategory("all");
-								setScreen(target);
-							}
+							onRecordQuestion: (q) => startDirectRecording(q, "home")
 						}),
 						screen === "categories" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CategoryListView, { onSelectCategory: (catId) => {
 							setSelectedCategory(catId);
@@ -94079,18 +93909,21 @@ var MainShell = () => {
 								setShowMoreMenu(false);
 								setScreen(item.id);
 							},
-							className: "min-h-[48px] px-4 rounded-2xl bg-[#FAF8F5] border border-[#E6E1D8] text-sm font-medium text-[#1F1D1A] flex items-center gap-2.5",
+							className: "min-h-[48px] px-3 sm:px-4 rounded-2xl bg-[#FAF8F5] border border-[#E6E1D8] text-xs sm:text-sm font-medium text-[#1F1D1A] flex items-center gap-2 min-w-0 text-left",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "text-[#8C3B4A]",
+								className: "text-[#8C3B4A] shrink-0",
 								children: item.icon
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: item.label })]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "break-words",
+								children: item.label
+							})]
 						}, item.id)), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
 							onClick: () => {
 								setShowMoreMenu(false);
 								setShowRestartModal(true);
 							},
-							className: "min-h-[48px] px-4 rounded-2xl bg-[#9E2A2B]/8 border border-[#9E2A2B]/25 text-sm font-semibold text-[#9E2A2B] flex items-center gap-2.5",
+							className: "min-h-[48px] px-3 sm:px-4 rounded-2xl bg-[#9E2A2B]/8 border border-[#9E2A2B]/25 text-xs sm:text-sm font-semibold text-[#9E2A2B] flex items-center gap-2 min-w-0 text-left",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Restart" })]
 						})]
 					})]

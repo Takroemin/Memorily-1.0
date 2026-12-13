@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Woen Memoirly</string>
-    <string name="title_activity_main">Woen Memoirly</string>
+    <string name="app_name">Woentify</string>
+    <string name="title_activity_main">Woentify</string>
     <string name="package_name">com.woen.memoirly</string>
     <string name="custom_url_scheme">com.woen.memoirly</string>
 </resources>

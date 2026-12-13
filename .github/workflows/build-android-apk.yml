@@ -54,14 +54,14 @@ jobs:
           else
             keytool -genkeypair -v \
               -keystore android/app/woen-release.jks \
-              -alias woenmemoirly \
+              -alias woentify \
               -keyalg RSA -keysize 2048 -validity 10000 \
               -storepass "${{ github.run_id }}-WoenSafeKey!" \
               -keypass "${{ github.run_id }}-WoenSafeKey!" \
-              -dname "CN=Woen Memoirly, OU=Family, O=Woen, L=NL, C=NL"
+              -dname "CN=Woentify, OU=Family, O=Woen, L=NL, C=NL"
             echo "WOEN_KEYSTORE_PATH=${{ github.workspace }}/android/app/woen-release.jks" >> $GITHUB_ENV
             echo "WOEN_KEYSTORE_PASSWORD=${{ github.run_id }}-WoenSafeKey!" >> $GITHUB_ENV
-            echo "WOEN_KEY_ALIAS=woenmemoirly" >> $GITHUB_ENV
+            echo "WOEN_KEY_ALIAS=woentify" >> $GITHUB_ENV
             echo "WOEN_KEY_PASSWORD=${{ github.run_id }}-WoenSafeKey!" >> $GITHUB_ENV
           fi
 
@@ -71,9 +71,9 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleRelease
 
-      - name: Upload Woen Memoirly APK
+      - name: Upload Woentify APK
         uses: actions/upload-artifact@v7
         with:
-          name: Woen-Memoirly-Android-APK
+          name: Woentify-Android-APK
           path: android/app/build/outputs/apk/release/app-release.apk
           retention-days: 30

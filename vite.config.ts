@@ -12,11 +12,11 @@ export default defineConfig(() => {
       tailwindcss(),
       VitePWA({
         registerType: 'autoUpdate',
-        includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png'],
+        includeAssets: ['assets/aistudio/image_e795d53c_cd0f21d4.jpg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png'],
         manifest: {
           id: '/',
-          name: 'Woen Memoirly',
-          short_name: 'Memoirly',
+          name: 'Woentify',
+          short_name: 'Woentify',
           description: "Bewaar levensverhalen, stemopnames, foto's en wijsheid in een privé-luisterboek en digitaal herinneringsboek.",
           theme_color: '#8C3B4A',
           background_color: '#FAF8F5',

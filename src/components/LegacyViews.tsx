@@ -189,25 +189,25 @@ export const TimelineView: React.FC<{
               key={item.id}
               className="bg-white border border-[#E6E1D8] rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row gap-5 justify-between"
             >
-              <div className="flex items-start gap-5">
+              <div className="flex items-start gap-4 sm:gap-5 min-w-0 flex-1">
                 <div className="shrink-0 pt-0.5">
                   <span className="font-mono-num text-xl sm:text-2xl font-semibold text-[#8C3B4A]">
                     {item.year}
                   </span>
                 </div>
-                <div className="space-y-2">
-                  <h3 className="font-display text-xl font-semibold text-[#1F1D1A]">{item.title}</h3>
+                <div className="min-w-0 flex-1 space-y-2">
+                  <h3 className="font-display text-xl font-semibold text-[#1F1D1A] break-words">{item.title}</h3>
                   {item.description && (
-                    <p className="text-sm text-[#686259] leading-relaxed">{item.description}</p>
+                    <p className="text-sm text-[#686259] leading-relaxed break-words">{item.description}</p>
                   )}
 
                   {linkedRec && (
                     <button
                       onClick={() => void playQueue([linkedRec], 0, 0, false).then(onOpenPlayer)}
-                      className="min-h-[40px] px-4 rounded-xl bg-[#FAF8F5] border border-[#E6E1D8] text-xs font-medium text-[#1F1D1A] inline-flex items-center gap-2 hover:bg-[#F2EFE9] transition-colors"
+                      className="max-w-full min-h-[40px] px-3.5 py-2 rounded-xl bg-[#FAF8F5] border border-[#E6E1D8] text-xs font-medium text-[#1F1D1A] inline-flex items-center gap-2 text-left hover:bg-[#F2EFE9] transition-colors"
                     >
-                      <Play className="w-3.5 h-3.5 text-[#8C3B4A]" />
-                      <span>Luister: {linkedRec.title}</span>
+                      <Play className="w-3.5 h-3.5 text-[#8C3B4A] shrink-0" />
+                      <span className="break-words">Luister: {linkedRec.title}</span>
                     </button>
                   )}
                 </div>
@@ -282,7 +282,7 @@ export const PhotoGalleryView: React.FC<{
         <select
           value={questionId}
           onChange={(e) => setQuestionId(Number(e.target.value))}
-          className="min-h-[44px] px-3 rounded-xl bg-[#FAF8F5] border border-[#E6E1D8] text-sm"
+          className="w-full min-w-0 min-h-[44px] px-3 rounded-xl bg-[#FAF8F5] border border-[#E6E1D8] text-sm"
           aria-label="Vraag bij foto"
         >
           {LIFE_QUESTIONS.map((q) => (
@@ -344,13 +344,13 @@ export const PhotoGalleryView: React.FC<{
                       <p className="text-xs font-mono-num text-[#686259]">
                         {photo.year} · Vraag {photo.questionId}
                       </p>
-                      <p className="text-sm font-medium text-[#1F1D1A] truncate">
+                      <p className="text-sm font-medium text-[#1F1D1A] line-clamp-2 break-words">
                         {photo.caption || 'Familieherinnering'}
                       </p>
                     </div>
                     <button
                       onClick={() => void removePhoto(photo.id)}
-                      className="min-h-[36px] min-w-[36px] rounded-lg text-[#686259] flex items-center justify-center hover:text-[#8C3B4A] transition-colors"
+                      className="min-h-[36px] min-w-[36px] rounded-lg text-[#686259] flex items-center justify-center hover:text-[#8C3B4A] transition-colors shrink-0"
                       aria-label="Foto verwijderen"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -359,7 +359,7 @@ export const PhotoGalleryView: React.FC<{
                   {q && (
                     <button
                       onClick={() => onOpenQuestion(q.id)}
-                      className="text-xs font-medium text-[#8C3B4A] hover:underline text-left truncate block max-w-full"
+                      className="text-xs font-medium text-[#8C3B4A] hover:underline text-left line-clamp-2 block max-w-full"
                     >
                       {getCategoryById(q.categoryId).title}: {q.prompt}
                     </button>
@@ -534,8 +534,8 @@ export const ExportCenterView: React.FC = () => {
     setErrorText(null);
     try {
       const zip = await generateFamilyArchiveZip(profile, recordings, photos, timeline, setStatusText);
-      triggerDownload(zip, 'MamasStemArchief.zip');
-      setStatusText('MamasStemArchief.zip gedownload — klaar voor Google Drive, OneDrive of een externe schijf.');
+      triggerDownload(zip, 'WoentifyArchief.zip');
+      setStatusText('WoentifyArchief.zip gedownload — klaar voor Google Drive, OneDrive of een externe schijf.');
     } finally {
       setBusy(null);
     }
@@ -827,7 +827,7 @@ export const ExportCenterView: React.FC = () => {
               <Archive className="w-6 h-6" />
             </div>
             <h3 className="font-display text-2xl font-semibold text-[#1F1D1A]">
-              MamasStemArchief.zip
+              WoentifyArchief.zip
             </h3>
             <p className="text-sm text-[#686259] leading-relaxed">
               Compleet permanent archief met alle geluidsbestanden, foto&apos;s in hoge resolutie, teksttranscripties, Levenslijn.json en het PDF-boek. Klaar voor Google Drive, OneDrive of een externe schijf.
@@ -988,7 +988,7 @@ export const SettingsView: React.FC<{
       <div className="bg-white border border-[#E6E1D8] rounded-3xl p-6 space-y-3">
         <h3 className="font-display text-lg font-semibold text-[#1F1D1A]">Android-app installeren</h3>
         <p className="text-sm text-[#686259]">
-          Installeer Mama&apos;s Stem op je Android-telefoon voor schermvullend gebruik, offline toegang en bediening vanaf het vergrendelscherm.
+          Installeer Woentify op je Android-telefoon voor schermvullend gebruik, offline toegang en bediening vanaf het vergrendelscherm.
         </p>
         <PWAInstallButton variant="full" />
       </div>

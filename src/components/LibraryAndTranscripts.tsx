@@ -100,9 +100,9 @@ export const RecordingLibraryView: React.FC<{
             return (
               <div
                 key={rec.id}
-                className="p-4 sm:p-5 flex items-center justify-between gap-3"
+                className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
               >
-                <div className="flex items-center gap-3 min-w-0 flex-1">
+                <div className="flex items-start sm:items-center gap-3 min-w-0 flex-1">
                   <button
                     onClick={() => void playQueue(filtered, idx, 0, false).then(onOpenPlayer)}
                     className="min-h-[44px] min-w-[44px] rounded-full bg-[#8C3B4A] text-white flex items-center justify-center hover:bg-[#76303D] transition-colors shrink-0"
@@ -114,17 +114,17 @@ export const RecordingLibraryView: React.FC<{
                     onClick={() => onOpenQuestion(rec.questionId)}
                     className="min-w-0 flex-1 text-left space-y-0.5"
                   >
-                    <p className="text-xs text-[#686259] truncate">
+                    <p className="text-xs text-[#686259] break-words">
                       V{rec.questionId} · {cat.title} · <span className="font-mono-num">{formatSec(rec.durationSec)}</span>
                     </p>
-                    <p className="text-sm sm:text-base font-medium text-[#1F1D1A] truncate">
+                    <p className="text-sm sm:text-base font-medium text-[#1F1D1A] line-clamp-2 break-words">
                       {rec.title}
                     </p>
-                    {q && <p className="text-xs text-[#686259] truncate">{q.prompt}</p>}
+                    {q && <p className="text-xs text-[#686259] line-clamp-2">{q.prompt}</p>}
                   </button>
                 </div>
 
-                <div className="flex items-center gap-1.5 shrink-0">
+                <div className="flex items-center justify-end gap-1.5 shrink-0">
                   <button
                     onClick={() => void toggleFavoriteRecording(rec.id)}
                     className="min-h-[44px] min-w-[44px] rounded-xl border border-[#E6E1D8] flex items-center justify-center hover:bg-[#FAF8F5] transition-colors"
@@ -219,7 +219,7 @@ export const TranscriptViewerView: React.FC = () => {
                     </h3>
                   </div>
 
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <button
                       onClick={() => {
                         setError(null);

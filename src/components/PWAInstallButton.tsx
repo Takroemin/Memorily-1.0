@@ -52,7 +52,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({ variant = 'c
               <p className="text-sm text-[#686259] leading-relaxed">
                 1. Tik op het pictogram <strong>Deel</strong> in de browserbalk.
                 <br />
-                2. Scrol omlaag en kies <strong>Zet op beginscherm</strong> om Mama&apos;s Stem als app te gebruiken.
+                2. Scrol omlaag en kies <strong>Zet op beginscherm</strong> om Woentify als app te gebruiken.
               </p>
               <button
                 onClick={() => setShowGuide(false)}
@@ -84,7 +84,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({ variant = 'c
               <h3 className="font-display text-xl font-semibold text-[#1F1D1A]">Installeren op Android</h3>
               <p className="text-sm text-[#686259] leading-relaxed">
                 Open het Chrome-menu op Android en tik op <strong>App installeren</strong> of{' '}
-                <strong>Toevoegen aan startscherm</strong> om Mama&apos;s Stem schermvullend en offline te gebruiken.
+                <strong>Toevoegen aan startscherm</strong> om Woentify schermvullend en offline te gebruiken.
               </p>
               <button
                 onClick={() => setShowGuide(false)}
@@ -107,7 +107,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({ variant = 'c
             <h3 className="font-display text-xl font-semibold text-[#1F1D1A]">Installeren op Android</h3>
             <p className="text-sm text-[#686259] leading-relaxed">
               Open het Chrome-menu op Android en tik op <strong>App installeren</strong> of{' '}
-              <strong>Toevoegen aan startscherm</strong> om Mama&apos;s Stem schermvullend en offline te gebruiken.
+              <strong>Toevoegen aan startscherm</strong> om Woentify schermvullend en offline te gebruiken.
             </p>
             <button
               onClick={() => setShowGuide(false)}

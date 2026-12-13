@@ -170,7 +170,7 @@ export function createDefaultTimeline(ownerId = 'local_device', birthYear = 1960
       ownerId,
       year: new Date().getFullYear(),
       title: 'Haar verhaal opgenomen',
-      description: "Haar stem en herinneringen vastgelegd in Mama's Stem.",
+      description: 'Haar stem en herinneringen vastgelegd in Woentify.',
       questionId: 100,
       recordingId: '',
       localPhotoKey: '',

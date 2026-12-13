@@ -39,13 +39,12 @@ import {
   SettingsView,
   TimelineView,
 } from './components/LegacyViews';
-import { PWAInstallButton } from './components/PWAInstallButton';
 import { RestartConfirmModal } from './components/RestartConfirmModal';
 
 const SCREEN_TITLES: Record<AppScreen, string> = {
-  splash: "Mama's Stem",
-  welcome: "Welkom bij Mama's Stem",
-  home: "Mama's Stem",
+  splash: 'Woentify',
+  welcome: 'Welkom bij Woentify',
+  home: 'Woentify',
   categories: 'Levenshoofdstukken',
   questions: `${LIFE_QUESTIONS.length} Vragen`,
   question_detail: 'Vraag & herinnering',
@@ -131,11 +130,11 @@ const MainShell: React.FC = () => {
         />
         <div className="relative z-10 flex flex-col items-center">
           <img
-            src="/icon.svg"
-            alt="Mama's Stem"
-            className="w-20 h-20 rounded-2xl shadow-lg mb-5"
+            src="/assets/aistudio/image_e795d53c_cd0f21d4.jpg"
+            alt="Woentify"
+            className="w-24 h-24 rounded-3xl shadow-lg object-cover mb-5"
           />
-          <h1 className="font-display text-3xl font-semibold tracking-tight">Mama&apos;s Stem</h1>
+          <h1 className="font-display text-3xl font-semibold tracking-tight">Woentify</h1>
           <p className="text-sm text-white/85 mt-1.5">Haar levensverhaal, in haar eigen stem</p>
         </div>
       </div>
@@ -200,9 +199,14 @@ const MainShell: React.FC = () => {
           <div className="flex items-center justify-between px-2">
             <button
               onClick={() => setScreen('home')}
-              className="font-display text-xl font-semibold text-[#1F1D1A] whitespace-nowrap shrink-0"
+              className="flex items-center gap-2.5 font-display text-xl font-semibold text-[#1F1D1A] whitespace-nowrap shrink-0"
             >
-              Mama&apos;s Stem
+              <img
+                src="/assets/aistudio/image_e795d53c_cd0f21d4.jpg"
+                alt=""
+                className="w-9 h-9 rounded-xl object-cover border border-[#E6E1D8] shadow-xs shrink-0"
+              />
+              <span>Woentify</span>
             </button>
           </div>
 
@@ -246,7 +250,6 @@ const MainShell: React.FC = () => {
               {answeredQuestionIds.size}/{LIFE_QUESTIONS.length} beantwoord
             </p>
           </div>
-          <PWAInstallButton variant="full" />
         </div>
       </aside>
 
@@ -311,10 +314,6 @@ const MainShell: React.FC = () => {
                     setScreen('questions');
                   }}
                   onRecordQuestion={(q) => startDirectRecording(q, 'home')}
-                  onNavigateScreen={(target) => {
-                    if (target === 'questions') setSelectedCategory('all');
-                    setScreen(target);
-                  }}
                 />
               )}
 
@@ -514,10 +513,10 @@ const MainShell: React.FC = () => {
                     setShowMoreMenu(false);
                     setScreen(item.id);
                   }}
-                  className="min-h-[48px] px-4 rounded-2xl bg-[#FAF8F5] border border-[#E6E1D8] text-sm font-medium text-[#1F1D1A] flex items-center gap-2.5"
+                  className="min-h-[48px] px-3 sm:px-4 rounded-2xl bg-[#FAF8F5] border border-[#E6E1D8] text-xs sm:text-sm font-medium text-[#1F1D1A] flex items-center gap-2 min-w-0 text-left"
                 >
-                  <span className="text-[#8C3B4A]">{item.icon}</span>
-                  <span>{item.label}</span>
+                  <span className="text-[#8C3B4A] shrink-0">{item.icon}</span>
+                  <span className="break-words">{item.label}</span>
                 </button>
               ))}
 
@@ -527,7 +526,7 @@ const MainShell: React.FC = () => {
                   setShowMoreMenu(false);
                   setShowRestartModal(true);
                 }}
-                className="min-h-[48px] px-4 rounded-2xl bg-[#9E2A2B]/8 border border-[#9E2A2B]/25 text-sm font-semibold text-[#9E2A2B] flex items-center gap-2.5"
+                className="min-h-[48px] px-3 sm:px-4 rounded-2xl bg-[#9E2A2B]/8 border border-[#9E2A2B]/25 text-xs sm:text-sm font-semibold text-[#9E2A2B] flex items-center gap-2 min-w-0 text-left"
               >
                 <RotateCcw className="w-4 h-4 shrink-0" />
                 <span>Restart</span>

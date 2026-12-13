@@ -493,15 +493,15 @@ export const RecordingStudio: React.FC<RecordingStudioProps> = ({
 
   return (
     <div className="max-w-2xl mx-auto space-y-6 pb-8">
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <button
           onClick={() => void handleBack()}
-          className="min-h-[44px] inline-flex items-center gap-2 text-sm font-medium text-[#686259] hover:text-[#1F1D1A] transition-colors"
+          className="min-h-[44px] inline-flex items-center gap-2 text-sm font-medium text-[#686259] hover:text-[#1F1D1A] transition-colors shrink-0"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Terug</span>
         </button>
-        <span className="text-xs text-[#686259]">
+        <span className="text-xs text-[#686259] text-right min-w-0 break-words">
           Vraag {question.id} · {category.title}
         </span>
       </div>
@@ -565,7 +565,7 @@ export const RecordingStudio: React.FC<RecordingStudioProps> = ({
                 <span>Opnieuw beginnen (concept wissen)</span>
               </button>
             ) : phase === 'review' && previewUrl ? (
-              <div className="w-full grid grid-cols-2 sm:flex items-center justify-center gap-3">
+              <div className="w-full grid grid-cols-1 sm:flex items-center justify-center gap-2.5 sm:gap-3">
                 <audio
                   ref={previewAudioRef}
                   src={previewUrl}
@@ -670,12 +670,12 @@ export const RecordingStudio: React.FC<RecordingStudioProps> = ({
               />
             </div>
 
-            <label className="flex items-center gap-3 min-h-[44px] cursor-pointer">
+            <label className="flex items-start sm:items-center gap-3 min-h-[44px] cursor-pointer">
               <input
                 type="checkbox"
                 checked={autoTranscribe}
                 onChange={(e) => setAutoTranscribe(e.target.checked)}
-                className="w-4 h-4 accent-[#8C3B4A]"
+                className="mt-0.5 sm:mt-0 w-4 h-4 accent-[#8C3B4A] shrink-0"
               />
               <span className="text-sm text-[#1F1D1A]">
                 Maak na het opslaan automatisch een bewerkbare AI-transcriptie

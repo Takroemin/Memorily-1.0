@@ -1,6 +1,6 @@
 {
 	"appId": "com.woen.memoirly",
-	"appName": "Woen Memoirly",
+	"appName": "Woentify",
 	"webDir": "dist",
 	"android": {
 		"allowMixedContent": false,
