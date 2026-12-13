@@ -202,6 +202,7 @@ async function startServer() {
       }
     });
 
+    app.use(express.static(path.resolve(__dirname, 'public')));
     app.use(vite.middlewares);
   }
 

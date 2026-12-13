@@ -311,6 +311,10 @@ const MainShell: React.FC = () => {
                     setScreen('questions');
                   }}
                   onRecordQuestion={(q) => startDirectRecording(q, 'home')}
+                  onNavigateScreen={(target) => {
+                    if (target === 'questions') setSelectedCategory('all');
+                    setScreen(target);
+                  }}
                 />
               )}
 

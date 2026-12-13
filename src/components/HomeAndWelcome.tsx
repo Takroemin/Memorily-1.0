@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { BookmarkCheck, ChevronRight, Mic } from 'lucide-react';
+import { BookmarkCheck, ChevronRight, Mic, Play } from 'lucide-react';
 import { CATEGORIES, LIFE_QUESTIONS, getQuestionById } from '../data/questions';
 import { useArchive } from '../context/ArchiveContext';
-import { CategoryId, LifeQuestion } from '../types';
+import { AppScreen, CategoryId, LifeQuestion } from '../types';
+import { IntroVideoModal, IntroVideoSection } from './IntroVideoSection';
 import { PWAInstallButton } from './PWAInstallButton';
 
 export const WelcomeView: React.FC<{
@@ -14,6 +15,7 @@ export const WelcomeView: React.FC<{
   const [birthday, setBirthday] = useState('');
   const [validationError, setValidationError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const [showIntroModal, setShowIntroModal] = useState(false);
 
   const handleStart = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -157,6 +159,14 @@ export const WelcomeView: React.FC<{
           </form>
 
           <div className="pt-4 border-t border-[#F2EFE9] space-y-3">
+            <button
+              type="button"
+              onClick={() => setShowIntroModal(true)}
+              className="w-full min-h-[44px] px-4 rounded-xl border border-[#E6E1D8] bg-[#FAF8F5] hover:bg-[#F2EFE9] text-sm font-medium text-[#1F1D1A] inline-flex items-center justify-center gap-2 transition-colors"
+            >
+              <Play className="w-4 h-4 text-[#8C3B4A] fill-[#8C3B4A]" />
+              <span>Bekijk introductievideo (0:30 · Nederlands)</span>
+            </button>
             <PWAInstallButton variant="full" />
             <p className="text-xs text-[#686259] text-center">
               Werkt offline op Android en desktop · Altijd te exporteren naar PDF &amp; ZIP
@@ -164,6 +174,8 @@ export const WelcomeView: React.FC<{
           </div>
         </div>
       </div>
+
+      <IntroVideoModal open={showIntroModal} onClose={() => setShowIntroModal(false)} />
     </div>
   );
 };
@@ -171,7 +183,8 @@ export const WelcomeView: React.FC<{
 export const HomeDashboardView: React.FC<{
   onSelectCategory: (id: CategoryId) => void;
   onRecordQuestion: (q: LifeQuestion) => void;
-}> = ({ onSelectCategory, onRecordQuestion }) => {
+  onNavigateScreen?: (screen: AppScreen) => void;
+}> = ({ onSelectCategory, onRecordQuestion, onNavigateScreen }) => {
   const { profile, recordings, photos, drafts, answeredQuestionIds } = useArchive();
 
   const totalQuestions = LIFE_QUESTIONS.length;
@@ -258,6 +271,9 @@ export const HomeDashboardView: React.FC<{
           </button>
         </section>
       )}
+
+      {/* 30 seconden Nederlandse introductievideo over alle functies */}
+      <IntroVideoSection onNavigateScreen={onNavigateScreen} />
 
       {/* Daaronder: Alleen de 5 hoofdstukken met familiefoto's en directe 1-klik opname */}
       <section aria-label="Hoofdstukken" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
