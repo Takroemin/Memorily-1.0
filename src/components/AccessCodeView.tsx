@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowRight, Eye, EyeOff, LockKeyhole } from 'lucide-react';
+import { assetUrl } from '../lib/apiUrl';
 
 const REQUIRED_ACCESS_CODE = '10081907';
 
@@ -30,7 +31,7 @@ export const AccessCodeView: React.FC<{
     <div className="relative min-h-[100dvh] bg-[#FAF8F5] text-[#1F1D1A] flex items-center justify-center p-4 py-8 sm:p-8 overflow-x-clip overflow-y-auto">
       <div className="fixed inset-0 z-0 pointer-events-none" aria-hidden="true">
         <img
-          src="/src/assets/images/cartoon_family_backdrop_1797022559499.jpg"
+          src={assetUrl('/src/assets/images/cartoon_family_backdrop_1797022559499.jpg')}
           alt=""
           referrerPolicy="no-referrer"
           className="w-full h-full object-cover object-[50%_25%]"
@@ -41,7 +42,7 @@ export const AccessCodeView: React.FC<{
       <main className="relative z-10 w-full max-w-md bg-white/95 backdrop-blur-md border border-[#E6E1D8] rounded-3xl p-6 sm:p-8 shadow-xl shadow-[#1F1D1A]/10 space-y-6">
         <div className="flex items-center gap-3.5">
           <img
-            src="/assets/aistudio/image_e795d53c_cd0f21d4.jpg"
+            src={assetUrl('/assets/aistudio/image_e795d53c_cd0f21d4.jpg')}
             alt="Woentify"
             className="w-12 h-12 rounded-2xl object-cover border border-[#E6E1D8] shadow-xs shrink-0"
           />

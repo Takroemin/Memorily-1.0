@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { BookmarkCheck, ChevronRight, Mic, Play } from 'lucide-react';
 import { CATEGORIES, LIFE_QUESTIONS, getQuestionById } from '../data/questions';
 import { useArchive } from '../context/ArchiveContext';
+import { assetUrl } from '../lib/apiUrl';
 import { CategoryId, LifeQuestion } from '../types';
 import { IntroVideoModal, IntroVideoSection } from './IntroVideoSection';
 
@@ -56,7 +57,7 @@ export const WelcomeView: React.FC<{
     <div className="relative min-h-[100dvh] bg-[#FAF8F5] text-[#1F1D1A] flex items-start sm:items-center justify-center p-4 py-6 sm:p-8 overflow-x-clip overflow-y-auto">
       <div className="fixed inset-0 z-0 pointer-events-none" aria-hidden="true">
         <img
-          src="/src/assets/images/cartoon_family_backdrop_1797022559499.jpg"
+          src={assetUrl('/src/assets/images/cartoon_family_backdrop_1797022559499.jpg')}
           alt=""
           referrerPolicy="no-referrer"
           className="w-full h-full object-cover object-[50%_25%]"
@@ -67,7 +68,7 @@ export const WelcomeView: React.FC<{
       <div className="relative z-10 max-w-5xl w-full bg-white/95 backdrop-blur-md border border-[#E6E1D8] rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch shadow-xl shadow-[#1F1D1A]/10">
         <div className="lg:col-span-6 relative min-h-[240px] lg:min-h-full">
           <img
-            src="/src/assets/images/cartoon_chapter_family_1797022558799.jpg"
+            src={assetUrl('/src/assets/images/cartoon_chapter_family_1797022558799.jpg')}
             alt="Cartoon familieportret"
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover object-[50%_20%]"
@@ -87,7 +88,7 @@ export const WelcomeView: React.FC<{
           <form onSubmit={(e) => void handleStart(e)} noValidate className="space-y-5">
             <div className="flex items-center gap-3">
               <img
-                src="/assets/aistudio/image_e795d53c_cd0f21d4.jpg"
+                src={assetUrl('/assets/aistudio/image_e795d53c_cd0f21d4.jpg')}
                 alt="Woentify"
                 className="w-11 h-11 rounded-xl object-cover border border-[#E6E1D8] shadow-xs shrink-0"
               />

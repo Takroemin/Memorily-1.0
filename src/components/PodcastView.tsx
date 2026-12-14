@@ -14,6 +14,7 @@ import {
 import { CATEGORIES, getCategoryById, getQuestionById } from '../data/questions';
 import { useArchive } from '../context/ArchiveContext';
 import { usePlayer } from '../context/PlayerContext';
+import { assetUrl } from '../lib/apiUrl';
 
 function formatSec(sec: number): string {
   if (!Number.isFinite(sec) || sec < 0) return '0:00';
@@ -101,7 +102,7 @@ export const PodcastHome: React.FC<PodcastHomeProps> = ({
 
           <div className="lg:col-span-5 relative min-h-[220px] lg:min-h-full">
             <img
-              src="/src/assets/images/cartoon_family_backdrop_1797022559499.jpg"
+              src={assetUrl('/src/assets/images/cartoon_family_backdrop_1797022559499.jpg')}
               alt="Cartoon illustratie van het gezin samen"
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover object-[50%_25%]"

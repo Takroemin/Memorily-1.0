@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { ChevronDown, ChevronUp, Play, RotateCcw, Volume2, X } from 'lucide-react';
 import { usePlayer } from '../context/PlayerContext';
+import { assetUrl } from '../lib/apiUrl';
 
 export const IntroVideoSection: React.FC = () => {
   const { isPlaying: isPodcastPlaying, togglePlayPause } = usePlayer();
@@ -86,8 +87,8 @@ export const IntroVideoSection: React.FC = () => {
             <>
               <video
                 ref={videoRef}
-                src="/intro-nl.mp4"
-                poster="/src/assets/images/cartoon_family_backdrop_1797022559499.jpg"
+                src={assetUrl('/intro-nl.mp4')}
+                poster={assetUrl('/src/assets/images/cartoon_family_backdrop_1797022559499.jpg')}
                 controls
                 playsInline
                 preload="metadata"
@@ -152,8 +153,8 @@ export const IntroVideoModal: React.FC<{
 
         <div className="aspect-video w-full rounded-2xl overflow-hidden bg-[#1F1D1A] border border-[#E6E1D8]">
           <video
-            src="/intro-nl.mp4"
-            poster="/src/assets/images/cartoon_family_backdrop_1797022559499.jpg"
+            src={assetUrl('/intro-nl.mp4')}
+            poster={assetUrl('/src/assets/images/cartoon_family_backdrop_1797022559499.jpg')}
             controls
             autoPlay
             playsInline

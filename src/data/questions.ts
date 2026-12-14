@@ -1,3 +1,4 @@
+import { assetUrl } from '../lib/apiUrl';
 import { CategoryId, CategoryMeta, LifeQuestion } from '../types';
 
 export const CATEGORIES: CategoryMeta[] = [
@@ -7,7 +8,7 @@ export const CATEGORIES: CategoryMeta[] = [
     episodeTitle: 'Aflevering 1 · Vroege Jeugd & Familiewortels',
     subtitle: 'Eerste herinneringen, het ouderlijk huis, familietradities en kinderdromen.',
     episodeNumber: 1,
-    coverImage: '/src/assets/images/cartoon_chapter_childhood_1797022557647.jpg',
+    coverImage: assetUrl('/src/assets/images/cartoon_chapter_childhood_1797022557647.jpg'),
     accentHex: '#3E6B58',
   },
   {
@@ -16,7 +17,7 @@ export const CATEGORIES: CategoryMeta[] = [
     episodeTitle: 'Aflevering 2 · Schooltijd & Tienerjaren',
     subtitle: 'Eerste schooldag, beste vrienden, muziek, eerste baantje en puberavonturen.',
     episodeNumber: 2,
-    coverImage: '/src/assets/images/cartoon_chapter_teens_1797022557442.jpg',
+    coverImage: assetUrl('/src/assets/images/cartoon_chapter_teens_1797022557442.jpg'),
     accentHex: '#5C5470',
   },
   {
@@ -25,7 +26,7 @@ export const CATEGORIES: CategoryMeta[] = [
     episodeTitle: 'Aflevering 3 · Volwassenheid, Liefde & Carrière',
     subtitle: 'Op jezelf wonen, loopbaan, liefde, vriendschappen en bijzondere reizen.',
     episodeNumber: 3,
-    coverImage: '/src/assets/images/cartoon_chapter_adulthood_1797022558386.jpg',
+    coverImage: assetUrl('/src/assets/images/cartoon_chapter_adulthood_1797022558386.jpg'),
     accentHex: '#8C3B4A',
   },
   {
@@ -34,7 +35,7 @@ export const CATEGORIES: CategoryMeta[] = [
     episodeTitle: 'Aflevering 4 · Thuis, Naasten & Dierbare Momenten',
     subtitle: 'Je eigen plek, geliefden en gezin, tradities, vakanties en trotse momenten.',
     episodeNumber: 4,
-    coverImage: '/src/assets/images/cartoon_chapter_family_1797022558799.jpg',
+    coverImage: assetUrl('/src/assets/images/cartoon_chapter_family_1797022558799.jpg'),
     accentHex: '#7A5438',
   },
   {
@@ -43,7 +44,7 @@ export const CATEGORIES: CategoryMeta[] = [
     episodeTitle: 'Aflevering 5 · Reflecties, Favorieten & Wijsheid',
     subtitle: 'Levenslessen, favorieten, kernwaarden en wensen voor de toekomst.',
     episodeNumber: 5,
-    coverImage: '/src/assets/images/cartoon_chapter_wisdom_1797022559057.jpg',
+    coverImage: assetUrl('/src/assets/images/cartoon_chapter_wisdom_1797022559057.jpg'),
     accentHex: '#3D5A6C',
   },
 ];

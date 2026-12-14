@@ -22,6 +22,7 @@ import { ArchiveProvider, useArchive } from './context/ArchiveContext';
 import { PlayerProvider, usePlayer } from './context/PlayerContext';
 import { LIFE_QUESTIONS, getQuestionById } from './data/questions';
 import { useOnlineStatus } from './hooks/usePWAInstall';
+import { assetUrl } from './lib/apiUrl';
 import { AppScreen, CategoryId, LifeQuestion } from './types';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { AccessCodeView } from './components/AccessCodeView';
@@ -132,14 +133,14 @@ const MainShell: React.FC = () => {
         className="relative min-h-[100dvh] bg-[#8C3B4A] text-[#FAF8F5] flex flex-col items-center justify-center p-6 cursor-pointer overflow-x-clip"
       >
         <img
-          src="/src/assets/images/cartoon_family_backdrop_1797022559499.jpg"
+          src={assetUrl('/src/assets/images/cartoon_family_backdrop_1797022559499.jpg')}
           alt=""
           referrerPolicy="no-referrer"
           className="absolute inset-0 w-full h-full object-cover object-[50%_25%] opacity-20 mix-blend-luminosity pointer-events-none"
         />
         <div className="relative z-10 flex flex-col items-center">
           <img
-            src="/assets/aistudio/image_e795d53c_cd0f21d4.jpg"
+            src={assetUrl('/assets/aistudio/image_e795d53c_cd0f21d4.jpg')}
             alt="Woentify"
             className="w-24 h-24 rounded-3xl shadow-lg object-cover mb-5"
           />
@@ -205,7 +206,7 @@ const MainShell: React.FC = () => {
       {/* Vaste familiefoto als warme app-achtergrond */}
       <div className="fixed inset-0 z-0 pointer-events-none" aria-hidden="true">
         <img
-          src="/src/assets/images/cartoon_family_backdrop_1797022559499.jpg"
+          src={assetUrl('/src/assets/images/cartoon_family_backdrop_1797022559499.jpg')}
           alt=""
           referrerPolicy="no-referrer"
           className="w-full h-full object-cover object-[50%_25%]"
@@ -222,7 +223,7 @@ const MainShell: React.FC = () => {
               className="flex items-center gap-2.5 font-display text-xl font-semibold text-[#1F1D1A] whitespace-nowrap shrink-0"
             >
               <img
-                src="/assets/aistudio/image_e795d53c_cd0f21d4.jpg"
+                src={assetUrl('/assets/aistudio/image_e795d53c_cd0f21d4.jpg')}
                 alt=""
                 className="w-9 h-9 rounded-xl object-cover border border-[#E6E1D8] shadow-xs shrink-0"
               />

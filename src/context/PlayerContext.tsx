@@ -7,6 +7,7 @@ import React, {
   useState,
 } from 'react';
 import { getCategoryById, getQuestionById } from '../data/questions';
+import { assetUrl } from '../lib/apiUrl';
 import { getAudioBlob } from '../lib/localMediaDb';
 import { VoiceRecording } from '../types';
 import { useArchive } from './ArchiveContext';
@@ -280,8 +281,8 @@ export const PlayerProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       artist: profile.motherName || 'Verteller',
       album: `${cat.episodeTitle}${q ? ` · V${q.id}` : ''}`,
       artwork: [
-        { src: '/pwa-192x192.png', sizes: '192x192', type: 'image/png' },
-        { src: '/pwa-512x512.png', sizes: '512x512', type: 'image/png' },
+        { src: assetUrl('/pwa-192x192.png'), sizes: '192x192', type: 'image/png' },
+        { src: assetUrl('/pwa-512x512.png'), sizes: '512x512', type: 'image/png' },
       ],
     });
 

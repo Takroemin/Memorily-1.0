@@ -2,12 +2,13 @@ import { Mp3Encoder } from '@breezystack/lamejs';
 import { ArrayBufferTarget, Muxer } from 'mp4-muxer';
 import { CATEGORIES, getCategoryById } from '../data/questions';
 import { CategoryId, LegacyArchiveProfile, VoiceRecording } from '../types';
-import { getApiUrl } from './apiUrl';
+import { assetUrl, getApiUrl } from './apiUrl';
 import { getAudioBlob } from './localMediaDb';
 
 const TARGET_SAMPLE_RATE = 44100;
-const FULL_BOOK_COVER_URL =
-  '/src/assets/images/cartoon_family_backdrop_1797022559499.jpg';
+const FULL_BOOK_COVER_URL = assetUrl(
+  '/src/assets/images/cartoon_family_backdrop_1797022559499.jpg',
+);
 
 export interface AudiobookBuildProgress {
   percent: number;
