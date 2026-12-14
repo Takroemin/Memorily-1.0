@@ -11564,6 +11564,19 @@ var ArrowLeft = createLucideIcon("arrow-left", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var ArrowRight = createLucideIcon("arrow-right", [["path", {
+	d: "M5 12h14",
+	key: "1ays0h"
+}], ["path", {
+	d: "m12 5 7 7-7 7",
+	key: "xquz4c"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var BookOpen = createLucideIcon("book-open", [["path", {
 	d: "M12 7v14",
 	key: "1akyts"
@@ -11705,6 +11718,45 @@ var Download = createLucideIcon("download", [
 		key: "brsn70"
 	}]
 ]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var EyeOff = createLucideIcon("eye-off", [
+	["path", {
+		d: "M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49",
+		key: "ct8e1f"
+	}],
+	["path", {
+		d: "M14.084 14.158a3 3 0 0 1-4.242-4.242",
+		key: "151rxh"
+	}],
+	["path", {
+		d: "M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143",
+		key: "13bj9a"
+	}],
+	["path", {
+		d: "m2 2 20 20",
+		key: "1ooewy"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Eye = createLucideIcon("eye", [["path", {
+	d: "M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0",
+	key: "1nclc0"
+}], ["circle", {
+	cx: "12",
+	cy: "12",
+	r: "3",
+	key: "1v7zrd"
+}]]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -11898,6 +11950,32 @@ var Layers = createLucideIcon("layers", [
 	["path", {
 		d: "M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17",
 		key: "kqbvx6"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var LockKeyhole = createLucideIcon("lock-keyhole", [
+	["circle", {
+		cx: "12",
+		cy: "16",
+		r: "1",
+		key: "1au0dj"
+	}],
+	["rect", {
+		x: "3",
+		y: "10",
+		width: "18",
+		height: "12",
+		rx: "2",
+		key: "6s8ecr"
+	}],
+	["path", {
+		d: "M7 10V7a5 5 0 0 1 10 0v3",
+		key: "1pqi11"
 	}]
 ]);
 /**
@@ -50347,6 +50425,7 @@ function clearLocalArchiveStorage() {
 		localStorage.removeItem("moms_voice_birthday");
 		localStorage.removeItem("moms_voice_onboarded");
 		localStorage.removeItem("moms_voice_welcome_v2");
+		localStorage.removeItem("woentify_access_unlocked_v1");
 	} catch (err) {
 		console.error("Lokale opslag wissen mislukt:", err);
 	}
@@ -52028,6 +52107,133 @@ var ErrorBoundary = class extends import_react.Component {
 		});
 		return this.props.children;
 	}
+};
+// src/components/AccessCodeView.tsx
+var REQUIRED_ACCESS_CODE = "10081907";
+var AccessCodeView = ({ onSuccess }) => {
+	const [code, setCode] = (0, import_react.useState)("");
+	const [showCode, setShowCode] = (0, import_react.useState)(false);
+	const [error, setError] = (0, import_react.useState)(null);
+	const handleChange = (value) => {
+		const digitsOnly = value.replace(/\D/g, "").slice(0, 8);
+		setCode(digitsOnly);
+		if (error) setError(null);
+	};
+	const handleSubmit = (e) => {
+		e.preventDefault();
+		if (code !== REQUIRED_ACCESS_CODE) {
+			setError("Onjuiste code. Controleer de cijfers en probeer het opnieuw.");
+			return;
+		}
+		setError(null);
+		onSuccess();
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "relative min-h-[100dvh] bg-[#FAF8F5] text-[#1F1D1A] flex items-center justify-center p-4 py-8 sm:p-8 overflow-x-clip overflow-y-auto",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "fixed inset-0 z-0 pointer-events-none",
+			"aria-hidden": "true",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+				src: "/src/assets/images/cartoon_family_backdrop_1797022559499.jpg",
+				alt: "",
+				referrerPolicy: "no-referrer",
+				className: "w-full h-full object-cover object-[50%_25%]"
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "absolute inset-0 bg-[#FAF8F5]/86 backdrop-blur-[2px]" })]
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("main", {
+			className: "relative z-10 w-full max-w-md bg-white/95 backdrop-blur-md border border-[#E6E1D8] rounded-3xl p-6 sm:p-8 shadow-xl shadow-[#1F1D1A]/10 space-y-6",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center gap-3.5",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+						src: "/assets/aistudio/image_e795d53c_cd0f21d4.jpg",
+						alt: "Woentify",
+						className: "w-12 h-12 rounded-2xl object-cover border border-[#E6E1D8] shadow-xs shrink-0"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "min-w-0",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-xs font-medium text-[#8C3B4A]",
+							children: "Woentify"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+							className: "font-display text-2xl sm:text-3xl font-semibold text-[#1F1D1A] leading-tight break-words",
+							children: "Voer de code in"
+						})]
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "text-sm text-[#686259] leading-relaxed",
+					children: "Voer de 8-cijferige toegangscode in om door te gaan naar het aanmeldscherm."
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+					onSubmit: handleSubmit,
+					noValidate: true,
+					className: "space-y-4",
+					children: [
+						error && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							role: "alert",
+							className: "rounded-xl bg-[#9E2A2B]/10 border border-[#9E2A2B]/25 px-3.5 py-2.5 text-sm text-[#9E2A2B]",
+							children: error
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "space-y-2",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+									htmlFor: "woentify-access-code",
+									className: "flex items-center gap-1.5 text-xs font-medium text-[#686259]",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LockKeyhole, {
+										className: "w-3.5 h-3.5 text-[#8C3B4A]",
+										"aria-hidden": "true"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Toegangscode" })]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "relative flex items-center",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+										id: "woentify-access-code",
+										type: showCode ? "text" : "password",
+										inputMode: "numeric",
+										pattern: "[0-9]*",
+										autoComplete: "one-time-code",
+										autoFocus: true,
+										maxLength: 8,
+										value: code,
+										onChange: (e) => handleChange(e.target.value),
+										"aria-invalid": Boolean(error),
+										className: "w-full min-h-[54px] pl-4 pr-12 rounded-2xl bg-[#FAF8F5] border border-[#E6E1D8] text-xl sm:text-2xl font-mono-num tracking-[0.28em] text-[#1F1D1A] focus:outline-none focus:border-[#8C3B4A] transition-colors"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										onClick: () => setShowCode((prev) => !prev),
+										"aria-label": showCode ? "Verberg code" : "Toon code",
+										className: "absolute right-1.5 min-h-[44px] min-w-[44px] rounded-xl text-[#686259] hover:text-[#1F1D1A] hover:bg-[#EFEAE2]/70 flex items-center justify-center transition-colors",
+										children: showCode ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EyeOff, { className: "w-5 h-5" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Eye, { className: "w-5 h-5" })
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center justify-between gap-2 pt-1",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "flex items-center gap-1.5",
+										"aria-hidden": "true",
+										children: Array.from({ length: 8 }).map((_, idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: `h-1.5 w-4 rounded-full transition-colors ${idx < code.length ? "bg-[#8C3B4A]" : "bg-[#E6E1D8]"}` }, idx))
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: "text-xs font-mono-num text-[#686259]",
+										children: [
+											code.length,
+											"/",
+											8
+										]
+									})]
+								})
+							]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "submit",
+							disabled: code.length === 0,
+							className: "w-full min-h-[48px] px-5 rounded-xl bg-[#8C3B4A] hover:bg-[#76303D] active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-all",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Doorgaan" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, { className: "w-4 h-4" })]
+						})
+					]
+				})
+			]
+		})]
+	});
 };
 // src/components/IntroVideoSection.tsx
 var IntroVideoSection = () => {
@@ -87588,7 +87794,7 @@ function le() {
 	}, t.allowFsRead = void 0, t.loadImageFile = t.loadFile;
 }(E.API), function(e) {
 	function r() {
-		return (i.html2canvas ? Promise.resolve(i.html2canvas) : __vitePreload(() => import("./html2canvas-CLTnIXBy.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [])).catch(function(t) {
+		return (i.html2canvas ? Promise.resolve(i.html2canvas) : __vitePreload(() => import("./html2canvas-9OpVl2TM.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [])).catch(function(t) {
 			return Promise.reject(/* @__PURE__ */ new Error("Could not load html2canvas: " + t));
 		}).then(function(t) {
 			return t.default ? t.default : t;
@@ -88755,7 +88961,7 @@ function le() {
 		ignoreAnimation: !0,
 		ignoreDimensions: !0
 	}, d = this;
-	return (i.canvg ? Promise.resolve(i.canvg) : __vitePreload(() => import("./index.es-fbyoN3N_.js"), [])).catch(function(t) {
+	return (i.canvg ? Promise.resolve(i.canvg) : __vitePreload(() => import("./index.es-Cz9R0c5b.js"), [])).catch(function(t) {
 		return Promise.reject(/* @__PURE__ */ new Error("Could not load canvg: " + t));
 	}).then(function(t) {
 		return t.default ? t.default : t;
@@ -93236,6 +93442,7 @@ var RestartConfirmModal = ({ open, recordingCount, photoCount, onClose, onConfir
 // src/App.tsx
 var SCREEN_TITLES = {
 	splash: "Woentify",
+	access: "Voer de code in",
 	welcome: "Welkom bij Woentify",
 	home: "Woentify",
 	categories: "Levenshoofdstukken",
@@ -93256,17 +93463,23 @@ var MainShell = () => {
 	const { currentTrack, isPlaying, stopAndClearPlayer, togglePlayPause } = usePlayer();
 	const isOnline = useOnlineStatus();
 	const [screen, setScreen] = (0, import_react.useState)(() => {
-		return localStorage.getItem("moms_voice_welcome_v2") === "1" ? "home" : "splash";
+		const accessUnlocked = localStorage.getItem("woentify_access_unlocked_v1") === "1";
+		const onboarded = localStorage.getItem("moms_voice_welcome_v2") === "1";
+		return accessUnlocked && onboarded ? "home" : "splash";
 	});
 	const [selectedCategory, setSelectedCategory] = (0, import_react.useState)("all");
 	const [activeQuestion, setActiveQuestion] = (0, import_react.useState)(LIFE_QUESTIONS[0]);
 	const [recordReturnScreen, setRecordReturnScreen] = (0, import_react.useState)("question_detail");
 	const [showMoreMenu, setShowMoreMenu] = (0, import_react.useState)(false);
 	const [showRestartModal, setShowRestartModal] = (0, import_react.useState)(false);
+	const getNextPreHomeScreen = () => {
+		if (!(localStorage.getItem("woentify_access_unlocked_v1") === "1")) return "access";
+		return localStorage.getItem("moms_voice_welcome_v2") === "1" ? "home" : "welcome";
+	};
 	(0, import_react.useEffect)(() => {
 		if (screen !== "splash") return;
 		const t = window.setTimeout(() => {
-			setScreen(localStorage.getItem("moms_voice_welcome_v2") === "1" ? "home" : "welcome");
+			setScreen(getNextPreHomeScreen());
 		}, 650);
 		return () => window.clearTimeout(t);
 	}, [screen]);
@@ -93290,10 +93503,10 @@ var MainShell = () => {
 		setActiveQuestion(LIFE_QUESTIONS[0]);
 		setShowMoreMenu(false);
 		setShowRestartModal(false);
-		setScreen("welcome");
+		setScreen("access");
 	};
 	if (screen === "splash") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		onClick: () => setScreen(localStorage.getItem("moms_voice_welcome_v2") === "1" ? "home" : "welcome"),
+		onClick: () => setScreen(getNextPreHomeScreen()),
 		className: "relative min-h-[100dvh] bg-[#8C3B4A] text-[#FAF8F5] flex flex-col items-center justify-center p-6 cursor-pointer overflow-x-clip",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
 			src: "/src/assets/images/cartoon_family_backdrop_1797022559499.jpg",
@@ -93319,6 +93532,10 @@ var MainShell = () => {
 			]
 		})]
 	});
+	if (screen === "access") return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AccessCodeView, { onSuccess: () => {
+		localStorage.setItem("woentify_access_unlocked_v1", "1");
+		setScreen("welcome");
+	} });
 	if (screen === "welcome") {
 		const hasCompletedBefore = localStorage.getItem("moms_voice_welcome_v2") === "1";
 		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(WelcomeView, {

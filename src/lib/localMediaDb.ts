@@ -278,6 +278,7 @@ export function clearLocalArchiveStorage(): void {
     localStorage.removeItem('moms_voice_birthday');
     localStorage.removeItem('moms_voice_onboarded');
     localStorage.removeItem('moms_voice_welcome_v2');
+    localStorage.removeItem('woentify_access_unlocked_v1');
   } catch (err) {
     console.error('Lokale opslag wissen mislukt:', err);
   }

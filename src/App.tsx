@@ -24,6 +24,7 @@ import { LIFE_QUESTIONS, getQuestionById } from './data/questions';
 import { useOnlineStatus } from './hooks/usePWAInstall';
 import { AppScreen, CategoryId, LifeQuestion } from './types';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { AccessCodeView } from './components/AccessCodeView';
 import { HomeDashboardView, WelcomeView } from './components/HomeAndWelcome';
 import {
   CategoryListView,
@@ -43,6 +44,7 @@ import { RestartConfirmModal } from './components/RestartConfirmModal';
 
 const SCREEN_TITLES: Record<AppScreen, string> = {
   splash: 'Woentify',
+  access: 'Voer de code in',
   welcome: 'Welkom bij Woentify',
   home: 'Woentify',
   categories: 'Levenshoofdstukken',
@@ -65,8 +67,9 @@ const MainShell: React.FC = () => {
   const isOnline = useOnlineStatus();
 
   const [screen, setScreen] = useState<AppScreen>(() => {
+    const accessUnlocked = localStorage.getItem('woentify_access_unlocked_v1') === '1';
     const onboarded = localStorage.getItem('moms_voice_welcome_v2') === '1';
-    return onboarded ? 'home' : 'splash';
+    return accessUnlocked && onboarded ? 'home' : 'splash';
   });
   const [selectedCategory, setSelectedCategory] = useState<CategoryId | 'all'>('all');
   const [activeQuestion, setActiveQuestion] = useState<LifeQuestion>(LIFE_QUESTIONS[0]);
@@ -74,10 +77,16 @@ const MainShell: React.FC = () => {
   const [showMoreMenu, setShowMoreMenu] = useState(false);
   const [showRestartModal, setShowRestartModal] = useState(false);
 
+  const getNextPreHomeScreen = (): AppScreen => {
+    const accessUnlocked = localStorage.getItem('woentify_access_unlocked_v1') === '1';
+    if (!accessUnlocked) return 'access';
+    return localStorage.getItem('moms_voice_welcome_v2') === '1' ? 'home' : 'welcome';
+  };
+
   useEffect(() => {
     if (screen !== 'splash') return;
     const t = window.setTimeout(() => {
-      setScreen(localStorage.getItem('moms_voice_welcome_v2') === '1' ? 'home' : 'welcome');
+      setScreen(getNextPreHomeScreen());
     }, 650);
     return () => window.clearTimeout(t);
   }, [screen]);
@@ -113,13 +122,13 @@ const MainShell: React.FC = () => {
     setActiveQuestion(LIFE_QUESTIONS[0]);
     setShowMoreMenu(false);
     setShowRestartModal(false);
-    setScreen('welcome');
+    setScreen('access');
   };
 
   if (screen === 'splash') {
     return (
       <div
-        onClick={() => setScreen(localStorage.getItem('moms_voice_welcome_v2') === '1' ? 'home' : 'welcome')}
+        onClick={() => setScreen(getNextPreHomeScreen())}
         className="relative min-h-[100dvh] bg-[#8C3B4A] text-[#FAF8F5] flex flex-col items-center justify-center p-6 cursor-pointer overflow-x-clip"
       >
         <img
@@ -138,6 +147,17 @@ const MainShell: React.FC = () => {
           <p className="text-sm text-white/85 mt-1.5 text-center">Ieders levensverhaal, voor altijd in eigen stem</p>
         </div>
       </div>
+    );
+  }
+
+  if (screen === 'access') {
+    return (
+      <AccessCodeView
+        onSuccess={() => {
+          localStorage.setItem('woentify_access_unlocked_v1', '1');
+          setScreen('welcome');
+        }}
+      />
     );
   }
 

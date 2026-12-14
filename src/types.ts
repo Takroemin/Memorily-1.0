@@ -96,6 +96,7 @@ export interface RecordingDraft {
 
 export type AppScreen =
   | 'splash'
+  | 'access'
   | 'welcome'
   | 'home'
   | 'categories'

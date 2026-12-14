@@ -457,6 +457,10 @@
     right: 0;
   }
 
+  .right-1\.5 {
+    right: calc(var(--spacing) * 1.5);
+  }
+
   .bottom-0 {
     bottom: 0;
   }
@@ -706,6 +710,10 @@
 
   .min-h-\[52px\] {
     min-height: 52px;
+  }
+
+  .min-h-\[54px\] {
+    min-height: 54px;
   }
 
   .min-h-\[56px\] {
@@ -1488,6 +1496,10 @@
     padding-block: calc(var(--spacing) * 6);
   }
 
+  .py-8 {
+    padding-block: calc(var(--spacing) * 8);
+  }
+
   .py-16 {
     padding-block: calc(var(--spacing) * 16);
   }
@@ -1520,6 +1532,10 @@
     padding-right: calc(var(--spacing) * 4);
   }
 
+  .pr-12 {
+    padding-right: calc(var(--spacing) * 12);
+  }
+
   .pb-5 {
     padding-bottom: calc(var(--spacing) * 5);
   }
@@ -1534,6 +1550,10 @@
 
   .pb-24 {
     padding-bottom: calc(var(--spacing) * 24);
+  }
+
+  .pl-4 {
+    padding-left: calc(var(--spacing) * 4);
   }
 
   .pl-8 {
@@ -1632,6 +1652,11 @@
   .font-semibold {
     --tw-font-weight: var(--font-weight-semibold);
     font-weight: var(--font-weight-semibold);
+  }
+
+  .tracking-\[0\.28em\] {
+    --tw-tracking: .28em;
+    letter-spacing: .28em;
   }
 
   .tracking-tight {
@@ -1974,6 +1999,10 @@
 
     .hover\:bg-\[\#822122\]:hover {
       background-color: #822122;
+    }
+
+    .hover\:bg-\[\#EFEAE2\]\/70:hover {
+      background-color: oklab(93.8735% .00212583 .011795 / .7);
     }
 
     .hover\:bg-\[\#F2EFE9\]:hover {
