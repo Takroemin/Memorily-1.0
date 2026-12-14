@@ -5,7 +5,6 @@ import {
   Check,
   Copy,
   Download,
-  Film,
   Headphones,
   ImagePlus,
   Mail,
@@ -384,12 +383,11 @@ function formatFileSizeMb(bytes: number): string {
 
 export const ExportCenterView: React.FC = () => {
   const { profile, recordings, photos, timeline, answeredQuestionIds } = useArchive();
-  const [busy, setBusy] = useState<'pdf' | 'zip' | 'mp3' | 'mp4' | null>(null);
+  const [busy, setBusy] = useState<'pdf' | 'zip' | 'mp3' | null>(null);
   const [statusText, setStatusText] = useState<string | null>(null);
   const [errorText, setErrorText] = useState<string | null>(null);
 
   const [audioScope, setAudioScope] = useState<CategoryId | 'all'>('all');
-  const [audioFormat, setAudioFormat] = useState<'mp3' | 'mp4'>('mp3');
   const [buildProgress, setBuildProgress] = useState<AudiobookBuildProgress | null>(null);
   const [audiobook, setAudiobook] = useState<AudiobookResult | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -421,14 +419,14 @@ export const ExportCenterView: React.FC = () => {
       return;
     }
 
-    setBusy(audioFormat);
+    setBusy('mp3');
     setErrorText(null);
     setStatusText(null);
     setBuildProgress({ percent: 5, message: 'Opnames verzamelen...' });
 
     try {
       const result = await buildAudiobook(
-        audioFormat,
+        'mp3',
         profile,
         recordings,
         audioScope,
@@ -439,7 +437,7 @@ export const ExportCenterView: React.FC = () => {
       setPreviewUrl(nextUrl);
       setAudiobook(result);
       setStatusText(
-        `${result.format.toUpperCase()}-luisterboek gereed (${result.trackCount} ${
+        `MP3-luisterboek gereed (${result.trackCount} ${
           result.trackCount === 1 ? 'verhaal' : 'verhalen'
         }, ${formatMinutesLabel(result.durationSec)}). Je kunt het nu downloaden of direct versturen.`,
       );
@@ -557,7 +555,7 @@ export const ExportCenterView: React.FC = () => {
           Luisterboek &amp; Familiearchief
         </h2>
         <p className="text-sm text-[#686259]">
-          Maak een MP3- of MP4-luisterboek om te delen met familie, of bewaar een volledig PDF- en ZIP-archief.
+          Maak een MP3-luisterboek om te delen met familie, of bewaar een volledig PDF- en ZIP-archief.
         </p>
       </div>
 
@@ -573,15 +571,15 @@ export const ExportCenterView: React.FC = () => {
         </div>
       )}
 
-      {/* MP3 / MP4 Luisterboek Maken & Versturen */}
+      {/* MP3 Luisterboek Maken & Versturen */}
       <section className="bg-white/95 backdrop-blur-md border border-[#E6E1D8] rounded-3xl p-5 sm:p-8 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="space-y-1">
             <h3 className="font-display text-2xl font-semibold text-[#1F1D1A]">
-              MP3 of MP4 Luisterboek maken &amp; versturen
+              MP3-luisterboek maken &amp; versturen
             </h3>
             <p className="text-sm text-[#686259]">
-              Voeg de stemopnames samen tot één luisterboek en stuur het direct door naar familieleden.
+              Voeg de stemopnames samen tot één compact MP3-luisterboek en stuur het direct door naar familieleden.
             </p>
           </div>
           <span className="font-mono-num text-xs text-[#686259] shrink-0">
@@ -590,82 +588,39 @@ export const ExportCenterView: React.FC = () => {
           </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {/* Keuze 1: Hoofdstuk of volledig boek */}
-          <div className="space-y-1.5">
-            <label htmlFor="audiobook-scope" className="block text-xs font-medium text-[#686259]">
-              1. Welke verhalen wil je bundelen?
-            </label>
-            <select
-              id="audiobook-scope"
-              value={audioScope}
-              onChange={(e) => {
-                setAudioScope(e.target.value as CategoryId | 'all');
-                setAudiobook(null);
-                if (previewUrl) {
-                  URL.revokeObjectURL(previewUrl);
-                  setPreviewUrl(null);
-                }
-              }}
-              className="w-full min-h-[46px] px-3.5 rounded-xl bg-[#FAF8F5] border border-[#E6E1D8] text-sm text-[#1F1D1A] focus:outline-none focus:border-[#8C3B4A]"
-            >
-              <option value="all">
-                Volledig luisterboek (alle {recordings.length} opnames)
-              </option>
-              {CATEGORIES.map((cat) => {
-                const count = selectRecordingsForScope(recordings, cat.id).length;
-                return (
-                  <option key={cat.id} value={cat.id}>
-                    Hoofdstuk {cat.episodeNumber}: {cat.title} ({count} opnames)
-                  </option>
-                );
-              })}
-            </select>
-          </div>
-
-          {/* Keuze 2: MP3 vs MP4 */}
-          <div className="space-y-1.5">
-            <span className="block text-xs font-medium text-[#686259]">2. Kies formaat</span>
-            <div className="grid grid-cols-2 gap-2.5">
-              <button
-                type="button"
-                onClick={() => setAudioFormat('mp3')}
-                className={`min-h-[46px] px-3.5 rounded-xl border text-left transition-colors flex items-center gap-2.5 ${
-                  audioFormat === 'mp3'
-                    ? 'bg-[#8C3B4A]/10 border-[#8C3B4A] text-[#8C3B4A]'
-                    : 'bg-[#FAF8F5] border-[#E6E1D8] text-[#1F1D1A] hover:bg-[#F2EFE9]'
-                }`}
-              >
-                <Headphones className="w-4 h-4 shrink-0" />
-                <div className="min-w-0">
-                  <p className="text-sm font-semibold leading-tight">MP3</p>
-                  <p className="text-[11px] opacity-80 truncate">Alleen audio</p>
-                </div>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setAudioFormat('mp4')}
-                className={`min-h-[46px] px-3.5 rounded-xl border text-left transition-colors flex items-center gap-2.5 ${
-                  audioFormat === 'mp4'
-                    ? 'bg-[#8C3B4A]/10 border-[#8C3B4A] text-[#8C3B4A]'
-                    : 'bg-[#FAF8F5] border-[#E6E1D8] text-[#1F1D1A] hover:bg-[#F2EFE9]'
-                }`}
-              >
-                <Film className="w-4 h-4 shrink-0" />
-                <div className="min-w-0">
-                  <p className="text-sm font-semibold leading-tight">MP4</p>
-                  <p className="text-[11px] opacity-80 truncate">Video + omslagfoto</p>
-                </div>
-              </button>
-            </div>
-          </div>
+        <div className="space-y-1.5">
+          <label htmlFor="audiobook-scope" className="block text-xs font-medium text-[#686259]">
+            Welke verhalen wil je bundelen?
+          </label>
+          <select
+            id="audiobook-scope"
+            value={audioScope}
+            onChange={(e) => {
+              setAudioScope(e.target.value as CategoryId | 'all');
+              setAudiobook(null);
+              if (previewUrl) {
+                URL.revokeObjectURL(previewUrl);
+                setPreviewUrl(null);
+              }
+            }}
+            className="w-full min-h-[46px] px-3.5 rounded-xl bg-[#FAF8F5] border border-[#E6E1D8] text-sm text-[#1F1D1A] focus:outline-none focus:border-[#8C3B4A]"
+          >
+            <option value="all">
+              Volledig luisterboek (alle {recordings.length} opnames)
+            </option>
+            {CATEGORIES.map((cat) => {
+              const count = selectRecordingsForScope(recordings, cat.id).length;
+              return (
+                <option key={cat.id} value={cat.id}>
+                  Hoofdstuk {cat.episodeNumber}: {cat.title} ({count} opnames)
+                </option>
+              );
+            })}
+          </select>
         </div>
 
         <p className="text-xs text-[#686259] leading-relaxed">
-          {audioFormat === 'mp3'
-            ? 'MP3 maakt één compact geluidsbestand (.mp3) — ideaal voor onderweg, in de auto, of om te bewaren.'
-            : 'MP4 combineert de stemopnames met een mooie familiefoto en boektitel (.mp4) — speelt direct af in WhatsApp en op elke telefoon.'}
+          MP3 maakt één compact geluidsbestand (.mp3) — ideaal voor onderweg, in de auto, of om te bewaren.
         </p>
 
         {buildProgress && (
@@ -688,11 +643,11 @@ export const ExportCenterView: React.FC = () => {
           disabled={busy !== null || scopedRecordings.length === 0}
           className="w-full sm:w-auto min-h-[48px] px-6 rounded-xl bg-[#8C3B4A] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 hover:bg-[#76303D] disabled:opacity-50 transition-colors"
         >
-          {audioFormat === 'mp3' ? <Headphones className="w-4 h-4" /> : <Film className="w-4 h-4" />}
+          <Headphones className="w-4 h-4" />
           <span>
-            {busy === 'mp3' || busy === 'mp4'
-              ? `${audioFormat.toUpperCase()}-luisterboek maken...`
-              : `${audioFormat.toUpperCase()}-luisterboek maken`}
+            {busy === 'mp3'
+              ? 'MP3-luisterboek maken...'
+              : 'MP3-luisterboek maken'}
           </span>
         </button>
 
@@ -702,7 +657,7 @@ export const ExportCenterView: React.FC = () => {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <p className="text-xs font-medium text-[#3E6B58]">
-                  Klaar om te versturen · {audiobook.format.toUpperCase()}
+                  Klaar om te versturen · MP3
                 </p>
                 <p className="text-sm font-semibold text-[#1F1D1A] break-all">{audiobook.filename}</p>
               </div>
@@ -711,16 +666,7 @@ export const ExportCenterView: React.FC = () => {
               </span>
             </div>
 
-            {audiobook.format === 'mp4' ? (
-              <video
-                src={previewUrl}
-                controls
-                playsInline
-                className="w-full max-h-64 rounded-2xl bg-[#1F1D1A] border border-[#E6E1D8]"
-              />
-            ) : (
-              <audio src={previewUrl} controls className="w-full" />
-            )}
+            <audio src={previewUrl} controls className="w-full" />
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
               <button
@@ -740,7 +686,7 @@ export const ExportCenterView: React.FC = () => {
                 className="min-h-[46px] px-4 rounded-xl bg-[#1F1D1A] text-white text-sm font-medium inline-flex items-center justify-center gap-2 hover:bg-[#322E29] transition-colors"
               >
                 <Download className="w-4 h-4 shrink-0" />
-                <span>Download {audiobook.format.toUpperCase()}</span>
+                <span>Download MP3</span>
               </button>
 
               <a

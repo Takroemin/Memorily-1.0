@@ -4,7 +4,6 @@ import {
   Heart,
   Play,
   Search,
-  Sparkles,
   Trash2,
 } from 'lucide-react';
 import { getCategoryById, getQuestionById } from '../data/questions';
@@ -152,11 +151,10 @@ export const RecordingLibraryView: React.FC<{
 };
 
 export const TranscriptViewerView: React.FC = () => {
-  const { recordings, transcribeRecording, updateTranscript } = useArchive();
+  const { recordings, updateTranscript } = useArchive();
   const [search, setSearch] = useState('');
   const [editingId, setEditingId] = useState<string | null>(null);
   const [draft, setDraft] = useState('');
-  const [error, setError] = useState<string | null>(null);
 
   const filtered = recordings.filter((rec) => {
     if (!search.trim()) return true;
@@ -174,7 +172,7 @@ export const TranscriptViewerView: React.FC = () => {
           Transcriptiearchief
         </h2>
         <p className="text-sm text-[#686259]">
-          Doorzoek, genereer en verfijn uitgeschreven teksten van de gesproken verhalen.
+          Doorzoek, schrijf en verfijn teksten bij de gesproken verhalen.
         </p>
       </div>
 
@@ -189,15 +187,9 @@ export const TranscriptViewerView: React.FC = () => {
         />
       </div>
 
-      {error && (
-        <div className="rounded-2xl bg-[#8C3B4A]/10 border border-[#8C3B4A]/25 p-4 text-sm text-[#8C3B4A]">
-          {error}
-        </div>
-      )}
-
       {filtered.length === 0 ? (
         <div className="bg-white border border-[#E6E1D8] rounded-3xl p-8 text-center text-sm text-[#686259]">
-          Nog geen opnames beschikbaar om te transcriberen.
+          Nog geen opnames beschikbaar om te voorzien van tekst.
         </div>
       ) : (
         <div className="space-y-4">
@@ -220,26 +212,6 @@ export const TranscriptViewerView: React.FC = () => {
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2">
-                    <button
-                      onClick={() => {
-                        setError(null);
-                        void transcribeRecording(rec.id).catch((err) => {
-                          setError(err instanceof Error ? err.message : 'Transcriptiefout.');
-                        });
-                      }}
-                      disabled={rec.transcriptStatus === 'transcribing'}
-                      className="min-h-[40px] px-3.5 rounded-xl bg-[#FAF8F5] border border-[#E6E1D8] text-xs font-medium text-[#1F1D1A] inline-flex items-center gap-1.5 hover:bg-[#F2EFE9] disabled:opacity-50 transition-colors"
-                    >
-                      <Sparkles className="w-3.5 h-3.5 text-[#8C3B4A]" />
-                      <span>
-                        {rec.transcriptStatus === 'transcribing'
-                          ? 'Transcriberen...'
-                          : rec.transcript
-                            ? 'AI-transcriptie vernieuwen'
-                            : 'Transcribeer met AI'}
-                      </span>
-                    </button>
-
                     <button
                       onClick={() => {
                         if (editingId === rec.id) {
@@ -281,7 +253,7 @@ export const TranscriptViewerView: React.FC = () => {
                 ) : (
                   <p className="text-sm text-[#686259] flex items-center gap-2 pt-1">
                     <FileText className="w-4 h-4 opacity-60" />
-                    <span>Tik op &ldquo;Transcribeer met AI&rdquo; om deze stemopname om te zetten in bewerkbare tekst.</span>
+                    <span>Tik op &ldquo;Bewerken&rdquo; om zelf tekst bij deze stemopname te schrijven.</span>
                   </p>
                 )}
               </div>

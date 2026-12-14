@@ -9,7 +9,6 @@ import {
   Mic,
   Play,
   Search,
-  Sparkles,
   Trash2,
 } from 'lucide-react';
 import { CATEGORIES, LIFE_QUESTIONS, getCategoryById } from '../data/questions';
@@ -300,7 +299,6 @@ export const QuestionDetailView: React.FC<{
     drafts,
     toggleFavoriteRecording,
     removeRecording,
-    transcribeRecording,
     updateTranscript,
     addPhoto,
     removePhoto,
@@ -314,7 +312,6 @@ export const QuestionDetailView: React.FC<{
 
   const [editingId, setEditingId] = useState<string | null>(null);
   const [draftTranscript, setDraftTranscript] = useState('');
-  const [transcribeError, setTranscribeError] = useState<string | null>(null);
 
   const [photoCaption, setPhotoCaption] = useState('');
   const [photoYear, setPhotoYear] = useState(String(new Date().getFullYear()));
@@ -388,12 +385,6 @@ export const QuestionDetailView: React.FC<{
           )}
         </div>
       </div>
-
-      {transcribeError && (
-        <div className="rounded-2xl bg-[#8C3B4A]/10 border border-[#8C3B4A]/25 p-4 text-sm text-[#8C3B4A]">
-          {transcribeError}
-        </div>
-      )}
 
       {/* Lijst met opnames */}
       <div className="space-y-4">
@@ -474,20 +465,6 @@ export const QuestionDetailView: React.FC<{
                     </span>
 
                     <div className="flex flex-wrap items-center gap-2">
-                      <button
-                        onClick={() => {
-                          setTranscribeError(null);
-                          void transcribeRecording(rec.id).catch((err) => {
-                            setTranscribeError(err instanceof Error ? err.message : 'Transcriptie mislukt.');
-                          });
-                        }}
-                        disabled={rec.transcriptStatus === 'transcribing'}
-                        className="min-h-[36px] px-3 rounded-lg bg-[#FAF8F5] border border-[#E6E1D8] text-xs font-medium text-[#1F1D1A] inline-flex items-center gap-1.5 hover:bg-[#F2EFE9] disabled:opacity-50 transition-colors"
-                      >
-                        <Sparkles className="w-3.5 h-3.5 text-[#8C3B4A]" />
-                        <span>{rec.transcript ? 'Opnieuw transcriberen' : 'Transcribeer met AI'}</span>
-                      </button>
-
                       <button
                         onClick={() => {
                           if (editingId === rec.id) {

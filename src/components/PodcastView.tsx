@@ -93,7 +93,7 @@ export const PodcastHome: React.FC<PodcastHomeProps> = ({
                     className="w-full sm:w-auto min-h-[48px] px-5 rounded-xl bg-white/10 text-[#FAF8F5] border border-white/15 text-sm font-medium inline-flex items-center justify-center gap-2 hover:bg-white/15 transition-colors whitespace-nowrap shrink-0"
                   >
                     <Share2 className="w-4 h-4" />
-                    <span>MP3 / MP4 delen</span>
+                    <span>MP3 delen</span>
                   </button>
                 </>
               )}
@@ -366,8 +366,8 @@ export const PodcastPlayerView: React.FC<PodcastPlayerViewProps> = ({ onBack }) 
           ) : (
             <p className="text-sm text-[#686259]">
               {liveTrack.transcriptStatus === 'transcribing'
-                ? 'De opname wordt nu getranscribeerd...'
-                : 'Nog geen transcriptie opgeslagen. Open Transcripties om deze herinnering om te zetten of zelf te schrijven.'}
+                ? 'De opname wordt nu verwerkt...'
+                : 'Nog geen transcriptie opgeslagen. Open Transcripties om zelf een tekst bij deze herinnering te schrijven.'}
             </p>
           )}
         </div>

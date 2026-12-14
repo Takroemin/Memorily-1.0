@@ -82,7 +82,6 @@ export const RecordingStudio: React.FC<RecordingStudioProps> = ({
 
   const [title, setTitle] = useState(defaultTitle);
   const [notes, setNotes] = useState('');
-  const [autoTranscribe, setAutoTranscribe] = useState(true);
   const [saving, setSaving] = useState(false);
 
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
@@ -102,7 +101,6 @@ export const RecordingStudio: React.FC<RecordingStudioProps> = ({
   const segmentStartSecRef = useRef(0);
   const titleRef = useRef(title);
   const notesRef = useRef(notes);
-  const autoTranscribeRef = useRef(autoTranscribe);
 
   useEffect(() => {
     elapsedSecRef.current = elapsedSec;
@@ -115,10 +113,6 @@ export const RecordingStudio: React.FC<RecordingStudioProps> = ({
   useEffect(() => {
     notesRef.current = notes;
   }, [notes]);
-
-  useEffect(() => {
-    autoTranscribeRef.current = autoTranscribe;
-  }, [autoTranscribe]);
 
   useEffect(() => {
     previewUrlRef.current = previewUrl;
@@ -154,7 +148,7 @@ export const RecordingStudio: React.FC<RecordingStudioProps> = ({
       elapsedSec: elapsedSecRef.current,
       title: titleRef.current,
       notes: notesRef.current,
-      autoTranscribe: autoTranscribeRef.current,
+      autoTranscribe: false,
       updatedAtMs: Date.now(),
     });
     setHasSavedDraft(true);
@@ -175,7 +169,6 @@ export const RecordingStudio: React.FC<RecordingStudioProps> = ({
         setElapsedSec(draft.elapsedSec);
         setTitle(draft.title || defaultTitle);
         setNotes(draft.notes || '');
-        setAutoTranscribe(draft.autoTranscribe);
         setSegmentCount(draft.segments.length);
         setHasSavedDraft(true);
         setPhase('paused');
@@ -476,7 +469,7 @@ export const RecordingStudio: React.FC<RecordingStudioProps> = ({
         mimeType: recordedMime,
         blob: recordedBlob,
         notes,
-        autoTranscribe,
+        autoTranscribe: false,
       });
       await deleteRecordingDraft(question.id).catch(() => {});
       await refreshDrafts();
@@ -669,18 +662,6 @@ export const RecordingStudio: React.FC<RecordingStudioProps> = ({
                 placeholder="Voeg genoemde personen, plaatsen of context toe..."
               />
             </div>
-
-            <label className="flex items-start sm:items-center gap-3 min-h-[44px] cursor-pointer">
-              <input
-                type="checkbox"
-                checked={autoTranscribe}
-                onChange={(e) => setAutoTranscribe(e.target.checked)}
-                className="mt-0.5 sm:mt-0 w-4 h-4 accent-[#8C3B4A] shrink-0"
-              />
-              <span className="text-sm text-[#1F1D1A]">
-                Maak na het opslaan automatisch een bewerkbare AI-transcriptie
-              </span>
-            </label>
 
             <div className="flex flex-col sm:flex-row gap-2.5">
               <button
