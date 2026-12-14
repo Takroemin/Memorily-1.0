@@ -60,7 +60,7 @@ async function startServer() {
       };
 
       const contextHint = typeof questionPrompt === 'string' && questionPrompt.trim()
-        ? ` De spreekster beantwoordt de levensvraag: "${questionPrompt.trim()}".`
+        ? ` De verteller beantwoordt de levensvraag: "${questionPrompt.trim()}".`
         : '';
 
       const response = await transcribeAi.models.generateContent({
@@ -69,7 +69,7 @@ async function startServer() {
           parts: [
             audioPart,
             {
-              text: `Transcribeer deze persoonlijke familie-audio-opname getrouw in de gesproken taal (Nederlands indien Nederlands gesproken) naar natuurlijke, goed leesbare alinea's met correcte interpunctie. Behoud de warme stem en formuleringen van de spreekster zonder woorden te verzinnen.${contextHint}`,
+              text: `Transcribeer deze persoonlijke familie-audio-opname getrouw in de gesproken taal (Nederlands indien Nederlands gesproken) naar natuurlijke, goed leesbare alinea's met correcte interpunctie. Behoud de warme stem en formuleringen van de verteller zonder woorden te verzinnen.${contextHint}`,
             },
           ],
         },
@@ -191,8 +191,12 @@ async function startServer() {
             '/* HMR WebSocket connection disabled */',
           )
           .replace(
-            /send\(data\)\s*\{\s*wsTransport\.send\(data\);\s*\}/,
-            'send() {}',
+            /else throw new SendBeforeConnectError\((?:"|')send was called before connect(?:"|')\);?/g,
+            'else return;',
+          )
+          .replace(
+            /else throw new SendBeforeConnectError\((?:"|')invoke was called before connect(?:"|')\);?/g,
+            'else return;',
           );
         res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
         res.setHeader('Cache-Control', 'no-cache');
@@ -202,6 +206,7 @@ async function startServer() {
       }
     });
 
+    app.use(express.static(path.resolve(__dirname, 'public')));
     app.use(vite.middlewares);
   }
 

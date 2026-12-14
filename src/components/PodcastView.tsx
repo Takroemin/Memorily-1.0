@@ -49,10 +49,10 @@ export const PodcastHome: React.FC<PodcastHomeProps> = ({
                 Privé-familiepodcast · {recordings.length} {recordings.length === 1 ? 'verhaal' : 'verhalen'} · {Math.max(1, Math.round(totalDurationSec / 60))} min totaal
               </p>
               <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight">
-                Het leven van {profile.motherName} in haar eigen stem
+                Het leven van {profile.motherName} in eigen stem
               </h2>
               <p className="text-sm sm:text-base text-[#D6CFC7] leading-relaxed max-w-xl">
-                Druk op afspelen om haar levensverhaal achter elkaar als een privé-podcast te beluisteren, of zet Herinneringsradio aan voor willekeurige verhalen.
+                Druk op afspelen om dit levensverhaal achter elkaar als een privé-podcast te beluisteren, of zet Herinneringsradio aan voor willekeurige verhalen.
               </p>
             </div>
 
@@ -72,8 +72,8 @@ export const PodcastHome: React.FC<PodcastHomeProps> = ({
                   {recordings.length === 0
                     ? 'Eerste verhaal opnemen'
                     : profile.lastRecordingId
-                      ? 'Verder luisteren naar Mama'
-                      : 'Luister naar Mama'}
+                      ? `Verder luisteren naar ${profile.motherName}`
+                      : `Luister naar ${profile.motherName}`}
                 </span>
               </button>
 
@@ -113,9 +113,9 @@ export const PodcastHome: React.FC<PodcastHomeProps> = ({
 
       {/* Automatische afleveringen */}
       <div className="space-y-4">
-        <div className="flex items-baseline justify-between gap-2">
+        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-2">
           <h3 className="font-display text-2xl font-semibold text-[#1F1D1A]">Podcastafleveringen</h3>
-          <span className="text-xs text-[#686259]">Automatisch samengesteld uit haar antwoorden</span>
+          <span className="text-xs text-[#686259]">Automatisch samengesteld uit de antwoorden</span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -217,7 +217,7 @@ export const PodcastPlayerView: React.FC<PodcastPlayerViewProps> = ({ onBack }) 
         <p className="text-sm text-[#686259]">
           {recordings.length === 0
             ? 'Neem minstens één levensvraag op om je familiepodcast te starten.'
-            : 'Tik hieronder om haar opgenomen verhalen te beluisteren.'}
+            : 'Tik hieronder om de opgenomen verhalen te beluisteren.'}
         </p>
         <div className="flex flex-wrap justify-center gap-3 pt-2">
           {recordings.length > 0 && (
@@ -365,7 +365,7 @@ export const PodcastPlayerView: React.FC<PodcastPlayerViewProps> = ({ onBack }) 
           ) : (
             <p className="text-sm text-[#686259]">
               {liveTrack.transcriptStatus === 'transcribing'
-                ? 'Haar stem wordt nu getranscribeerd...'
+                ? 'De opname wordt nu getranscribeerd...'
                 : 'Nog geen transcriptie opgeslagen. Open Transcripties om deze herinnering om te zetten of zelf te schrijven.'}
             </p>
           )}
@@ -390,8 +390,8 @@ export const PodcastPlayerView: React.FC<PodcastPlayerViewProps> = ({ onBack }) 
                   idx === currentIndex ? 'bg-[#8C3B4A]/10' : 'hover:bg-[#FAF8F5]'
                 }`}
               >
-                <div className="min-w-0">
-                  <p className={`text-sm font-medium truncate ${idx === currentIndex ? 'text-[#8C3B4A]' : 'text-[#1F1D1A]'}`}>
+                <div className="min-w-0 flex-1">
+                  <p className={`text-sm font-medium line-clamp-2 break-words ${idx === currentIndex ? 'text-[#8C3B4A]' : 'text-[#1F1D1A]'}`}>
                     {item.title}
                   </p>
                   <p className="text-xs text-[#686259] truncate">

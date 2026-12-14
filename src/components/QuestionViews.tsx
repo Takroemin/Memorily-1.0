@@ -33,7 +33,7 @@ export const CategoryListView: React.FC<{
     <div className="space-y-6">
       <div className="space-y-1">
         <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#1F1D1A]">
-          Hoofdstukken uit haar leven
+          Hoofdstukken uit het leven
         </h2>
         <p className="text-sm text-[#686259]">
           {LIFE_QUESTIONS.length} betekenisvolle vragen verdeeld over {CATEGORIES.length} levenshoofdstukken.
@@ -194,7 +194,7 @@ export const QuestionListView: React.FC<{
         <select
           value={selectedCategory}
           onChange={(e) => onChangeCategory(e.target.value as CategoryId | 'all')}
-          className="min-h-[44px] px-3.5 rounded-xl bg-white/95 border border-[#E6E1D8] text-sm text-[#1F1D1A] focus:outline-none focus:border-[#8C3B4A]"
+          className="w-full md:w-auto min-w-0 max-w-full min-h-[44px] px-3.5 rounded-xl bg-white/95 border border-[#E6E1D8] text-sm text-[#1F1D1A] focus:outline-none focus:border-[#8C3B4A]"
           aria-label="Filter op hoofdstuk"
         >
           <option value="all">Alle {CATEGORIES.length} hoofdstukken ({LIFE_QUESTIONS.length})</option>
@@ -473,7 +473,7 @@ export const QuestionDetailView: React.FC<{
                       </span>
                     </span>
 
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <button
                         onClick={() => {
                           setTranscribeError(null);
@@ -592,9 +592,9 @@ export const QuestionDetailView: React.FC<{
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <div className="p-3 flex items-center justify-between gap-2">
+                <div className="p-3 flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <p className="text-xs font-medium text-[#1F1D1A] truncate">{photo.caption || 'Familiefoto'}</p>
+                    <p className="text-xs font-medium text-[#1F1D1A] line-clamp-2 break-words">{photo.caption || 'Familiefoto'}</p>
                     <p className="text-[11px] font-mono-num text-[#686259]">{photo.year}</p>
                   </div>
                   <button

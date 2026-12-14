@@ -392,9 +392,9 @@ export const ArchiveProvider: React.FC<{ children: React.ReactNode }> = ({ child
       bookTitle: string;
       dedication: string;
     }) => {
-      const safeName = patch.motherName.trim().slice(0, 120) || 'Mama';
+      const safeName = patch.motherName.trim().slice(0, 120) || 'Verteller';
       const safeYear = Math.min(2026, Math.max(1900, Math.round(patch.birthYear)));
-      const safeTitle = patch.bookTitle.trim().slice(0, 160) || 'Het Verhaal van Mijn Moeder';
+      const safeTitle = patch.bookTitle.trim().slice(0, 160) || 'Ons Herinneringsboek';
       const safeDedication = patch.dedication.trim().slice(0, 1000);
 
       if (user && user.emailVerified) {

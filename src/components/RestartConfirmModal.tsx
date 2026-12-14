@@ -103,7 +103,7 @@ export const RestartConfirmModal: React.FC<RestartConfirmModalProps> = ({
               </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 pt-1">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 pt-1">
               <button
                 type="button"
                 onClick={onClose}
@@ -147,7 +147,7 @@ export const RestartConfirmModal: React.FC<RestartConfirmModalProps> = ({
               </div>
             )}
 
-            <div className="grid grid-cols-2 gap-3 pt-1">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 pt-1">
               <button
                 type="button"
                 disabled={busy}

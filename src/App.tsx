@@ -24,6 +24,7 @@ import { LIFE_QUESTIONS, getQuestionById } from './data/questions';
 import { useOnlineStatus } from './hooks/usePWAInstall';
 import { AppScreen, CategoryId, LifeQuestion } from './types';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { AccessCodeView } from './components/AccessCodeView';
 import { HomeDashboardView, WelcomeView } from './components/HomeAndWelcome';
 import {
   CategoryListView,
@@ -39,19 +40,19 @@ import {
   SettingsView,
   TimelineView,
 } from './components/LegacyViews';
-import { PWAInstallButton } from './components/PWAInstallButton';
 import { RestartConfirmModal } from './components/RestartConfirmModal';
 
 const SCREEN_TITLES: Record<AppScreen, string> = {
-  splash: "Mama's Stem",
-  welcome: "Welkom bij Mama's Stem",
-  home: "Mama's Stem",
+  splash: 'Woentify',
+  access: 'Voer de code in',
+  welcome: 'Welkom bij Woentify',
+  home: 'Woentify',
   categories: 'Levenshoofdstukken',
   questions: `${LIFE_QUESTIONS.length} Vragen`,
   question_detail: 'Vraag & herinnering',
   record: 'Opnamestudio',
   library: 'Opnamebibliotheek',
-  podcast: 'Luister naar Mama',
+  podcast: 'Familiepodcast',
   player: 'Podcastspeler',
   timeline: 'Levenslijn',
   gallery: 'Fotogalerij',
@@ -66,8 +67,9 @@ const MainShell: React.FC = () => {
   const isOnline = useOnlineStatus();
 
   const [screen, setScreen] = useState<AppScreen>(() => {
+    const accessUnlocked = localStorage.getItem('woentify_access_unlocked_v1') === '1';
     const onboarded = localStorage.getItem('moms_voice_welcome_v2') === '1';
-    return onboarded ? 'home' : 'splash';
+    return accessUnlocked && onboarded ? 'home' : 'splash';
   });
   const [selectedCategory, setSelectedCategory] = useState<CategoryId | 'all'>('all');
   const [activeQuestion, setActiveQuestion] = useState<LifeQuestion>(LIFE_QUESTIONS[0]);
@@ -75,10 +77,16 @@ const MainShell: React.FC = () => {
   const [showMoreMenu, setShowMoreMenu] = useState(false);
   const [showRestartModal, setShowRestartModal] = useState(false);
 
+  const getNextPreHomeScreen = (): AppScreen => {
+    const accessUnlocked = localStorage.getItem('woentify_access_unlocked_v1') === '1';
+    if (!accessUnlocked) return 'access';
+    return localStorage.getItem('moms_voice_welcome_v2') === '1' ? 'home' : 'welcome';
+  };
+
   useEffect(() => {
     if (screen !== 'splash') return;
     const t = window.setTimeout(() => {
-      setScreen(localStorage.getItem('moms_voice_welcome_v2') === '1' ? 'home' : 'welcome');
+      setScreen(getNextPreHomeScreen());
     }, 650);
     return () => window.clearTimeout(t);
   }, [screen]);
@@ -114,13 +122,13 @@ const MainShell: React.FC = () => {
     setActiveQuestion(LIFE_QUESTIONS[0]);
     setShowMoreMenu(false);
     setShowRestartModal(false);
-    setScreen('welcome');
+    setScreen('access');
   };
 
   if (screen === 'splash') {
     return (
       <div
-        onClick={() => setScreen(localStorage.getItem('moms_voice_welcome_v2') === '1' ? 'home' : 'welcome')}
+        onClick={() => setScreen(getNextPreHomeScreen())}
         className="relative min-h-[100dvh] bg-[#8C3B4A] text-[#FAF8F5] flex flex-col items-center justify-center p-6 cursor-pointer overflow-x-clip"
       >
         <img
@@ -131,14 +139,25 @@ const MainShell: React.FC = () => {
         />
         <div className="relative z-10 flex flex-col items-center">
           <img
-            src="/icon.svg"
-            alt="Mama's Stem"
-            className="w-20 h-20 rounded-2xl shadow-lg mb-5"
+            src="/assets/aistudio/image_e795d53c_cd0f21d4.jpg"
+            alt="Woentify"
+            className="w-24 h-24 rounded-3xl shadow-lg object-cover mb-5"
           />
-          <h1 className="font-display text-3xl font-semibold tracking-tight">Mama&apos;s Stem</h1>
-          <p className="text-sm text-white/85 mt-1.5">Haar levensverhaal, in haar eigen stem</p>
+          <h1 className="font-display text-3xl font-semibold tracking-tight">Woentify</h1>
+          <p className="text-sm text-white/85 mt-1.5 text-center">Ieders levensverhaal, voor altijd in eigen stem</p>
         </div>
       </div>
+    );
+  }
+
+  if (screen === 'access') {
+    return (
+      <AccessCodeView
+        onSuccess={() => {
+          localStorage.setItem('woentify_access_unlocked_v1', '1');
+          setScreen('welcome');
+        }}
+      />
     );
   }
 
@@ -156,7 +175,7 @@ const MainShell: React.FC = () => {
     { id: 'home', label: 'Home', icon: <Home className="w-4 h-4" /> },
     { id: 'categories', label: 'Hoofdstukken', icon: <Layers className="w-4 h-4" /> },
     { id: 'questions', label: `${LIFE_QUESTIONS.length} Vragen`, icon: <BookOpen className="w-4 h-4" /> },
-    { id: 'podcast', label: 'Luister naar Mama', icon: <Headphones className="w-4 h-4" /> },
+    { id: 'podcast', label: 'Familiepodcast', icon: <Headphones className="w-4 h-4" /> },
     { id: 'library', label: 'Opnames', icon: <Mic className="w-4 h-4" /> },
     { id: 'timeline', label: 'Levenslijn', icon: <Calendar className="w-4 h-4" /> },
     { id: 'gallery', label: "Foto's", icon: <ImageIcon className="w-4 h-4" /> },
@@ -200,9 +219,14 @@ const MainShell: React.FC = () => {
           <div className="flex items-center justify-between px-2">
             <button
               onClick={() => setScreen('home')}
-              className="font-display text-xl font-semibold text-[#1F1D1A] whitespace-nowrap shrink-0"
+              className="flex items-center gap-2.5 font-display text-xl font-semibold text-[#1F1D1A] whitespace-nowrap shrink-0"
             >
-              Mama&apos;s Stem
+              <img
+                src="/assets/aistudio/image_e795d53c_cd0f21d4.jpg"
+                alt=""
+                className="w-9 h-9 rounded-xl object-cover border border-[#E6E1D8] shadow-xs shrink-0"
+              />
+              <span>Woentify</span>
             </button>
           </div>
 
@@ -246,7 +270,6 @@ const MainShell: React.FC = () => {
               {answeredQuestionIds.size}/{LIFE_QUESTIONS.length} beantwoord
             </p>
           </div>
-          <PWAInstallButton variant="full" />
         </div>
       </aside>
 
@@ -510,10 +533,10 @@ const MainShell: React.FC = () => {
                     setShowMoreMenu(false);
                     setScreen(item.id);
                   }}
-                  className="min-h-[48px] px-4 rounded-2xl bg-[#FAF8F5] border border-[#E6E1D8] text-sm font-medium text-[#1F1D1A] flex items-center gap-2.5"
+                  className="min-h-[48px] px-3 sm:px-4 rounded-2xl bg-[#FAF8F5] border border-[#E6E1D8] text-xs sm:text-sm font-medium text-[#1F1D1A] flex items-center gap-2 min-w-0 text-left"
                 >
-                  <span className="text-[#8C3B4A]">{item.icon}</span>
-                  <span>{item.label}</span>
+                  <span className="text-[#8C3B4A] shrink-0">{item.icon}</span>
+                  <span className="break-words">{item.label}</span>
                 </button>
               ))}
 
@@ -523,7 +546,7 @@ const MainShell: React.FC = () => {
                   setShowMoreMenu(false);
                   setShowRestartModal(true);
                 }}
-                className="min-h-[48px] px-4 rounded-2xl bg-[#9E2A2B]/8 border border-[#9E2A2B]/25 text-sm font-semibold text-[#9E2A2B] flex items-center gap-2.5"
+                className="min-h-[48px] px-3 sm:px-4 rounded-2xl bg-[#9E2A2B]/8 border border-[#9E2A2B]/25 text-xs sm:text-sm font-semibold text-[#9E2A2B] flex items-center gap-2 min-w-0 text-left"
               >
                 <RotateCcw className="w-4 h-4 shrink-0" />
                 <span>Restart</span>

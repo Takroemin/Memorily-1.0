@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import { BookmarkCheck, ChevronRight, Mic } from 'lucide-react';
+import { BookmarkCheck, ChevronRight, Mic, Play } from 'lucide-react';
 import { CATEGORIES, LIFE_QUESTIONS, getQuestionById } from '../data/questions';
 import { useArchive } from '../context/ArchiveContext';
 import { CategoryId, LifeQuestion } from '../types';
-import { PWAInstallButton } from './PWAInstallButton';
+import { IntroVideoModal, IntroVideoSection } from './IntroVideoSection';
 
 export const WelcomeView: React.FC<{
   onComplete: () => void;
@@ -14,16 +14,17 @@ export const WelcomeView: React.FC<{
   const [birthday, setBirthday] = useState('');
   const [validationError, setValidationError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const [showIntroModal, setShowIntroModal] = useState(false);
 
   const handleStart = async (e: React.FormEvent) => {
     e.preventDefault();
     const trimmedName = motherName.trim();
     if (!trimmedName) {
-      setValidationError('Vul eerst haar naam in om te beginnen.');
+      setValidationError('Vul eerst een naam in om te beginnen.');
       return;
     }
     if (!birthday) {
-      setValidationError('Vul eerst haar geboortedatum in om te beginnen.');
+      setValidationError('Vul eerst een geboortedatum in om te beginnen.');
       return;
     }
 
@@ -72,21 +73,26 @@ export const WelcomeView: React.FC<{
             className="w-full h-full object-cover object-[50%_20%]"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#1F1D1A]/85 via-[#1F1D1A]/30 to-transparent flex flex-col justify-end p-5 sm:p-8 text-white">
-            <p className="text-xs font-medium text-[#E3B8BF]">Digitaal Familie-erfgoed</p>
+            <p className="text-xs font-medium text-[#E3B8BF]">Digitaal Audio- &amp; Herinneringsarchief</p>
             <h1 className="font-display text-3xl sm:text-4xl font-semibold mt-1">
-              Mama&apos;s Stem
+              Woentify
             </h1>
             <p className="text-sm text-white/90 mt-2 max-w-md leading-relaxed">
-              {LIFE_QUESTIONS.length} levensvragen beantwoord in haar eigen stem — bewaard als privé-familiepodcast, geïllustreerde levenslijn en herinneringsboek.
+              {LIFE_QUESTIONS.length} levensvragen beantwoord in eigen stem — bewaard als privépodcast, geïllustreerde levenslijn en herinneringsboek voor ieders verhaal.
             </p>
           </div>
         </div>
 
         <div className="lg:col-span-6 p-5 sm:p-10 flex flex-col justify-between space-y-6">
           <form onSubmit={(e) => void handleStart(e)} noValidate className="space-y-5">
-            <div>
+            <div className="flex items-center gap-3">
+              <img
+                src="/assets/aistudio/image_e795d53c_cd0f21d4.jpg"
+                alt="Woentify"
+                className="w-11 h-11 rounded-xl object-cover border border-[#E6E1D8] shadow-xs shrink-0"
+              />
               <h2 className="font-display text-2xl font-semibold text-[#1F1D1A]">
-                Woen Memoirly
+                Woentify
               </h2>
             </div>
 
@@ -111,7 +117,7 @@ export const WelcomeView: React.FC<{
                     if (validationError) setValidationError(null);
                   }}
                   maxLength={120}
-                  placeholder="Mama, Ma, Johanna..."
+                  placeholder=""
                   className="w-full min-h-[44px] px-3.5 rounded-xl bg-[#FAF8F5] border border-[#E6E1D8] text-sm text-[#1F1D1A] focus:outline-none focus:border-[#8C3B4A]"
                 />
               </div>
@@ -157,13 +163,19 @@ export const WelcomeView: React.FC<{
           </form>
 
           <div className="pt-4 border-t border-[#F2EFE9] space-y-3">
-            <PWAInstallButton variant="full" />
-            <p className="text-xs text-[#686259] text-center">
-              Werkt offline op Android en desktop · Altijd te exporteren naar PDF &amp; ZIP
-            </p>
+            <button
+              type="button"
+              onClick={() => setShowIntroModal(true)}
+              className="w-full min-h-[44px] px-4 rounded-xl border border-[#E6E1D8] bg-[#FAF8F5] hover:bg-[#F2EFE9] text-sm font-medium text-[#1F1D1A] inline-flex items-center justify-center gap-2 transition-colors"
+            >
+              <Play className="w-4 h-4 text-[#8C3B4A] fill-[#8C3B4A]" />
+              <span>Bekijk introductievideo</span>
+            </button>
           </div>
         </div>
       </div>
+
+      <IntroVideoModal open={showIntroModal} onClose={() => setShowIntroModal(false)} />
     </div>
   );
 };
@@ -195,12 +207,12 @@ export const HomeDashboardView: React.FC<{
         aria-label="Voortgang van het herinneringsboek"
         className="bg-white/92 backdrop-blur-md border border-[#E6E1D8] rounded-3xl p-5 sm:p-6 shadow-sm space-y-3.5"
       >
-        <div className="flex items-start justify-between gap-4">
-          <div className="min-w-0">
-            <p className="text-xs font-medium text-[#8C3B4A] truncate">
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0 flex-1">
+            <p className="text-xs font-medium text-[#8C3B4A] break-words">
               Voortgang herinneringsboek · Voor {profile.motherName}
             </p>
-            <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#1F1D1A] truncate mt-0.5">
+            <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#1F1D1A] break-words mt-0.5">
               {profile.bookTitle}
             </h2>
           </div>
@@ -259,6 +271,9 @@ export const HomeDashboardView: React.FC<{
         </section>
       )}
 
+      {/* Introductievideo (standaard ingeklapt) */}
+      <IntroVideoSection />
+
       {/* Daaronder: Alleen de 5 hoofdstukken met familiefoto's en directe 1-klik opname */}
       <section aria-label="Hoofdstukken" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
         {CATEGORIES.map((cat) => {
@@ -292,7 +307,7 @@ export const HomeDashboardView: React.FC<{
                 className="absolute inset-0 w-full h-full object-cover object-[50%_22%] group-hover:scale-[1.03] transition-transform duration-500"
               />
               <div
-                className="absolute inset-0 bg-gradient-to-t from-[#1F1D1A]/95 via-[#1F1D1A]/65 to-[#1F1D1A]/25"
+                className="absolute inset-0 bg-gradient-to-t from-[#1F1D1A]/95 via-[#1F1D1A]/65 to-[#1F1D1A]/60"
                 aria-hidden="true"
               />
 
@@ -339,7 +354,7 @@ export const HomeDashboardView: React.FC<{
                       e.stopPropagation();
                       onRecordQuestion(nextInCat);
                     }}
-                    className="flex-1 min-h-[44px] px-4 rounded-xl bg-[#8C3B4A] hover:bg-[#9E4455] active:scale-[0.99] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-all shadow-sm whitespace-nowrap"
+                    className="flex-1 min-w-0 min-h-[44px] px-3 sm:px-4 rounded-xl bg-[#8C3B4A] hover:bg-[#9E4455] active:scale-[0.99] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 sm:gap-2 transition-all shadow-sm"
                   >
                     <Mic className="w-4 h-4 shrink-0" />
                     <span>
