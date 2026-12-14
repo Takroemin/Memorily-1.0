@@ -33,7 +33,7 @@ export const CategoryListView: React.FC<{
     <div className="space-y-6">
       <div className="space-y-1">
         <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#1F1D1A]">
-          Hoofdstukken uit haar leven
+          Hoofdstukken uit het leven
         </h2>
         <p className="text-sm text-[#686259]">
           {LIFE_QUESTIONS.length} betekenisvolle vragen verdeeld over {CATEGORIES.length} levenshoofdstukken.

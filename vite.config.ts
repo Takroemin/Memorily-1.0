@@ -17,7 +17,7 @@ export default defineConfig(() => {
           id: '/',
           name: 'Woentify',
           short_name: 'Woentify',
-          description: "Bewaar levensverhalen, stemopnames, foto's en wijsheid in een privé-luisterboek en digitaal herinneringsboek.",
+          description: "Bewaar levensverhalen, stemopnames, foto's en wijsheid van jezelf of je dierbaren in een privé-luisterboek en digitaal herinneringsboek.",
           theme_color: '#8C3B4A',
           background_color: '#FAF8F5',
           display: 'standalone',
@@ -80,7 +80,7 @@ export default defineConfig(() => {
           ],
         },
         devOptions: {
-          enabled: true,
+          enabled: process.env.DISABLE_HMR !== 'true',
           type: 'module',
         },
       }),

@@ -2,7 +2,7 @@
 
 **Woentify** is a Dutch-language family memoir studio, private family podcast, illustrated timeline, and digital memory book app—available as a web app, installable Progressive Web App (PWA), and Android APK.
 
-Preserve your mother's life stories in her own voice across **98 guided life questions**, complete with pause-and-resume voice recording, family photos, AI speech-to-text transcripts, and one-click exports to PDF book, MP3/MP4 audiobook, and ZIP archive.
+Preserve anyone's life stories in their own voice across **98 guided life questions**, complete with pause-and-resume voice recording, family photos, AI speech-to-text transcripts, and one-click exports to PDF book, MP3/MP4 audiobook, and ZIP archive.
 
 ---
 
@@ -17,7 +17,7 @@ Curated prompts with gentle follow-up hints organized into five chapters:
 1. **Vroege Jeugd & Familiewortels** — Early childhood, family roots, traditions
 2. **Schooltijd & Tienerjaren** — School days, friendships, music, teen adventures
 3. **Volwassenheid, Liefde & Carrière** — Independence, love, friendships, work, travel
-4. **Moederschap & Gezinsleven** — Motherhood, raising family, holidays, proud moments
+4. **Thuis, Naasten & Dierbare Momenten** — Home, loved ones, traditions, holidays, proud moments
 5. **Reflecties, Favorieten & Wijsheid** — Life lessons, core values, wishes for the future
 
 Filter questions by status (all, answered, unanswered, or resumed drafts), search by keyword, or record directly from any chapter card.
@@ -32,7 +32,7 @@ Filter questions by status (all, answered, unanswered, or resumed drafts), searc
 - **Transcript Viewer (`Transcripties`):** Read, edit, and search across every written answer.
 
 ### 5. Private Family Podcast Player
-- **Sequential & Shuffle Modes:** Play answers chronologically by chapter (*Luister naar Mama*) or shuffled (*Herinneringenradio*).
+- **Sequential & Shuffle Modes:** Play answers chronologically by chapter (*Familiepodcast*) or shuffled (*Herinneringenradio*).
 - **Playback Controls:** Variable playback speed, seek scrubbing, automatic playback cursor resume, persistent mini-player bar, and Android lock-screen media controls via the Media Session API.
 
 ### 6. Photo Gallery & Chronological Timeline (`Levenslijn`)
@@ -134,4 +134,4 @@ This repository includes `.github/workflows/build-android-apk.yml` (**Build Sign
 
 1. *(Optional)* In **Settings → Secrets and variables → Actions → Variables**, set `VITE_API_BASE_URL` to your deployed server URL if you want server transcription and MP4 export inside the APK.
 2. *(Optional)* In **Settings → Secrets and variables → Actions → Secrets**, add your release keystore (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`) so future APK builds can update over previous installs. If omitted, the workflow generates a per-build signing keystore automatically.
-3. Once the workflow finishes, download the **`Woentify-Android-APK`** artifact, unzip `app-release.apk`, and install it on your Android device.
+3. Once the workflow finishes, download **`Woentify.apk`** from the **`Woentify.apk`** build artifact and install it on your Android device.

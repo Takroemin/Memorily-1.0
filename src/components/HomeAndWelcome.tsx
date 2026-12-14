@@ -20,11 +20,11 @@ export const WelcomeView: React.FC<{
     e.preventDefault();
     const trimmedName = motherName.trim();
     if (!trimmedName) {
-      setValidationError('Vul eerst haar naam in om te beginnen.');
+      setValidationError('Vul eerst een naam in om te beginnen.');
       return;
     }
     if (!birthday) {
-      setValidationError('Vul eerst haar geboortedatum in om te beginnen.');
+      setValidationError('Vul eerst een geboortedatum in om te beginnen.');
       return;
     }
 
@@ -73,12 +73,12 @@ export const WelcomeView: React.FC<{
             className="w-full h-full object-cover object-[50%_20%]"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#1F1D1A]/85 via-[#1F1D1A]/30 to-transparent flex flex-col justify-end p-5 sm:p-8 text-white">
-            <p className="text-xs font-medium text-[#E3B8BF]">Digitaal Familie-erfgoed</p>
+            <p className="text-xs font-medium text-[#E3B8BF]">Digitaal Audio- &amp; Herinneringsarchief</p>
             <h1 className="font-display text-3xl sm:text-4xl font-semibold mt-1">
               Woentify
             </h1>
             <p className="text-sm text-white/90 mt-2 max-w-md leading-relaxed">
-              {LIFE_QUESTIONS.length} levensvragen beantwoord in haar eigen stem — bewaard als privé-familiepodcast, geïllustreerde levenslijn en herinneringsboek.
+              {LIFE_QUESTIONS.length} levensvragen beantwoord in eigen stem — bewaard als privépodcast, geïllustreerde levenslijn en herinneringsboek voor ieders verhaal.
             </p>
           </div>
         </div>
@@ -117,7 +117,7 @@ export const WelcomeView: React.FC<{
                     if (validationError) setValidationError(null);
                   }}
                   maxLength={120}
-                  placeholder="Mama, Ma, Johanna..."
+                  placeholder=""
                   className="w-full min-h-[44px] px-3.5 rounded-xl bg-[#FAF8F5] border border-[#E6E1D8] text-sm text-[#1F1D1A] focus:outline-none focus:border-[#8C3B4A]"
                 />
               </div>

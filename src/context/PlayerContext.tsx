@@ -277,7 +277,7 @@ export const PlayerProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
     navigator.mediaSession.metadata = new MediaMetadata({
       title: currentTrack.title,
-      artist: profile.motherName || 'Mama',
+      artist: profile.motherName || 'Verteller',
       album: `${cat.episodeTitle}${q ? ` · V${q.id}` : ''}`,
       artwork: [
         { src: '/pwa-192x192.png', sizes: '192x192', type: 'image/png' },

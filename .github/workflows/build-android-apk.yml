@@ -70,10 +70,11 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk app/build/outputs/apk/release/Woentify.apk
 
-      - name: Upload Woentify APK
+      - name: Upload Woentify.apk
         uses: actions/upload-artifact@v7
         with:
-          name: Woentify-Android-APK
-          path: android/app/build/outputs/apk/release/app-release.apk
+          name: Woentify.apk
+          path: android/app/build/outputs/apk/release/Woentify.apk
           retention-days: 30

@@ -289,7 +289,7 @@ async function renderCoverCanvas(
   const eyebrow = category
     ? `LUISTERBOEK · HOOFDSTUK ${category.episodeNumber}`
     : 'WOENTIFY · VOLLEDIG LUISTERBOEK';
-  const mainTitle = category ? category.title : profile.bookTitle || 'Het Verhaal van Mijn Moeder';
+  const mainTitle = category ? category.title : profile.bookTitle || 'Ons Familieherinneringsboek';
   const subtitle = `Verteld door ${profile.motherName} · ${trackCount} ${
     trackCount === 1 ? 'verhaal' : 'verhalen'
   } · ±${mins} min`;
@@ -425,7 +425,7 @@ export async function buildAudiobook(
   const category = scope === 'all' ? null : getCategoryById(scope);
   const baseTitle = category
     ? `${profile.bookTitle} - ${category.title}`
-    : `${profile.bookTitle || 'Het Verhaal van Mijn Moeder'} - Luisterboek`;
+    : `${profile.bookTitle || 'Ons Familieherinneringsboek'} - Luisterboek`;
   const slug = slugifyFilename(baseTitle);
 
   const { samples, durationSec, trackCount } = await buildConcatenatedPcm(selected, onProgress);

@@ -56,7 +56,7 @@ export const RecordingLibraryView: React.FC<{
             Opnamebibliotheek
           </h2>
           <p className="text-sm text-[#686259]">
-            <span className="font-mono-num">{recordings.length}</span> opgeslagen stemherinneringen uit haar levensverhaal.
+            <span className="font-mono-num">{recordings.length}</span> opgeslagen stemherinneringen uit dit levensverhaal.
           </p>
         </div>
 
@@ -90,7 +90,7 @@ export const RecordingLibraryView: React.FC<{
 
       {filtered.length === 0 ? (
         <div className="bg-white border border-[#E6E1D8] rounded-3xl p-8 text-center text-sm text-[#686259]">
-          Geen opnames gevonden. Beantwoord een levensvraag om haar stemarchief op te bouwen.
+          Geen opnames gevonden. Beantwoord een levensvraag om dit stemarchief op te bouwen.
         </div>
       ) : (
         <div className="bg-white border border-[#E6E1D8] rounded-3xl divide-y divide-[#F2EFE9]">
@@ -174,7 +174,7 @@ export const TranscriptViewerView: React.FC = () => {
           Transcriptiearchief
         </h2>
         <p className="text-sm text-[#686259]">
-          Doorzoek, genereer en verfijn uitgeschreven teksten van haar gesproken verhalen.
+          Doorzoek, genereer en verfijn uitgeschreven teksten van de gesproken verhalen.
         </p>
       </div>
 

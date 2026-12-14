@@ -50,7 +50,7 @@ const SCREEN_TITLES: Record<AppScreen, string> = {
   question_detail: 'Vraag & herinnering',
   record: 'Opnamestudio',
   library: 'Opnamebibliotheek',
-  podcast: 'Luister naar Mama',
+  podcast: 'Familiepodcast',
   player: 'Podcastspeler',
   timeline: 'Levenslijn',
   gallery: 'Fotogalerij',
@@ -135,7 +135,7 @@ const MainShell: React.FC = () => {
             className="w-24 h-24 rounded-3xl shadow-lg object-cover mb-5"
           />
           <h1 className="font-display text-3xl font-semibold tracking-tight">Woentify</h1>
-          <p className="text-sm text-white/85 mt-1.5">Haar levensverhaal, in haar eigen stem</p>
+          <p className="text-sm text-white/85 mt-1.5 text-center">Ieders levensverhaal, voor altijd in eigen stem</p>
         </div>
       </div>
     );
@@ -155,7 +155,7 @@ const MainShell: React.FC = () => {
     { id: 'home', label: 'Home', icon: <Home className="w-4 h-4" /> },
     { id: 'categories', label: 'Hoofdstukken', icon: <Layers className="w-4 h-4" /> },
     { id: 'questions', label: `${LIFE_QUESTIONS.length} Vragen`, icon: <BookOpen className="w-4 h-4" /> },
-    { id: 'podcast', label: 'Luister naar Mama', icon: <Headphones className="w-4 h-4" /> },
+    { id: 'podcast', label: 'Familiepodcast', icon: <Headphones className="w-4 h-4" /> },
     { id: 'library', label: 'Opnames', icon: <Mic className="w-4 h-4" /> },
     { id: 'timeline', label: 'Levenslijn', icon: <Calendar className="w-4 h-4" /> },
     { id: 'gallery', label: "Foto's", icon: <ImageIcon className="w-4 h-4" /> },

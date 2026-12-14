@@ -11673,16 +11673,6 @@ var CircleCheck = createLucideIcon("circle-check", [["circle", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var Cloud = createLucideIcon("cloud", [["path", {
-	d: "M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z",
-	key: "p7xjir"
-}]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
 var Copy = createLucideIcon("copy", [["rect", {
 	width: "14",
 	height: "14",
@@ -11908,26 +11898,6 @@ var Layers = createLucideIcon("layers", [
 	["path", {
 		d: "M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17",
 		key: "kqbvx6"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var LogOut = createLucideIcon("log-out", [
-	["path", {
-		d: "m16 17 5-5-5-5",
-		key: "1bji2h"
-	}],
-	["path", {
-		d: "M21 12H9",
-		key: "dn1m92"
-	}],
-	["path", {
-		d: "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4",
-		key: "1uf3rs"
 	}]
 ]);
 /**
@@ -12211,24 +12181,6 @@ var SkipForward = createLucideIcon("skip-forward", [["path", {
 }], ["path", {
 	d: "M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z",
 	key: "zs4d6"
-}]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Smartphone = createLucideIcon("smartphone", [["rect", {
-	width: "14",
-	height: "20",
-	x: "5",
-	y: "2",
-	rx: "2",
-	ry: "2",
-	key: "1yt0o3"
-}], ["path", {
-	d: "M12 18h.01",
-	key: "mhygvu"
 }]]);
 /**
 * @license lucide-react v0.546.0 - ISC
@@ -50264,10 +50216,10 @@ function createDefaultArchiveProfile(ownerId = "local_device") {
 	const now = Date.now();
 	return {
 		ownerId,
-		motherName: "Mama",
+		motherName: "Verteller",
 		birthYear: 1960,
-		bookTitle: "Het Verhaal van Mijn Moeder",
-		dedication: "Opgenomen in haar eigen stem, zodat haar verhalen, lach en wijsheid voor altijd bij onze familie blijven.",
+		bookTitle: "Ons Herinneringsboek",
+		dedication: "Opgenomen in eigen stem, zodat verhalen, lach en wijsheid voor altijd bewaard blijven.",
 		lastRecordingId: "",
 		lastPositionSec: 0,
 		createdAtMs: now,
@@ -50282,7 +50234,7 @@ function createDefaultTimeline(ownerId = "local_device", birthYear = 1960) {
 			ownerId,
 			year: birthYear,
 			title: "Geboren",
-			description: "Het begin van haar verhaal.",
+			description: "Het begin van het levensverhaal.",
 			questionId: 1,
 			recordingId: "",
 			localPhotoKey: "",
@@ -50305,8 +50257,8 @@ function createDefaultTimeline(ownerId = "local_device", birthYear = 1960) {
 			id: `milestone_story_${(/* @__PURE__ */ new Date()).getFullYear()}`,
 			ownerId,
 			year: (/* @__PURE__ */ new Date()).getFullYear(),
-			title: "Haar verhaal opgenomen",
-			description: "Haar stem en herinneringen vastgelegd in Woentify.",
+			title: "Levensverhaal opgenomen",
+			description: "Stem en herinneringen vastgelegd in Woentify.",
 			questionId: 100,
 			recordingId: "",
 			localPhotoKey: "",
@@ -50442,9 +50394,9 @@ var CATEGORIES = [
 	},
 	{
 		id: "family_life",
-		title: "Moederschap & Gezinsleven",
-		episodeTitle: "Aflevering 4 · Moederschap & Gezinsleven",
-		subtitle: "Moeder worden, opvoeding, familievakanties, rituelen en trotse momenten.",
+		title: "Thuis, Naasten & Dierbare Momenten",
+		episodeTitle: "Aflevering 4 · Thuis, Naasten & Dierbare Momenten",
+		subtitle: "Je eigen plek, geliefden en gezin, tradities, vakanties en trotse momenten.",
 		episodeNumber: 4,
 		coverImage: "/src/assets/images/cartoon_chapter_family_1797022558799.jpg",
 		accentHex: "#7A5438"
@@ -50811,121 +50763,121 @@ var LIFE_QUESTIONS = [
 	{
 		id: 61,
 		categoryId: "family_life",
-		prompt: "Wat voelde je toen je voor het eerst hoorde dat je moeder zou worden?",
-		followUpHint: "Vertel hoe je het aan familie vertelde en wat er door je heen ging."
+		prompt: "Welke verandering of nieuw hoofdstuk in je leven gaf je het gevoel dat je echt een nieuw thuis begon?",
+		followUpHint: "Denk aan samenwonen, een nieuw gezin, een verhuizing of een bijzondere nieuwe levensfase."
 	},
 	{
 		id: 62,
 		categoryId: "family_life",
-		prompt: "Wat waren je grootste wensen en zorgen tijdens de zwangerschap?",
-		followUpHint: "Hoe bereidde je je voor op het nieuwe leven dat eraan kwam?"
+		prompt: "Wat waren je grootste dromen en zorgen voor de toekomst van jou en de mensen van wie je houdt?",
+		followUpHint: "Welke toekomst stelde je je voor in die periode?"
 	},
 	{
 		id: 63,
 		categoryId: "family_life",
-		prompt: "Wat herinner je je het levendigst van de dag dat ik werd geboren?",
-		followUpHint: "Beschrijf het moment dat je me voor het allereerst in je armen hield."
+		prompt: "Wat herinner je je het levendigst van een van de mooiste dagen in je familie of met je dierbaren?",
+		followUpHint: "Beschrijf de sfeer, de gezichten en wat dat moment zo onvergetelijk maakte."
 	},
 	{
 		id: 64,
 		categoryId: "family_life",
-		prompt: "Hoe hebben jullie mijn naam gekozen, en stonden er nog andere namen op jullie lijstje?",
-		followUpHint: "Waren jullie het meteen eens of was er een grappig verhaal rondom de keuze?"
+		prompt: "Welke bijzondere gebeurtenis of viering heeft voor altijd een speciaal plekje in je hart?",
+		followUpHint: "Denk aan een geboorte, bruiloft, jubileum of een spontaan feest met dierbaren."
 	},
 	{
 		id: 65,
 		categoryId: "family_life",
-		prompt: "Wat verraste je het meest aan het moederschap in die allereerste maanden?",
-		followUpHint: "Wat was heel anders dan je van tevoren had verwacht?"
+		prompt: "Wat heeft jou het meest verrast aan het zorgen voor of opbouwen van een leven met anderen?",
+		followUpHint: "Wat bleek heel anders of nog mooier dan je vooraf had verwacht?"
 	},
 	{
 		id: 66,
 		categoryId: "family_life",
-		prompt: "Hoe was mijn karakter als baby en als peuter?",
-		followUpHint: "Was ik rustig, nieuwsgierig, ondernemend of juist heel aanhankelijk?"
+		prompt: "Wie waren de belangrijkste mensen om je heen in deze levensfase, en hoe vulden jullie elkaar aan?",
+		followUpHint: "Vertel over een partner, kinderen, broers/zussen of dierbare vrienden."
 	},
 	{
 		id: 67,
 		categoryId: "family_life",
-		prompt: "Wat was mijn favoriete speelgoed, dekentje of knuffel toen ik klein was?",
-		followUpHint: "Mocht die knuffel overal mee naartoe en is die ooit kwijtgeraakt?"
+		prompt: "Welk voorwerp, huisdier of plekje in huis betekende in deze jaren ontzettend veel voor jou?",
+		followUpHint: "Waarom hoorde juist dat zo bij jouw thuisgevoel?"
 	},
 	{
 		id: 68,
 		categoryId: "family_life",
-		prompt: "Wat is een van je favoriete grappige verhalen of uitspraken uit mijn kindertijd?",
-		followUpHint: "Vertel een verhaal dat ik me zelf misschien niet meer herinner."
+		prompt: "Wat is een van je favoriete grappige verhalen of uitspraken uit jullie tijd samen?",
+		followUpHint: "Vertel een anekdote waar iedereen meteen weer om moet glimlachen."
 	},
 	{
 		id: 69,
 		categoryId: "family_life",
-		prompt: "Wat was ons favoriete bedritueel, voorleesboek of slaapliedje?",
-		followUpHint: "Hoe sloten we samen de dag af voor het slapengaan?"
+		prompt: "Welke dagelijkse gewoontes of rituelen brachten thuis rust en gezelligheid?",
+		followUpHint: "Denk aan samen eten, koffie in de ochtend, voorlezen of een vast avondmoment."
 	},
 	{
 		id: 70,
 		categoryId: "family_life",
-		prompt: "Hoe zag een typische weekendochtend bij ons thuis eruit toen ik opgroeide?",
-		followUpHint: "Denk aan ontbijtjes, pyjama’s, spelletjes of eropuit gaan."
+		prompt: "Hoe zag een heerlijke, ongedwongen weekenddag bij jou thuis eruit?",
+		followUpHint: "Denk aan ontbijtjes, muziek, spelletjes, wandelen of bezoek ontvangen."
 	},
 	{
 		id: 71,
 		categoryId: "family_life",
-		prompt: "Welke maaltijden kookte je graag voor ons gezin, en wat at ik juist liever niet?",
-		followUpHint: "Waren er bepaalde familierecepten die altijd in de smaak vielen?"
+		prompt: "Welke maaltijden maakte je graag voor familie of vrienden, en wie was er altijd enthousiast aan tafel?",
+		followUpHint: "Waren er bepaalde recepten die altijd weer op tafel kwamen?"
 	},
 	{
 		id: 72,
 		categoryId: "family_life",
-		prompt: "Welke familietraditie ben je bewust gestart of heb je voor ons in ere gehouden?",
-		followUpHint: "Waarom vond je het belangrijk om precies die traditie door te geven?"
+		prompt: "Welke nieuwe traditie ben je bewust gestart of heb je voor je dierbaren in ere gehouden?",
+		followUpHint: "Waarom vond je het belangrijk om precies die traditie levend te houden?"
 	},
 	{
 		id: 73,
 		categoryId: "family_life",
-		prompt: "Wat is je favoriete gezinsvakantie of feestdagherinnering met ons?",
-		followUpHint: "Waar gingen we heen en welk moment tijdens die trip koester je nog steeds?"
+		prompt: "Wat is je favoriete vakantie- of feestdagherinnering met je dierbaren?",
+		followUpHint: "Waar gingen jullie heen en welk moment tijdens die trip koester je nog steeds?"
 	},
 	{
 		id: 74,
 		categoryId: "family_life",
-		prompt: "Wat was het moeilijkste aan kinderen opvoeden, en hoe kwam je de vermoeiende dagen door?",
-		followUpHint: "Wat hielp je om geduld en humor te bewaren op drukke momenten?"
+		prompt: "Wat waren de pittigste periodes om samen doorheen te komen, en hoe hield je de moed erin?",
+		followUpHint: "Wat hielp je om geduld, liefde en humor te bewaren op drukke of moeilijke dagen?"
 	},
 	{
 		id: 75,
 		categoryId: "family_life",
-		prompt: "Wat was het meest stressvolle of spannende moment dat je als ouder hebt meegemaakt?",
-		followUpHint: "Een moment waarop je flink schrok, maar dat achteraf goed afliep."
+		prompt: "Wat was een spannend of emotioneel moment dat je diep raakte, maar uiteindelijk goed afliep?",
+		followUpHint: "Beschrijf de opluchting en wat je achteraf bijbleef."
 	},
 	{
 		id: 76,
 		categoryId: "family_life",
-		prompt: "Hoe veranderde je band met je eigen ouders toen je zelf moeder werd?",
-		followUpHint: "Begreep je bepaalde keuzes of zorgen van je ouders opeens beter?"
+		prompt: "Hoe veranderde jouw band met familie en naasten naarmate je zelf meer levenservaring kreeg?",
+		followUpHint: "Begreep je bepaalde keuzes of zorgen van anderen opeens veel beter?"
 	},
 	{
 		id: 77,
 		categoryId: "family_life",
-		prompt: "Op welk moment liet ik je harder lachen dan je ooit had gedaan?",
+		prompt: "Op welk moment hebben jij en je dierbaren harder gelachen dan ooit tevoren?",
 		followUpHint: "Beschrijf de situatie en waarom jullie niet meer bijkwamen van het lachen."
 	},
 	{
 		id: 78,
 		categoryId: "family_life",
-		prompt: "Welk moment als moeder maakte je het allergelukkigst en het meest trots?",
-		followUpHint: "Dat kan een kleine vriendelijke daad zijn of een grote mijlpaal."
+		prompt: "Welk gedeeld moment met familie, vrienden of geliefden maakte je het allergelukkigst en meest trots?",
+		followUpHint: "Dat kan een klein vriendelijk gebaar zijn of een grote gezamenlijke mijlpaal."
 	},
 	{
 		id: 79,
 		categoryId: "family_life",
-		prompt: "Hoe voelde het om mij te zien opgroeien en zelfstandig te zien worden?",
-		followUpHint: "Wat viel je op dat altijd hetzelfde is gebleven sinds mijn kindertijd?"
+		prompt: "Hoe voelde het om de mensen om je heen te zien groeien en hun eigen pad te zien kiezen?",
+		followUpHint: "Welke eigenschappen bleven door alle jaren heen altijd herkenbaar?"
 	},
 	{
 		id: 80,
 		categoryId: "family_life",
-		prompt: "Wat waardeer je vandaag de dag het meest aan onze band?",
+		prompt: "Wat waardeer je vandaag de dag het meest aan de mensen die dicht bij je staan?",
 		followUpHint: "Welke gesprekken of gedeelde momenten koester je nu het allermeest?"
 	},
 	{
@@ -51319,9 +51271,9 @@ var ArchiveProvider = ({ children }) => {
 		await signOut(auth);
 	}, []);
 	const updateProfile = (0, import_react.useCallback)(async (patch) => {
-		const safeName = patch.motherName.trim().slice(0, 120) || "Mama";
+		const safeName = patch.motherName.trim().slice(0, 120) || "Verteller";
 		const safeYear = Math.min(2026, Math.max(1900, Math.round(patch.birthYear)));
-		const safeTitle = patch.bookTitle.trim().slice(0, 160) || "Het Verhaal van Mijn Moeder";
+		const safeTitle = patch.bookTitle.trim().slice(0, 160) || "Ons Herinneringsboek";
 		const safeDedication = patch.dedication.trim().slice(0, 1e3);
 		if (user && user.emailVerified) {
 			const path = `archives/${user.uid}`;
@@ -51961,7 +51913,7 @@ var PlayerProvider = ({ children }) => {
 		const q = getQuestionById(currentTrack.questionId);
 		navigator.mediaSession.metadata = new MediaMetadata({
 			title: currentTrack.title,
-			artist: profile.motherName || "Mama",
+			artist: profile.motherName || "Verteller",
 			album: `${cat.episodeTitle}${q ? ` · V${q.id}` : ""}`,
 			artwork: [{
 				src: "/pwa-192x192.png",
@@ -52019,48 +51971,6 @@ function usePlayer() {
 	return ctx;
 }
 // src/hooks/usePWAInstall.ts
-function usePWAInstall() {
-	const [deferredPrompt, setDeferredPrompt] = (0, import_react.useState)(null);
-	const [isInstalled, setIsInstalled] = (0, import_react.useState)(false);
-	const [isIOS, setIsIOS] = (0, import_react.useState)(false);
-	(0, import_react.useEffect)(() => {
-		const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
-		setIsInstalled(isStandalone);
-		const userAgent = window.navigator.userAgent.toLowerCase();
-		setIsIOS(/iphone|ipad|ipod/.test(userAgent));
-		const handleBeforeInstallPrompt = (e) => {
-			e.preventDefault();
-			setDeferredPrompt(e);
-		};
-		const handleAppInstalled = () => {
-			setIsInstalled(true);
-			setDeferredPrompt(null);
-		};
-		window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
-		window.addEventListener("appinstalled", handleAppInstalled);
-		return () => {
-			window.removeEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
-			window.removeEventListener("appinstalled", handleAppInstalled);
-		};
-	}, []);
-	const install = async () => {
-		if (!deferredPrompt) return false;
-		await deferredPrompt.prompt();
-		const { outcome } = await deferredPrompt.userChoice;
-		if (outcome === "accepted") {
-			setIsInstalled(true);
-			setDeferredPrompt(null);
-			return true;
-		}
-		return false;
-	};
-	return {
-		isInstallable: !!deferredPrompt,
-		isInstalled,
-		isIOS,
-		install
-	};
-}
 function useOnlineStatus() {
 	const [isOnline, setIsOnline] = (0, import_react.useState)(typeof navigator !== "undefined" ? navigator.onLine : true);
 	(0, import_react.useEffect)(() => {
@@ -52254,11 +52164,11 @@ var WelcomeView = ({ onComplete, onCancelToHome }) => {
 		e.preventDefault();
 		const trimmedName = motherName.trim();
 		if (!trimmedName) {
-			setValidationError("Vul eerst haar naam in om te beginnen.");
+			setValidationError("Vul eerst een naam in om te beginnen.");
 			return;
 		}
 		if (!birthday) {
-			setValidationError("Vul eerst haar geboortedatum in om te beginnen.");
+			setValidationError("Vul eerst een geboortedatum in om te beginnen.");
 			return;
 		}
 		const parsedYear = Number(birthday.slice(0, 4));
@@ -52310,7 +52220,7 @@ var WelcomeView = ({ onComplete, onCancelToHome }) => {
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 								className: "text-xs font-medium text-[#E3B8BF]",
-								children: "Digitaal Familie-erfgoed"
+								children: "Digitaal Audio- & Herinneringsarchief"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
 								className: "font-display text-3xl sm:text-4xl font-semibold mt-1",
@@ -52318,7 +52228,7 @@ var WelcomeView = ({ onComplete, onCancelToHome }) => {
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 								className: "text-sm text-white/90 mt-2 max-w-md leading-relaxed",
-								children: [LIFE_QUESTIONS.length, " levensvragen beantwoord in haar eigen stem — bewaard als privé-familiepodcast, geïllustreerde levenslijn en herinneringsboek."]
+								children: [LIFE_QUESTIONS.length, " levensvragen beantwoord in eigen stem — bewaard als privépodcast, geïllustreerde levenslijn en herinneringsboek voor ieders verhaal."]
 							})
 						]
 					})]
@@ -52363,7 +52273,7 @@ var WelcomeView = ({ onComplete, onCancelToHome }) => {
 										if (validationError) setValidationError(null);
 									},
 									maxLength: 120,
-									placeholder: "Mama, Ma, Johanna...",
+									placeholder: "",
 									className: "w-full min-h-[44px] px-3.5 rounded-xl bg-[#FAF8F5] border border-[#E6E1D8] text-sm text-[#1F1D1A] focus:outline-none focus:border-[#8C3B4A]"
 								})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
 									htmlFor: "welcome-mother-birthday",
@@ -52696,7 +52606,7 @@ var CategoryListView = ({ onSelectCategory }) => {
 			className: "space-y-1",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 				className: "font-display text-2xl sm:text-3xl font-semibold text-[#1F1D1A]",
-				children: "Hoofdstukken uit haar leven"
+				children: "Hoofdstukken uit het leven"
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 				className: "text-sm text-[#686259]",
 				children: [
@@ -63874,7 +63784,7 @@ async function renderCoverCanvas(profile, scope, trackCount, durationSec) {
 	ctx.fillRect(0, 0, width, height);
 	const mins = Math.max(1, Math.round(durationSec / 60));
 	const eyebrow = category ? `LUISTERBOEK · HOOFDSTUK ${category.episodeNumber}` : "WOENTIFY · VOLLEDIG LUISTERBOEK";
-	const mainTitle = category ? category.title : profile.bookTitle || "Het Verhaal van Mijn Moeder";
+	const mainTitle = category ? category.title : profile.bookTitle || "Ons Familieherinneringsboek";
 	const subtitle = `Verteld door ${profile.motherName} · ${trackCount} ${trackCount === 1 ? "verhaal" : "verhalen"} · ±${mins} min`;
 	ctx.fillStyle = "#E3B8BF";
 	ctx.font = "600 22px system-ui, -apple-system, sans-serif";
@@ -63977,7 +63887,7 @@ async function encodeMp4InBrowser(samples, coverCanvas, onProgress) {
 async function buildAudiobook(format, profile, recordings, scope, onProgress) {
 	const selected = selectRecordingsForScope(recordings, scope);
 	const category = scope === "all" ? null : getCategoryById(scope);
-	const baseTitle = category ? `${profile.bookTitle} - ${category.title}` : `${profile.bookTitle || "Het Verhaal van Mijn Moeder"} - Luisterboek`;
+	const baseTitle = category ? `${profile.bookTitle} - ${category.title}` : `${profile.bookTitle || "Ons Familieherinneringsboek"} - Luisterboek`;
 	const slug = slugifyFilename(baseTitle);
 	const { samples, durationSec, trackCount } = await buildConcatenatedPcm(selected, onProgress);
 	if (format === "mp3") {
@@ -64669,7 +64579,7 @@ var RecordingLibraryView = ({ onOpenPlayer, onOpenQuestion }) => {
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 							className: "font-mono-num",
 							children: recordings.length
-						}), " opgeslagen stemherinneringen uit haar levensverhaal."]
+						}), " opgeslagen stemherinneringen uit dit levensverhaal."]
 					})]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 					className: "flex items-center gap-1 p-1 bg-[#F2EFE9] rounded-xl self-start",
@@ -64705,7 +64615,7 @@ var RecordingLibraryView = ({ onOpenPlayer, onOpenQuestion }) => {
 			}),
 			filtered.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				className: "bg-white border border-[#E6E1D8] rounded-3xl p-8 text-center text-sm text-[#686259]",
-				children: "Geen opnames gevonden. Beantwoord een levensvraag om haar stemarchief op te bouwen."
+				children: "Geen opnames gevonden. Beantwoord een levensvraag om dit stemarchief op te bouwen."
 			}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				className: "bg-white border border-[#E6E1D8] rounded-3xl divide-y divide-[#F2EFE9]",
 				children: filtered.map((rec, idx) => {
@@ -64789,7 +64699,7 @@ var TranscriptViewerView = () => {
 					children: "Transcriptiearchief"
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 					className: "text-sm text-[#686259]",
-					children: "Doorzoek, genereer en verfijn uitgeschreven teksten van haar gesproken verhalen."
+					children: "Doorzoek, genereer en verfijn uitgeschreven teksten van de gesproken verhalen."
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -64925,12 +64835,12 @@ var PodcastHome = ({ onOpenPlayer, onStartRecordingPrompt, onOpenExport }) => {
 								children: [
 									"Het leven van ",
 									profile.motherName,
-									" in haar eigen stem"
+									" in eigen stem"
 								]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 								className: "text-sm sm:text-base text-[#D6CFC7] leading-relaxed max-w-xl",
-								children: "Druk op afspelen om haar levensverhaal achter elkaar als een privé-podcast te beluisteren, of zet Herinneringsradio aan voor willekeurige verhalen."
+								children: "Druk op afspelen om dit levensverhaal achter elkaar als een privé-podcast te beluisteren, of zet Herinneringsradio aan voor willekeurige verhalen."
 							})
 						]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -64944,7 +64854,7 @@ var PodcastHome = ({ onOpenPlayer, onStartRecordingPrompt, onOpenExport }) => {
 								playListenToMom().then(onOpenPlayer);
 							},
 							className: "w-full sm:w-auto min-h-[48px] px-6 rounded-xl bg-[#8C3B4A] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 hover:bg-[#9E4455] transition-colors whitespace-nowrap shrink-0",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heart, { className: "w-4 h-4 fill-current" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: recordings.length === 0 ? "Eerste verhaal opnemen" : profile.lastRecordingId ? "Verder luisteren naar Mama" : "Luister naar Mama" })]
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heart, { className: "w-4 h-4 fill-current" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: recordings.length === 0 ? "Eerste verhaal opnemen" : profile.lastRecordingId ? `Verder luisteren naar ${profile.motherName}` : `Luister naar ${profile.motherName}` })]
 						}), recordings.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							onClick: () => void playMemoryRadio().then(onOpenPlayer),
 							className: "w-full sm:w-auto min-h-[48px] px-5 rounded-xl bg-white/10 text-[#FAF8F5] border border-white/15 text-sm font-medium inline-flex items-center justify-center gap-2 hover:bg-white/15 transition-colors whitespace-nowrap shrink-0",
@@ -64974,7 +64884,7 @@ var PodcastHome = ({ onOpenPlayer, onStartRecordingPrompt, onOpenExport }) => {
 					children: "Podcastafleveringen"
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 					className: "text-xs text-[#686259]",
-					children: "Automatisch samengesteld uit haar antwoorden"
+					children: "Automatisch samengesteld uit de antwoorden"
 				})]
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5",
@@ -65048,7 +64958,7 @@ var PodcastPlayerView = ({ onBack }) => {
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 				className: "text-sm text-[#686259]",
-				children: recordings.length === 0 ? "Neem minstens één levensvraag op om je familiepodcast te starten." : "Tik hieronder om haar opgenomen verhalen te beluisteren."
+				children: recordings.length === 0 ? "Neem minstens één levensvraag op om je familiepodcast te starten." : "Tik hieronder om de opgenomen verhalen te beluisteren."
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "flex flex-wrap justify-center gap-3 pt-2",
@@ -65190,7 +65100,7 @@ var PodcastPlayerView = ({ onBack }) => {
 					children: liveTrack.transcript
 				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 					className: "text-sm text-[#686259]",
-					children: liveTrack.transcriptStatus === "transcribing" ? "Haar stem wordt nu getranscribeerd..." : "Nog geen transcriptie opgeslagen. Open Transcripties om deze herinnering om te zetten of zelf te schrijven."
+					children: liveTrack.transcriptStatus === "transcribing" ? "De opname wordt nu getranscribeerd..." : "Nog geen transcriptie opgeslagen. Open Transcripties om deze herinnering om te zetten of zelf te schrijven."
 				})]
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "bg-white border border-[#E6E1D8] rounded-3xl p-6 space-y-3",
@@ -87678,7 +87588,7 @@ function le() {
 	}, t.allowFsRead = void 0, t.loadImageFile = t.loadFile;
 }(E.API), function(e) {
 	function r() {
-		return (i.html2canvas ? Promise.resolve(i.html2canvas) : __vitePreload(() => import("./html2canvas-qGtcI6Gr.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [])).catch(function(t) {
+		return (i.html2canvas ? Promise.resolve(i.html2canvas) : __vitePreload(() => import("./html2canvas-CLTnIXBy.js").then((m) => /* @__PURE__ */ __toESM(m.default)), [])).catch(function(t) {
 			return Promise.reject(/* @__PURE__ */ new Error("Could not load html2canvas: " + t));
 		}).then(function(t) {
 			return t.default ? t.default : t;
@@ -88845,7 +88755,7 @@ function le() {
 		ignoreAnimation: !0,
 		ignoreDimensions: !0
 	}, d = this;
-	return (i.canvg ? Promise.resolve(i.canvg) : __vitePreload(() => import("./index.es-DHR1YdzV.js"), [])).catch(function(t) {
+	return (i.canvg ? Promise.resolve(i.canvg) : __vitePreload(() => import("./index.es-fbyoN3N_.js"), [])).catch(function(t) {
 		return Promise.reject(/* @__PURE__ */ new Error("Could not load canvg: " + t));
 	}).then(function(t) {
 		return t.default ? t.default : t;
@@ -92078,7 +91988,7 @@ async function generateMemoryBookPdf(profile, recordings, photos, timeline) {
 	doc.setFont("times", "bold");
 	doc.setFontSize(34);
 	doc.setTextColor(31, 29, 26);
-	const titleLines = doc.splitTextToSize(profile.bookTitle || "Het Verhaal van Mijn Moeder", maxWidth - 40);
+	const titleLines = doc.splitTextToSize(profile.bookTitle || "Ons Familieherinneringsboek", maxWidth - 40);
 	doc.text(titleLines, pageWidth / 2, 220, { align: "center" });
 	doc.setFont("times", "italic");
 	doc.setFontSize(18);
@@ -92146,7 +92056,7 @@ async function generateMemoryBookPdf(profile, recordings, photos, timeline) {
 				doc.setFont("helvetica", "italic");
 				doc.setFontSize(10);
 				doc.setTextColor(140, 134, 125);
-				doc.text("In afwachting van haar stemopname.", margin, y);
+				doc.text("In afwachting van deze stemopname.", margin, y);
 				y += 22;
 			} else for (const rec of qRecs) {
 				ensureSpace(48);
@@ -92238,114 +92148,10 @@ async function generateFamilyArchiveZip(profile, recordings, photos, timeline, o
 	}, null, 2));
 	onProgress?.("PDF Herinneringsboek genereren...");
 	const pdfBlob = await generateMemoryBookPdf(profile, recordings, photos, timeline);
-	zip.file("Het_Verhaal_van_Mijn_Moeder.pdf", pdfBlob);
+	zip.file(`${safeSlug(profile.bookTitle || "Herinneringsboek")}.pdf`, pdfBlob);
 	onProgress?.("Archief comprimeren...");
 	return zip.generateAsync({ type: "blob" });
 }
-// src/components/PWAInstallButton.tsx
-var PWAInstallButton = ({ variant = "compact" }) => {
-	const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
-	const [showGuide, setShowGuide] = (0, import_react.useState)(false);
-	if (isInstalled) return null;
-	if (isInstallable) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-		onClick: () => void install(),
-		className: variant === "full" ? "w-full min-h-[44px] flex items-center justify-center gap-2 rounded-xl bg-[#8C3B4A] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#76303D] transition-colors whitespace-nowrap shrink-0" : "min-h-[40px] flex items-center gap-1.5 rounded-lg border border-[#E6E1D8] bg-white px-3 py-1.5 text-xs font-medium text-[#1F1D1A] hover:bg-[#F2EFE9] transition-colors whitespace-nowrap shrink-0",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Installeer Android-app" })]
-	});
-	if (isIOS) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-		onClick: () => setShowGuide(true),
-		className: variant === "full" ? "w-full min-h-[44px] flex items-center justify-center gap-2 rounded-xl border border-[#E6E1D8] bg-white px-4 py-2.5 text-sm font-medium text-[#1F1D1A] hover:bg-[#F2EFE9] transition-colors whitespace-nowrap shrink-0" : "min-h-[40px] flex items-center gap-1.5 rounded-lg border border-[#E6E1D8] bg-white px-3 py-1.5 text-xs font-medium text-[#1F1D1A] hover:bg-[#F2EFE9] transition-colors whitespace-nowrap shrink-0",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Smartphone, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "App installeren" })]
-	}), showGuide && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: "fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "w-full max-w-sm rounded-3xl bg-white p-6 border border-[#E6E1D8] space-y-4",
-			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-					className: "font-display text-xl font-semibold text-[#1F1D1A]",
-					children: "Zet op beginscherm"
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-					className: "text-sm text-[#686259] leading-relaxed",
-					children: [
-						"1. Tik op het pictogram ",
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Deel" }),
-						" in de browserbalk.",
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("br", {}),
-						"2. Scrol omlaag en kies ",
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Zet op beginscherm" }),
-						" om Woentify als app te gebruiken."
-					]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-					onClick: () => setShowGuide(false),
-					className: "w-full min-h-[44px] rounded-xl bg-[#8C3B4A] text-white text-sm font-medium hover:bg-[#76303D] transition-colors",
-					children: "Gereed"
-				})
-			]
-		})
-	})] });
-	if (variant === "full") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-		onClick: () => setShowGuide(true),
-		className: "w-full min-h-[44px] flex items-center justify-center gap-2 rounded-xl border border-[#E6E1D8] bg-white px-4 py-2.5 text-sm font-medium text-[#1F1D1A] hover:bg-[#F2EFE9] transition-colors whitespace-nowrap shrink-0",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Smartphone, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Installeren op Android" })]
-	}), showGuide && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: "fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "w-full max-w-sm rounded-3xl bg-white p-6 border border-[#E6E1D8] space-y-4",
-			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-					className: "font-display text-xl font-semibold text-[#1F1D1A]",
-					children: "Installeren op Android"
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-					className: "text-sm text-[#686259] leading-relaxed",
-					children: [
-						"Open het Chrome-menu op Android en tik op ",
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "App installeren" }),
-						" of",
-						" ",
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Toevoegen aan startscherm" }),
-						" om Woentify schermvullend en offline te gebruiken."
-					]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-					onClick: () => setShowGuide(false),
-					className: "w-full min-h-[44px] rounded-xl bg-[#8C3B4A] text-white text-sm font-medium hover:bg-[#76303D] transition-colors",
-					children: "Begrepen"
-				})
-			]
-		})
-	})] });
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, { children: showGuide && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: "fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "w-full max-w-sm rounded-3xl bg-white p-6 border border-[#E6E1D8] space-y-4",
-			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-					className: "font-display text-xl font-semibold text-[#1F1D1A]",
-					children: "Installeren op Android"
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-					className: "text-sm text-[#686259] leading-relaxed",
-					children: [
-						"Open het Chrome-menu op Android en tik op ",
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "App installeren" }),
-						" of",
-						" ",
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Toevoegen aan startscherm" }),
-						" om Woentify schermvullend en offline te gebruiken."
-					]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-					onClick: () => setShowGuide(false),
-					className: "w-full min-h-[44px] rounded-xl bg-[#8C3B4A] text-white text-sm font-medium hover:bg-[#76303D] transition-colors",
-					children: "Begrepen"
-				})
-			]
-		})
-	}) });
-};
 // src/components/LegacyViews.tsx
 var TimelineView = ({ onOpenPlayer }) => {
 	const { timeline, recordings, photos, addMilestone, removeMilestone } = useArchive();
@@ -92385,7 +92191,7 @@ var TimelineView = ({ onOpenPlayer }) => {
 					className: "space-y-1",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 						className: "font-display text-2xl sm:text-3xl font-semibold text-[#1F1D1A]",
-						children: "Haar levenslijn"
+						children: "Levenslijn"
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 						className: "text-sm text-[#686259]",
 						children: "Belangrijke jaren, familiefoto's en stemverhalen in chronologische volgorde."
@@ -92428,7 +92234,7 @@ var TimelineView = ({ onOpenPlayer }) => {
 								maxLength: 120,
 								value: title,
 								onChange: (e) => setTitle(e.target.value),
-								placeholder: "bijv. Eerste baan, Verhuisd naar Utrecht, Moeder geworden",
+								placeholder: "bijv. Eerste baan, Verhuisd naar Utrecht, Bijzondere reis",
 								className: "w-full min-h-[44px] px-3 rounded-xl bg-[#FAF8F5] border border-[#E6E1D8] text-sm"
 							})]
 						})]
@@ -92582,7 +92388,7 @@ var PhotoGalleryView = ({ onOpenQuestion }) => {
 					children: "Familiefotogalerij"
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 					className: "text-sm text-[#686259]",
-					children: "Koppel foto's aan haar jeugd, ouderlijk huis en gezinshoofdstukken."
+					children: "Koppel foto's aan jeugd, ouderlijk huis en gezinshoofdstukken."
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -92809,10 +92615,10 @@ var ExportCenterView = () => {
 	const handlePdf = async () => {
 		setBusy("pdf");
 		setErrorText(null);
-		setStatusText("Het Verhaal van Mijn Moeder (PDF) wordt samengesteld...");
+		setStatusText("Het Familieherinneringsboek (PDF) wordt samengesteld...");
 		try {
 			const pdf = await generateMemoryBookPdf(profile, recordings, photos, timeline);
-			triggerDownload(pdf, `${profile.bookTitle.replace(/[^a-z0-9]+/gi, "_") || "Het_Verhaal_van_Mijn_Moeder"}.pdf`);
+			triggerDownload(pdf, `${profile.bookTitle.replace(/[^a-z0-9]+/gi, "_") || "Het_Familieherinneringsboek"}.pdf`);
 			setStatusText("PDF Herinneringsboek gedownload.");
 		} finally {
 			setBusy(null);
@@ -92864,7 +92670,7 @@ var ExportCenterView = () => {
 								children: "MP3 of MP4 Luisterboek maken & versturen"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 								className: "text-sm text-[#686259]",
-								children: "Voeg haar stemopnames samen tot één luisterboek en stuur het direct door naar familieleden."
+								children: "Voeg de stemopnames samen tot één luisterboek en stuur het direct door naar familieleden."
 							})]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 							className: "font-mono-num text-xs text-[#686259] shrink-0",
@@ -92962,7 +92768,7 @@ var ExportCenterView = () => {
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 						className: "text-xs text-[#686259] leading-relaxed",
-						children: audioFormat === "mp3" ? "MP3 maakt één compact geluidsbestand (.mp3) — ideaal voor onderweg, in de auto, of om te bewaren." : "MP4 combineert haar stem met een mooie familiefoto en boektitel (.mp4) — speelt direct af in WhatsApp en op elke telefoon."
+						children: audioFormat === "mp3" ? "MP3 maakt één compact geluidsbestand (.mp3) — ideaal voor onderweg, in de auto, of om te bewaren." : "MP4 combineert de stemopnames met een mooie familiefoto en boektitel (.mp4) — speelt direct af in WhatsApp en op elke telefoon."
 					}),
 					buildProgress && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "space-y-2 bg-[#FAF8F5] border border-[#E6E1D8] rounded-2xl p-4",
@@ -93081,7 +92887,7 @@ var ExportCenterView = () => {
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h3", {
 								className: "font-display text-2xl font-semibold text-[#1F1D1A]",
-								children: [profile.bookTitle || "Het Verhaal van Mijn Moeder", " (PDF)"]
+								children: [profile.bookTitle || "Het Familieherinneringsboek", " (PDF)"]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 								className: "text-sm text-[#686259] leading-relaxed",
@@ -93090,7 +92896,7 @@ var ExportCenterView = () => {
 									CATEGORIES.length,
 									" hoofdstukken, de ",
 									LIFE_QUESTIONS.length,
-									" levensvragen, haar transcripties, gekoppelde foto's en haar levenslijn."
+									" levensvragen, de transcripties, gekoppelde foto's en de levenslijn."
 								]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
@@ -93147,7 +92953,7 @@ var ExportCenterView = () => {
 	});
 };
 var SettingsView = ({ onRequestRestart }) => {
-	const { profile, user, isCloudSynced, signInWithGoogle, signOut, updateProfile } = useArchive();
+	const { profile, updateProfile } = useArchive();
 	const [motherName, setMotherName] = (0, import_react.useState)(profile.motherName);
 	const [birthYear, setBirthYear] = (0, import_react.useState)(String(profile.birthYear));
 	const [bookTitle, setBookTitle] = (0, import_react.useState)(profile.bookTitle);
@@ -93174,7 +92980,7 @@ var SettingsView = ({ onRequestRestart }) => {
 					children: "Archiefinstellingen"
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 					className: "text-sm text-[#686259]",
-					children: "Personaliseer haar herinneringsboek, beheer cloudsynchronisatie en installeer op Android."
+					children: "Personaliseer het herinneringsboek en de gegevens van de verteller."
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
@@ -93183,7 +92989,7 @@ var SettingsView = ({ onRequestRestart }) => {
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
 						className: "font-display text-lg font-semibold text-[#1F1D1A]",
-						children: "Gegevens van boek & moeder"
+						children: "Gegevens van boek & verteller"
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "grid grid-cols-1 sm:grid-cols-3 gap-4",
@@ -93191,7 +92997,7 @@ var SettingsView = ({ onRequestRestart }) => {
 							className: "sm:col-span-2",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
 								className: "block text-xs font-medium text-[#686259] mb-1",
-								children: "Naam van moeder"
+								children: "Naam van de verteller"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 								type: "text",
 								required: true,
@@ -93244,44 +93050,6 @@ var SettingsView = ({ onRequestRestart }) => {
 							children: "Opgeslagen"
 						})]
 					})
-				]
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "bg-white border border-[#E6E1D8] rounded-3xl p-6 space-y-4",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-start justify-between gap-4",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "space-y-1",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-							className: "font-display text-lg font-semibold text-[#1F1D1A]",
-							children: "Cloudsynchronisatie"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "text-sm text-[#686259]",
-							children: isCloudSynced ? `Ingelogd als ${user?.email}. Transcripties, vraagvoortgang en mijlpalen worden automatisch gesynchroniseerd.` : "Log in met Google om transcripties, voortgang en mijlpalen te synchroniseren met Firebase Firestore."
-						})]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cloud, { className: `w-5 h-5 shrink-0 ${isCloudSynced ? "text-[#3E6B58]" : "text-[#686259]"}` })]
-				}), isCloudSynced ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-					onClick: () => void signOut(),
-					className: "min-h-[44px] px-5 rounded-xl border border-[#E6E1D8] text-sm font-medium text-[#1F1D1A] inline-flex items-center gap-2 hover:bg-[#FAF8F5] transition-colors",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LogOut, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Uitloggen" })]
-				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-					onClick: () => void signInWithGoogle(),
-					className: "min-h-[44px] px-5 rounded-xl bg-[#1F1D1A] text-white text-sm font-medium hover:bg-[#322E29] transition-colors",
-					children: "Inloggen met Google"
-				})]
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "bg-white border border-[#E6E1D8] rounded-3xl p-6 space-y-3",
-				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-						className: "font-display text-lg font-semibold text-[#1F1D1A]",
-						children: "Android-app installeren"
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "text-sm text-[#686259]",
-						children: "Installeer Woentify op je Android-telefoon voor schermvullend gebruik, offline toegang en bediening vanaf het vergrendelscherm."
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PWAInstallButton, { variant: "full" })
 				]
 			}),
 			onRequestRestart && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -93475,7 +93243,7 @@ var SCREEN_TITLES = {
 	question_detail: "Vraag & herinnering",
 	record: "Opnamestudio",
 	library: "Opnamebibliotheek",
-	podcast: "Luister naar Mama",
+	podcast: "Familiepodcast",
 	player: "Podcastspeler",
 	timeline: "Levenslijn",
 	gallery: "Fotogalerij",
@@ -93545,8 +93313,8 @@ var MainShell = () => {
 					children: "Woentify"
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-					className: "text-sm text-white/85 mt-1.5",
-					children: "Haar levensverhaal, in haar eigen stem"
+					className: "text-sm text-white/85 mt-1.5 text-center",
+					children: "Ieders levensverhaal, voor altijd in eigen stem"
 				})
 			]
 		})]
@@ -93576,7 +93344,7 @@ var MainShell = () => {
 		},
 		{
 			id: "podcast",
-			label: "Luister naar Mama",
+			label: "Familiepodcast",
 			icon: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Headphones, { className: "w-4 h-4" })
 		},
 		{

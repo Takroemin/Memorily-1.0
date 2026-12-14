@@ -3,13 +3,11 @@ import {
   Archive,
   BookOpen,
   Check,
-  Cloud,
   Copy,
   Download,
   Film,
   Headphones,
   ImagePlus,
-  LogOut,
   Mail,
   MessageCircle,
   Play,
@@ -30,7 +28,6 @@ import {
 } from '../lib/audiobookExporter';
 import { CategoryId } from '../types';
 import { BlobImage } from './BlobImage';
-import { PWAInstallButton } from './PWAInstallButton';
 
 export const TimelineView: React.FC<{
   onOpenPlayer: () => void;
@@ -72,7 +69,7 @@ export const TimelineView: React.FC<{
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-1">
           <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#1F1D1A]">
-            Haar levenslijn
+            Levenslijn
           </h2>
           <p className="text-sm text-[#686259]">
             Belangrijke jaren, familiefoto&apos;s en stemverhalen in chronologische volgorde.
@@ -115,7 +112,7 @@ export const TimelineView: React.FC<{
                 maxLength={120}
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder="bijv. Eerste baan, Verhuisd naar Utrecht, Moeder geworden"
+                placeholder="bijv. Eerste baan, Verhuisd naar Utrecht, Bijzondere reis"
                 className="w-full min-h-[44px] px-3 rounded-xl bg-[#FAF8F5] border border-[#E6E1D8] text-sm"
               />
             </div>
@@ -273,7 +270,7 @@ export const PhotoGalleryView: React.FC<{
           Familiefotogalerij
         </h2>
         <p className="text-sm text-[#686259]">
-          Koppel foto&apos;s aan haar jeugd, ouderlijk huis en gezinshoofdstukken.
+          Koppel foto&apos;s aan jeugd, ouderlijk huis en gezinshoofdstukken.
         </p>
       </div>
 
@@ -519,10 +516,10 @@ export const ExportCenterView: React.FC = () => {
   const handlePdf = async () => {
     setBusy('pdf');
     setErrorText(null);
-    setStatusText('Het Verhaal van Mijn Moeder (PDF) wordt samengesteld...');
+    setStatusText('Het Familieherinneringsboek (PDF) wordt samengesteld...');
     try {
       const pdf = await generateMemoryBookPdf(profile, recordings, photos, timeline);
-      triggerDownload(pdf, `${profile.bookTitle.replace(/[^a-z0-9]+/gi, '_') || 'Het_Verhaal_van_Mijn_Moeder'}.pdf`);
+      triggerDownload(pdf, `${profile.bookTitle.replace(/[^a-z0-9]+/gi, '_') || 'Het_Familieherinneringsboek'}.pdf`);
       setStatusText('PDF Herinneringsboek gedownload.');
     } finally {
       setBusy(null);
@@ -584,7 +581,7 @@ export const ExportCenterView: React.FC = () => {
               MP3 of MP4 Luisterboek maken &amp; versturen
             </h3>
             <p className="text-sm text-[#686259]">
-              Voeg haar stemopnames samen tot één luisterboek en stuur het direct door naar familieleden.
+              Voeg de stemopnames samen tot één luisterboek en stuur het direct door naar familieleden.
             </p>
           </div>
           <span className="font-mono-num text-xs text-[#686259] shrink-0">
@@ -668,7 +665,7 @@ export const ExportCenterView: React.FC = () => {
         <p className="text-xs text-[#686259] leading-relaxed">
           {audioFormat === 'mp3'
             ? 'MP3 maakt één compact geluidsbestand (.mp3) — ideaal voor onderweg, in de auto, of om te bewaren.'
-            : 'MP4 combineert haar stem met een mooie familiefoto en boektitel (.mp4) — speelt direct af in WhatsApp en op elke telefoon.'}
+            : 'MP4 combineert de stemopnames met een mooie familiefoto en boektitel (.mp4) — speelt direct af in WhatsApp en op elke telefoon.'}
         </p>
 
         {buildProgress && (
@@ -800,10 +797,10 @@ export const ExportCenterView: React.FC = () => {
               <BookOpen className="w-6 h-6" />
             </div>
             <h3 className="font-display text-2xl font-semibold text-[#1F1D1A]">
-              {profile.bookTitle || 'Het Verhaal van Mijn Moeder'} (PDF)
+              {profile.bookTitle || 'Het Familieherinneringsboek'} (PDF)
             </h3>
             <p className="text-sm text-[#686259] leading-relaxed">
-              Vormgegeven herinneringsboek met alle {CATEGORIES.length} hoofdstukken, de {LIFE_QUESTIONS.length} levensvragen, haar transcripties, gekoppelde foto&apos;s en haar levenslijn.
+              Vormgegeven herinneringsboek met alle {CATEGORIES.length} hoofdstukken, de {LIFE_QUESTIONS.length} levensvragen, de transcripties, gekoppelde foto&apos;s en de levenslijn.
             </p>
             <p className="text-xs font-mono-num text-[#686259]">
               {answeredQuestionIds.size}/{LIFE_QUESTIONS.length} vragen · {recordings.length} verhalen · {photos.length} foto&apos;s
@@ -854,7 +851,7 @@ export const ExportCenterView: React.FC = () => {
 export const SettingsView: React.FC<{
   onRequestRestart?: () => void;
 }> = ({ onRequestRestart }) => {
-  const { profile, user, isCloudSynced, signInWithGoogle, signOut, updateProfile } = useArchive();
+  const { profile, updateProfile } = useArchive();
   const [motherName, setMotherName] = useState(profile.motherName);
   const [birthYear, setBirthYear] = useState(String(profile.birthYear));
   const [bookTitle, setBookTitle] = useState(profile.bookTitle);
@@ -880,7 +877,7 @@ export const SettingsView: React.FC<{
           Archiefinstellingen
         </h2>
         <p className="text-sm text-[#686259]">
-          Personaliseer haar herinneringsboek, beheer cloudsynchronisatie en installeer op Android.
+          Personaliseer het herinneringsboek en de gegevens van de verteller.
         </p>
       </div>
 
@@ -889,11 +886,11 @@ export const SettingsView: React.FC<{
         onSubmit={(e) => void handleSave(e)}
         className="bg-white border border-[#E6E1D8] rounded-3xl p-6 space-y-4"
       >
-        <h3 className="font-display text-lg font-semibold text-[#1F1D1A]">Gegevens van boek &amp; moeder</h3>
+        <h3 className="font-display text-lg font-semibold text-[#1F1D1A]">Gegevens van boek &amp; verteller</h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="sm:col-span-2">
-            <label className="block text-xs font-medium text-[#686259] mb-1">Naam van moeder</label>
+            <label className="block text-xs font-medium text-[#686259] mb-1">Naam van de verteller</label>
             <input
               type="text"
               required
@@ -949,49 +946,6 @@ export const SettingsView: React.FC<{
           {savedMsg && <span className="text-xs font-medium text-[#3E6B58]">Opgeslagen</span>}
         </div>
       </form>
-
-      {/* Cloudsynchronisatie */}
-      <div className="bg-white border border-[#E6E1D8] rounded-3xl p-6 space-y-4">
-        <div className="flex items-start justify-between gap-4">
-          <div className="space-y-1">
-            <h3 className="font-display text-lg font-semibold text-[#1F1D1A]">
-              Cloudsynchronisatie
-            </h3>
-            <p className="text-sm text-[#686259]">
-              {isCloudSynced
-                ? `Ingelogd als ${user?.email}. Transcripties, vraagvoortgang en mijlpalen worden automatisch gesynchroniseerd.`
-                : 'Log in met Google om transcripties, voortgang en mijlpalen te synchroniseren met Firebase Firestore.'}
-            </p>
-          </div>
-          <Cloud className={`w-5 h-5 shrink-0 ${isCloudSynced ? 'text-[#3E6B58]' : 'text-[#686259]'}`} />
-        </div>
-
-        {isCloudSynced ? (
-          <button
-            onClick={() => void signOut()}
-            className="min-h-[44px] px-5 rounded-xl border border-[#E6E1D8] text-sm font-medium text-[#1F1D1A] inline-flex items-center gap-2 hover:bg-[#FAF8F5] transition-colors"
-          >
-            <LogOut className="w-4 h-4" />
-            <span>Uitloggen</span>
-          </button>
-        ) : (
-          <button
-            onClick={() => void signInWithGoogle()}
-            className="min-h-[44px] px-5 rounded-xl bg-[#1F1D1A] text-white text-sm font-medium hover:bg-[#322E29] transition-colors"
-          >
-            Inloggen met Google
-          </button>
-        )}
-      </div>
-
-      {/* Android-app installatie */}
-      <div className="bg-white border border-[#E6E1D8] rounded-3xl p-6 space-y-3">
-        <h3 className="font-display text-lg font-semibold text-[#1F1D1A]">Android-app installeren</h3>
-        <p className="text-sm text-[#686259]">
-          Installeer Woentify op je Android-telefoon voor schermvullend gebruik, offline toegang en bediening vanaf het vergrendelscherm.
-        </p>
-        <PWAInstallButton variant="full" />
-      </div>
 
       {onRequestRestart && (
         <div className="bg-white/95 backdrop-blur-md border border-[#9E2A2B]/25 rounded-3xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">

@@ -62,7 +62,7 @@ export async function generateMemoryBookPdf(
   doc.setFont('times', 'bold');
   doc.setFontSize(34);
   doc.setTextColor(31, 29, 26);
-  const titleLines = doc.splitTextToSize(profile.bookTitle || 'Het Verhaal van Mijn Moeder', maxWidth - 40);
+  const titleLines = doc.splitTextToSize(profile.bookTitle || 'Ons Familieherinneringsboek', maxWidth - 40);
   doc.text(titleLines, pageWidth / 2, 220, { align: 'center' });
 
   doc.setFont('times', 'italic');
@@ -149,7 +149,7 @@ export async function generateMemoryBookPdf(
         doc.setFont('helvetica', 'italic');
         doc.setFontSize(10);
         doc.setTextColor(140, 134, 125);
-        doc.text('In afwachting van haar stemopname.', margin, y);
+        doc.text('In afwachting van deze stemopname.', margin, y);
         y += 22;
       } else {
         for (const rec of qRecs) {
@@ -284,7 +284,7 @@ export async function generateFamilyArchiveZip(
 
   onProgress?.('PDF Herinneringsboek genereren...');
   const pdfBlob = await generateMemoryBookPdf(profile, recordings, photos, timeline);
-  zip.file('Het_Verhaal_van_Mijn_Moeder.pdf', pdfBlob);
+  zip.file(`${safeSlug(profile.bookTitle || 'Herinneringsboek')}.pdf`, pdfBlob);
 
   onProgress?.('Archief comprimeren...');
   return zip.generateAsync({ type: 'blob' });
