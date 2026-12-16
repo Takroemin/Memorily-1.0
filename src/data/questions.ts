@@ -659,3 +659,14 @@ export function getCategoryById(id: CategoryId): CategoryMeta {
 export function getQuestionById(id: number): LifeQuestion | undefined {
   return LIFE_QUESTIONS.find((q) => q.id === id);
 }
+
+export function resolveRecordingTitle(title: string, questionId: number): string {
+  const q = getQuestionById(questionId);
+  if (!q) return title;
+  const fullDefault = `Verhaal: ${q.prompt.replace(/\?$/, '')}`;
+  const legacyTruncated = `Verhaal: ${q.prompt.replace(/\?$/, '').slice(0, 60)}`;
+  if (title === legacyTruncated && fullDefault.length > legacyTruncated.length) {
+    return fullDefault;
+  }
+  return title;
+}

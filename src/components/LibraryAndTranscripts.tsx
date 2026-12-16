@@ -116,7 +116,7 @@ export const RecordingLibraryView: React.FC<{
                     <p className="text-xs text-[#686259] break-words">
                       V{rec.questionId} · {cat.title} · <span className="font-mono-num">{formatSec(rec.durationSec)}</span>
                     </p>
-                    <p className="text-sm sm:text-base font-medium text-[#1F1D1A] line-clamp-2 break-words">
+                    <p className="text-sm sm:text-base font-medium text-[#1F1D1A] break-words">
                       {rec.title}
                     </p>
                     {q && <p className="text-xs text-[#686259] line-clamp-2">{q.prompt}</p>}

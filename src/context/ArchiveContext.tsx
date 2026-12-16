@@ -50,7 +50,7 @@ import {
   TimelineMilestone,
   VoiceRecording,
 } from '../types';
-import { getQuestionById } from '../data/questions';
+import { getQuestionById, resolveRecordingTitle } from '../data/questions';
 import { getApiUrl } from '../lib/apiUrl';
 
 interface ArchiveContextValue {
@@ -103,6 +103,17 @@ interface ArchiveContextValue {
     recordingId?: string;
     localPhotoKey?: string;
   }) => Promise<void>;
+  updateMilestone: (
+    eventId: string,
+    input: {
+      year: number;
+      title: string;
+      description: string;
+      questionId?: number;
+      recordingId?: string;
+      localPhotoKey?: string;
+    },
+  ) => Promise<void>;
   removeMilestone: (eventId: string) => Promise<void>;
   resetAllData: () => Promise<void>;
 }
@@ -126,7 +137,12 @@ export const ArchiveProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
   const initialLocal = useMemo(() => loadLocalArchiveBundle(), []);
   const [profile, setProfile] = useState<LegacyArchiveProfile>(initialLocal.profile);
-  const [recordings, setRecordings] = useState<VoiceRecording[]>(initialLocal.recordings);
+  const [recordings, setRecordings] = useState<VoiceRecording[]>(() =>
+    initialLocal.recordings.map((r) => ({
+      ...r,
+      title: resolveRecordingTitle(r.title, r.questionId),
+    })),
+  );
   const [photos, setPhotos] = useState<MemoryPhoto[]>(initialLocal.photos);
   const [timeline, setTimeline] = useState<TimelineMilestone[]>(initialLocal.timeline);
   const [drafts, setDrafts] = useState<RecordingDraft[]>([]);
@@ -165,7 +181,12 @@ export const ArchiveProvider: React.FC<{ children: React.ReactNode }> = ({ child
       if (authReady && !user) {
         const local = loadLocalArchiveBundle();
         setProfile(local.profile);
-        setRecordings(local.recordings);
+        setRecordings(
+          local.recordings.map((r) => ({
+            ...r,
+            title: resolveRecordingTitle(r.title, r.questionId),
+          })),
+        );
         setPhotos(local.photos);
         setTimeline(local.timeline);
       }
@@ -298,7 +319,7 @@ export const ArchiveProvider: React.FC<{ children: React.ReactNode }> = ({ child
             ownerId: d.ownerId,
             questionId: d.questionId,
             categoryId: d.categoryId,
-            title: d.title,
+            title: resolveRecordingTitle(d.title, d.questionId),
             durationSec: d.durationSec,
             mimeType: d.mimeType,
             transcript: d.transcript || '',
@@ -859,6 +880,65 @@ export const ArchiveProvider: React.FC<{ children: React.ReactNode }> = ({ child
     [user],
   );
 
+  const updateMilestone = useCallback(
+    async (
+      eventId: string,
+      input: {
+        year: number;
+        title: string;
+        description: string;
+        questionId?: number;
+        recordingId?: string;
+        localPhotoKey?: string;
+      },
+    ) => {
+      const safeYear = Math.min(2026, Math.max(1900, Math.round(input.year)));
+      const safeTitle = input.title.trim().slice(0, 120) || 'Mijlpaal';
+      const safeDescription = input.description.trim().slice(0, 1000);
+      const safeQuestionId = Math.min(100, Math.max(0, input.questionId ?? 0));
+      const safeRecordingId = (input.recordingId || '').slice(0, 128);
+      const safePhotoKey = (input.localPhotoKey || '').slice(0, 128);
+
+      if (user && user.emailVerified) {
+        const path = `archives/${user.uid}/timeline/${eventId}`;
+        try {
+          await updateDoc(doc(db, 'archives', user.uid, 'timeline', eventId), {
+            year: safeYear,
+            title: safeTitle,
+            description: safeDescription,
+            questionId: safeQuestionId,
+            recordingId: safeRecordingId,
+            localPhotoKey: safePhotoKey,
+            updatedAt: serverTimestamp(),
+          });
+        } catch (err) {
+          handleFirestoreError(err, OperationType.UPDATE, path);
+        }
+      } else {
+        const now = Date.now();
+        setTimeline((prev) =>
+          prev
+            .map((t) =>
+              t.id === eventId
+                ? {
+                    ...t,
+                    year: safeYear,
+                    title: safeTitle,
+                    description: safeDescription,
+                    questionId: safeQuestionId,
+                    recordingId: safeRecordingId,
+                    localPhotoKey: safePhotoKey,
+                    updatedAtMs: now,
+                  }
+                : t,
+            )
+            .sort((a, b) => a.year - b.year),
+        );
+      }
+    },
+    [user],
+  );
+
   const removeMilestone = useCallback(
     async (eventId: string) => {
       if (user && user.emailVerified) {
@@ -952,6 +1032,7 @@ export const ArchiveProvider: React.FC<{ children: React.ReactNode }> = ({ child
     addPhoto,
     removePhoto,
     addMilestone,
+    updateMilestone,
     removeMilestone,
     resetAllData,
   };

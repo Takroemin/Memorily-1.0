@@ -10,7 +10,7 @@ import {
   Square,
   Volume2,
 } from 'lucide-react';
-import { getCategoryById } from '../data/questions';
+import { getCategoryById, resolveRecordingTitle } from '../data/questions';
 import { useArchive } from '../context/ArchiveContext';
 import { mergeAudioBlobsToMp3 } from '../lib/audiobookExporter';
 import {
@@ -66,7 +66,7 @@ export const RecordingStudio: React.FC<RecordingStudioProps> = ({
 
   const defaultTitle =
     existingCount === 0
-      ? `Verhaal: ${question.prompt.replace(/\?$/, '').slice(0, 60)}`
+      ? `Verhaal: ${question.prompt.replace(/\?$/, '')}`
       : `Herinnering deel ${existingCount + 1}`;
 
   const [phase, setPhase] = useState<RecorderPhase>('idle');
@@ -167,7 +167,7 @@ export const RecordingStudio: React.FC<RecordingStudioProps> = ({
         segmentsRef.current = draft.segments;
         elapsedSecRef.current = draft.elapsedSec;
         setElapsedSec(draft.elapsedSec);
-        setTitle(draft.title || defaultTitle);
+        setTitle(draft.title ? resolveRecordingTitle(draft.title, question.id) : defaultTitle);
         setNotes(draft.notes || '');
         setSegmentCount(draft.segments.length);
         setHasSavedDraft(true);

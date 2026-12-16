@@ -9,6 +9,7 @@ import {
   ImagePlus,
   Mail,
   MessageCircle,
+  Pencil,
   Play,
   Plus,
   RotateCcw,
@@ -31,7 +32,7 @@ import { BlobImage } from './BlobImage';
 export const TimelineView: React.FC<{
   onOpenPlayer: () => void;
 }> = ({ onOpenPlayer }) => {
-  const { timeline, recordings, photos, addMilestone, removeMilestone } = useArchive();
+  const { timeline, recordings, photos, addMilestone, updateMilestone, removeMilestone } = useArchive();
   const { playQueue } = usePlayer();
 
   const [showAdd, setShowAdd] = useState(false);
@@ -42,7 +43,39 @@ export const TimelineView: React.FC<{
   const [linkedRecordingId, setLinkedRecordingId] = useState<string>('');
   const [linkedPhotoKey, setLinkedPhotoKey] = useState<string>('');
 
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editYear, setEditYear] = useState('');
+  const [editTitle, setEditTitle] = useState('');
+  const [editDescription, setEditDescription] = useState('');
+  const [editQuestionId, setEditQuestionId] = useState<number>(0);
+  const [editRecordingId, setEditRecordingId] = useState<string>('');
+  const [editPhotoKey, setEditPhotoKey] = useState<string>('');
+
   const sorted = [...timeline].sort((a, b) => a.year - b.year);
+
+  const startEditing = (item: (typeof timeline)[number]) => {
+    setEditingId(item.id);
+    setEditYear(String(item.year));
+    setEditTitle(item.title);
+    setEditDescription(item.description);
+    setEditQuestionId(item.questionId);
+    setEditRecordingId(item.recordingId);
+    setEditPhotoKey(item.localPhotoKey);
+  };
+
+  const handleSaveEdit = async (e: React.FormEvent, eventId: string) => {
+    e.preventDefault();
+    if (!editTitle.trim()) return;
+    await updateMilestone(eventId, {
+      year: Number(editYear) || new Date().getFullYear(),
+      title: editTitle,
+      description: editDescription,
+      questionId: editQuestionId,
+      recordingId: editRecordingId,
+      localPhotoKey: editPhotoKey,
+    });
+    setEditingId(null);
+  };
 
   const handleAdd = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -180,6 +213,122 @@ export const TimelineView: React.FC<{
           const linkedRec = item.recordingId
             ? recordings.find((r) => r.id === item.recordingId)
             : undefined;
+          const isEditing = editingId === item.id;
+
+          if (isEditing) {
+            return (
+              <form
+                key={item.id}
+                onSubmit={(e) => void handleSaveEdit(e, item.id)}
+                className="bg-white border-2 border-[#8C3B4A]/40 rounded-3xl p-5 sm:p-6 space-y-4"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="font-display text-lg font-semibold text-[#1F1D1A]">
+                    Mijlpaal bewerken
+                  </h3>
+                  <button
+                    type="button"
+                    onClick={() => setEditingId(null)}
+                    className="min-h-[36px] px-3 rounded-lg border border-[#E6E1D8] text-xs font-medium text-[#686259] hover:text-[#1F1D1A] transition-colors"
+                  >
+                    Annuleren
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div>
+                    <label className="block text-xs font-medium text-[#686259] mb-1">Jaar</label>
+                    <input
+                      type="number"
+                      required
+                      min={1900}
+                      max={2026}
+                      value={editYear}
+                      onChange={(e) => setEditYear(e.target.value)}
+                      className="w-full min-h-[44px] px-3 rounded-xl bg-[#FAF8F5] border border-[#E6E1D8] text-sm font-mono-num"
+                    />
+                  </div>
+                  <div className="sm:col-span-2">
+                    <label className="block text-xs font-medium text-[#686259] mb-1">Titel van mijlpaal</label>
+                    <input
+                      type="text"
+                      required
+                      maxLength={120}
+                      value={editTitle}
+                      onChange={(e) => setEditTitle(e.target.value)}
+                      className="w-full min-h-[44px] px-3 rounded-xl bg-[#FAF8F5] border border-[#E6E1D8] text-sm"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-[#686259] mb-1">Notities</label>
+                  <textarea
+                    rows={2}
+                    maxLength={1000}
+                    value={editDescription}
+                    onChange={(e) => setEditDescription(e.target.value)}
+                    placeholder="Deel het verhaal of de achtergrond van dit jaar..."
+                    className="w-full p-3 rounded-xl bg-[#FAF8F5] border border-[#E6E1D8] text-sm"
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-medium text-[#686259] mb-1">
+                      Koppel stemverhaal (optioneel)
+                    </label>
+                    <select
+                      value={editRecordingId}
+                      onChange={(e) => setEditRecordingId(e.target.value)}
+                      className="w-full min-h-[44px] px-3 rounded-xl bg-[#FAF8F5] border border-[#E6E1D8] text-sm"
+                    >
+                      <option value="">Geen</option>
+                      {recordings.map((r) => (
+                        <option key={r.id} value={r.id}>
+                          V{r.questionId} · {r.title}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-[#686259] mb-1">
+                      Koppel foto (optioneel)
+                    </label>
+                    <select
+                      value={editPhotoKey}
+                      onChange={(e) => setEditPhotoKey(e.target.value)}
+                      className="w-full min-h-[44px] px-3 rounded-xl bg-[#FAF8F5] border border-[#E6E1D8] text-sm"
+                    >
+                      <option value="">Geen</option>
+                      {photos.map((p) => (
+                        <option key={p.id} value={p.localBlobKey}>
+                          {p.year} · {p.caption || 'Foto'}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <button
+                    type="submit"
+                    className="min-h-[44px] px-6 rounded-xl bg-[#3E6B58] text-white text-sm font-medium hover:bg-[#325747] transition-colors"
+                  >
+                    Wijzigingen opslaan
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setEditingId(null)}
+                    className="min-h-[44px] px-5 rounded-xl border border-[#E6E1D8] text-sm font-medium text-[#686259] hover:text-[#1F1D1A] transition-colors"
+                  >
+                    Annuleren
+                  </button>
+                </div>
+              </form>
+            );
+          }
+
           return (
             <div
               key={item.id}
@@ -209,7 +358,7 @@ export const TimelineView: React.FC<{
                 </div>
               </div>
 
-              <div className="flex items-start gap-3 shrink-0">
+              <div className="flex items-start gap-2.5 shrink-0">
                 {item.localPhotoKey && (
                   <div className="w-24 h-20 rounded-xl overflow-hidden border border-[#E6E1D8]">
                     <BlobImage
@@ -220,8 +369,17 @@ export const TimelineView: React.FC<{
                   </div>
                 )}
                 <button
+                  type="button"
+                  onClick={() => startEditing(item)}
+                  className="min-h-[44px] min-w-[44px] rounded-xl border border-[#E6E1D8] text-[#686259] flex items-center justify-center hover:text-[#1F1D1A] hover:bg-[#FAF8F5] transition-colors"
+                  aria-label="Mijlpaal bewerken"
+                >
+                  <Pencil className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
                   onClick={() => void removeMilestone(item.id)}
-                  className="min-h-[40px] min-w-[40px] rounded-xl border border-[#E6E1D8] text-[#686259] flex items-center justify-center hover:text-[#8C3B4A] transition-colors"
+                  className="min-h-[44px] min-w-[44px] rounded-xl border border-[#E6E1D8] text-[#686259] flex items-center justify-center hover:text-[#8C3B4A] hover:bg-[#FAF8F5] transition-colors"
                   aria-label="Mijlpaal verwijderen"
                 >
                   <Trash2 className="w-4 h-4" />

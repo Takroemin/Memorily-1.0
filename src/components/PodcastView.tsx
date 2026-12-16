@@ -392,7 +392,7 @@ export const PodcastPlayerView: React.FC<PodcastPlayerViewProps> = ({ onBack }) 
                 }`}
               >
                 <div className="min-w-0 flex-1">
-                  <p className={`text-sm font-medium line-clamp-2 break-words ${idx === currentIndex ? 'text-[#8C3B4A]' : 'text-[#1F1D1A]'}`}>
+                  <p className={`text-sm font-medium break-words ${idx === currentIndex ? 'text-[#8C3B4A]' : 'text-[#1F1D1A]'}`}>
                     {item.title}
                   </p>
                   <p className="text-xs text-[#686259] truncate">

@@ -416,7 +416,7 @@ export const QuestionDetailView: React.FC<{
                       <span className="font-mono-num">{formatSec(rec.durationSec)}</span> ·{' '}
                       {new Date(rec.createdAtMs).toLocaleDateString('nl-NL')}
                     </p>
-                    <h4 className="font-display text-lg font-semibold text-[#1F1D1A]">
+                    <h4 className="font-display text-lg font-semibold text-[#1F1D1A] break-words">
                       {rec.title}
                     </h4>
                     {rec.notes && <p className="text-sm text-[#686259]">{rec.notes}</p>}
